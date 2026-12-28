@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00.300 --> 00:04.000
+A brain–computer interface is judged by how often it is right. Accuracy does not show which signals a decision rests on.
+
+00:04.100 --> 00:08.000
+TS-GC-EWD: EEG decoding you can inspect. A project of the University of Essex and Lanzhou Jiaotong University.
+
+00:08.100 --> 00:13.500
+The method learns its frequency bands from the EEG itself. It measures power, spatial concentration and stability across trials.
+
+00:13.600 --> 00:20.000
+Persistent peaks set the number of bands. A boundary is placed between them, and the same bands apply to every electrode.
+
+00:20.100 --> 00:24.000
+In 73 of 80 simulated runs, the method found the correct number of bands on trials it had not learned from.
+
+00:24.100 --> 00:28.000
+That is 91.25%, against 66.25% for adapted MEWT, 55.83% for the MVMD search and 19.58% for MEMD.
+
+00:28.100 --> 00:31.300
+One simulated run took 0.16 seconds, 71 times faster than the tested MVMD search.
+
+00:31.400 --> 00:35.000
+On EEG from 94 people, accuracy was 6.0 points above matched MVMD. CSP was 1.5 points more accurate than TS-GC-EWD.
+
+00:35.100 --> 00:38.700
+In one public dataset the method's record looked unusual, although classification accuracy had looked normal.
+
+00:38.800 --> 00:42.000
+20 of 25 people had their strongest evidence at the same frequency, 24 hertz.
+
+00:42.100 --> 00:46.200
+Resampling the files had created this component. We processed the raw recordings again in the correct order.
+
+00:46.300 --> 00:50.000
+The use of the default rule fell from 89.4% to 26.4% of folds, and balanced accuracy rose from 63.1% to 65.4%.
+
+00:50.100 --> 00:57.500
+The software decodes a recording in time order, at true speed. It uses past samples only and decides four seconds after the cue.
+
+00:57.600 --> 01:05.000
+In a replay test on 109 people, balanced accuracy was 62.7% live and 61.2% with look ahead. The difference is not clear.
+
+01:05.100 --> 01:13.000
+One live update takes 1.3 milliseconds. The workload is fixed, and 99.92% of decisions stay the same at 16 bits in simulation.
+
+01:13.100 --> 01:21.000
+The proposed next step is an embedded decoder that carries signal-integrity information. No device has been built.
+
+01:21.100 --> 01:29.000
+An open method you can inspect. The proposed next programme is called Trustworthy neural interfaces. Funded by the Royal Society with NSFC.
