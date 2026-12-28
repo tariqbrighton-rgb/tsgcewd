@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Real-time decoder, on recorded EEG, TS-GC-EWD, University of Essex</title>
+<title>Real-time replay of recorded EEG, TS-GC-EWD, University of Essex</title>
 <meta name="description" content="Watch recorded EEG being decoded in time order in your browser, with a built-in recording or your own. See every decision, its timing and where the frequency bands came from.">
 <meta name="author" content="Muhammad Tariq Sadiq, University of Essex">
 <link rel="canonical" href="https://tariqbrighton-rgb.github.io/tsgcewd/live.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TS-GC-EWD">
-<meta property="og:title" content="Real-time decoder, on recorded EEG, TS-GC-EWD, University of Essex">
+<meta property="og:title" content="Real-time replay of recorded EEG, TS-GC-EWD, University of Essex">
 <meta property="og:description" content="Watch recorded EEG being decoded in time order in your browser, with a built-in recording or your own. See every decision, its timing and where the frequency bands came from.">
 <meta property="og:url" content="https://tariqbrighton-rgb.github.io/tsgcewd/live.html">
 <meta property="og:image" content="https://tariqbrighton-rgb.github.io/tsgcewd/assets/img/card-software.png">
@@ -22,6 +22,7 @@
 <link rel="preload" href="assets/fonts/sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="research.css">
 
 </head>
 <body>
@@ -38,8 +39,8 @@
 <main id="main">
 <section class="s-data" id="top" style="padding-top:clamp(28px,3.4vw,48px)">
   <div class="wrap">
-    <h1 class="tool">Real-time decoder, on recorded EEG</h1>
-    <p class="lead" style="margin:1rem 0 1.4rem">A recorded session plays through the decoder as if it were arriving now. The person imagined closing the left or the right fist. The decoder uses past samples only.</p>
+    <h1 class="tool">Real-time replay of recorded EEG</h1>
+    <p class="lead" style="margin:1rem 0 1.4rem">Watch the decoder distinguish imagined left and right fist movements. It processes each recording in time order, updates every 100 ms and makes a decision four seconds after each cue.</p>
     <div class="people2" role="group" aria-label="Choose a recording">
       <button class="btn" type="button" data-person="0" aria-pressed="false"><strong>Play person A</strong><span>Decoded well</span></button>
       <button class="btn" type="button" data-person="1" aria-pressed="false"><strong>Play person B</strong><span>Close to chance, default rule used</span></button>
@@ -48,7 +49,7 @@
     <p id="status" role="status">The example is ready. Select person A to start.</p>
 
     <div id="live" class="device" hidden>
-      <ol class="lights" id="lights" aria-label="Steps of one decision"><li><b>1. Signal</b>collected for 4 s</li><li><b>2. Bands</b>filtered and weighed</li><li><b>3. Decision</b>left or right</li></ol>
+      <ol class="lights" id="lights" aria-label="Steps of one decision"><li><b>1. Signal</b>collected for 4 s</li><li><b>2. Bands</b>filtered and weighted</li><li><b>3. Decision</b>left or right</li></ol>
       <div class="stage">
         <div class="screen">
           <canvas id="eeg" role="img" aria-label="Signals from the electrodes over the last eight seconds"></canvas>
@@ -99,16 +100,16 @@
 
 <section class="s-read" id="tested">
   <div class="wrap">
-    <h2>Tested on 118 people</h2><p class="lead" style="margin-top:1.2rem">We replayed the recordings of 109 people in time order. The decoder had learned only from their earlier recordings. The use of past samples alone cost no accuracy that we could detect.</p>
+    <h2>Replay results for 118 participants</h2><p class="lead" style="margin-top:1.2rem">For 109 PhysioNet participants, we calibrated the decoder on earlier runs and tested it on the final run. We found no clear difference in balanced accuracy between replay and processing with access to later samples.</p>
     <dl class="facts" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-      <div><dt>62.7%</dt><dd>balanced accuracy, live</dd></div>
+      <div><dt>62.7%</dt><dd>balanced accuracy during replay</dd></div>
       <div><dt>61.2%</dt><dd>with access to later samples. Chance is 50%.</dd></div>
     </dl>
     <div style="margin-top:2.4rem">
-      <p>In a second dataset, with nine people from Austria tested on another day, the result was 76.1% live and 76.3% with later samples. Performance varies between people: of the 109, 40 reached 70% or more, and 32 were at or below 50%.</p>
-      <p>The default rule was needed for 11 of the 109 people. They averaged 59.6%, the others 63.0%. The difference is too small to predict a person’s result from the origin of the partition.</p>
+      <p>In a second dataset, with nine people from Austria tested on another day, the result was 76.1% in replay and 76.3% with later samples. Performance varies between people: of the 109, 40 reached 70% or more, and 32 were at or below 50%.</p>
+      <p>The default rule was needed for 11 of the 109 people. They averaged 59.6%, the others 63.0%. These group averages do not establish whether the fallback flag can predict an individual’s accuracy.</p>
     </div>
-    <details><summary>How the live version works</summary><div><ul>
+    <details><summary>How replay works</summary><div><ul>
       <li>The live version was 1.5 points higher on average, with a 95% interval from −1.2 to 4.2. This does not prove that the two are equal.</li>
       <li>The method in the article filters each trial forwards and backwards and needs later samples. The live version uses a causal Butterworth band-pass and one linear-phase filter of one second for each band, which adds 0.5 s.</li>
       <li>Bands, spatial filters and classifier are learned from the first part of a recording. Nothing is learned during the live part.</li>

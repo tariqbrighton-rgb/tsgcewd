@@ -22,6 +22,7 @@
 <link rel="preload" href="assets/fonts/sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="research.css">
 
 </head>
 <body>
@@ -39,7 +40,7 @@
   <div class="wrap">
     <h1>For the media</h1>
     <h2 style="margin-top:2.2rem">In fifty words</h2>
-    <p class="lead" id="short-text" style="margin-top:1rem">TS-GC-EWD is a method for decoding imagined movement from EEG. It finds the frequency bands in each recording and records how they were chosen. In one public dataset, that record exposed a 24 Hz artefact made by resampling. The project joins the University of Essex and Lanzhou Jiaotong University, China.</p>
+    <p class="lead" id="short-text" style="margin-top:1rem">Researchers at the University of Essex and Lanzhou Jiaotong University traced a false rhythm in brain recordings to a processing error. Their software records how it selects frequencies to decode imagined movements. That record revealed a problem that accuracy scores alone had missed, helping researchers check signals before interpreting results.</p>
     <p><button class="btn" type="button" data-copy="short-text">Copy this text</button> <span class="small" id="copied" role="status"></span></p>
   </div>
 </section>
@@ -49,10 +50,10 @@
     <h2 style="margin-bottom:1.6rem">Facts to check before you print</h2>
     <div class="choose">
       <div><h3>What is true</h3><ul>
-        <li>The strongest signal near 24 Hz in 20 of 25 people was an artefact. It came from the order of two processing steps.</li>
+        <li>In 20 of 25 participants, the method ranked a peak near 24 Hz first. The team traced it to the order of two processing steps.</li>
         <li>The correction was made by hand, from the raw recordings of 28 people.</li>
-        <li>The gain in accuracy was 2.3 points, on this dataset only.</li>
-        <li>CSP, the standard method, is still 1.5 points more accurate than ours on 94 people.</li>
+        <li>Reprocessing raised balanced accuracy from 63.1% to 65.4% in those 28 recordings, a gain of 2.3 percentage points.</li>
+        <li>In the separate 94-person benchmark, CSP led TS-GC-EWD by 1.5 percentage points in balanced accuracy.</li>
         <li>A <a href="resources.html#publications">preprint of the first version</a> is public. It has not been peer reviewed. The revised article has not been published yet.</li></ul></div>
       <div><h3>What would be wrong</h3><ul>
         <li>That the software reads thoughts.</li>

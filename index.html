@@ -22,6 +22,7 @@
 <link rel="preload" href="assets/fonts/sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="research.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ResearchProject", "name": "Enhancing Motor Intention Decoding: A Cross-Cultural Approach", "alternateName": "TS-GC-EWD", "url": "https://tariqbrighton-rgb.github.io/tsgcewd/", "description": "Research on inspectable spectral decomposition for motor-imagery EEG and brain-computer interfaces.", "funding": {"@type": "Grant", "identifier": "IEC\\NSFC\\242277", "funder": {"@type": "Organization", "name": "The Royal Society"}}, "member": [{"@type": "Person", "name": "Muhammad Tariq Sadiq", "jobTitle": "Lecturer", "affiliation": "University of Essex", "identifier": "https://orcid.org/0000-0002-7410-5951", "image": "https://tariqbrighton-rgb.github.io/tsgcewd/assets/img/photo/portrait-sadiq.jpg"}, {"@type": "Person", "name": "Wenwen Chang", "jobTitle": "Associate Professor", "affiliation": "Lanzhou Jiaotong University", "identifier": "https://orcid.org/0000-0002-4984-2554", "image": "https://tariqbrighton-rgb.github.io/tsgcewd/assets/img/photo/portrait-chang.jpg"}], "subjectOf": {"@type": "ScholarlyArticle", "name": "Trial-Stable Graph-Coherence Empirical Wavelet Decomposition for Motor-Imagery EEG: Structural Recovery and Neurophysiological Correspondence", "creativeWorkStatus": "Preprint", "datePublished": "2026-11-26", "sameAs": "https://doi.org/10.5281/zenodo.24555865"}}</script><script>(function(){var m={'#game':'discoveries.html#exercise','#live-now':'live.html','#question':'technology.html','#idea':'technology.html#basics','#light':'technology.html#evidence','#contact':'collaborate.html'},t=m[location.hash];if(t)location.replace(t)})()</script>
 </head>
 <body>
@@ -37,14 +38,14 @@
 <main id="main">
 <section class="hero s-data" id="top">
   <div class="wrap">
-    <h1>See what a brain decoder listens to</h1>
-    <p class="lead">EEG records brain signals from the scalp. Software can learn from them whether a person imagines moving the left or the right hand. Ours also shows which frequencies it uses and why, so that people can check it.</p>
-    <div class="actions"><a class="btn main" href="discoveries.html">See what it exposed</a><a class="btn" href="live.html">Try the decoder</a></div>
+    <h1>What does a brain decoder learn?</h1>
+    <p class="lead">A brain–computer interface can use scalp recordings (EEG) to distinguish imagined left and right hand movements. Our software shows how it selects signal frequencies. That record helped us uncover a processing error that accuracy scores missed.</p>
+    <div class="actions"><a class="btn main" href="discoveries.html">Explore the discovery</a><a class="btn" href="live.html">Try the decoder</a></div>
     <figure class="fault">
-      <p class="msg" id="fault-msg" aria-live="polite">This peak looked like a brain rhythm. The file conversion had made it.</p>
+      <p class="msg" id="fault-msg" aria-live="polite">This 24 Hz peak came from file conversion. See what happens when we change the order of two steps.</p>
       <div class="chart" data-chart="correction" role="img" aria-label="Median spectrum of recorded EEG from 28 people. When the files were resampled before the offset was removed, a sharp peak stands at 24 hertz. When the offset was removed first, the peak is almost gone."></div>
       <div class="order"><button class="btn" type="button" id="correct">Correct the order</button><ol class="flow" id="order-flow" aria-label="Order of the two processing steps"><li>Resample</li><li>Remove offset</li></ol></div>
-      <figcaption>Recorded EEG from 28 people, processed twice from the raw files. Thick lines are medians.</figcaption>
+      <figcaption>The same 28 recordings, processed two ways. Thick lines show the median across participants.</figcaption>
     </figure>
     <p class="cred">Funded by the Royal Society with NSFC. Led by the University of Essex with Lanzhou Jiaotong University.</p>
   </div>
@@ -54,9 +55,9 @@
   <div class="wide">
     <img src="assets/img/photo/lanzhou-cap-crop.jpg" width="1000" height="760" loading="lazy" alt="A person in a black EEG cap with many electrodes, seen from behind, in front of a screen.">
     <div class="say2">
-      <h2>A good score can hide a fault</h2>
-      <p class="lead">A decoder can score well for the wrong reason. If it follows a fault in the recording and not the brain, it may fail when the equipment changes.</p>
-      <p>Our method kept falling back on its default rule. Following that sign led to a processing fault at 24 Hz that accuracy had not shown.</p>
+      <h2>How a false rhythm escaped detection</h2>
+      <p class="lead">A score tells us how often a decoder gets the answer right. It cannot tell us whether a signal came from the brain or from the way the recording was processed.</p>
+      <p>In one dataset, TS-GC-EWD repeatedly had to use a default rule to select frequency bands. We traced that pattern to a 24 Hz peak. Reprocessing the raw recordings reduced mean excess power at that frequency from <strong>12.6 to 1.6 dB</strong>.</p>
       <p class="small">EEG recording at Lanzhou Jiaotong University, for the dataset in which the 24 Hz artefact was found. Photo: Lanzhou group.</p>
     </div>
   </div>
@@ -64,8 +65,8 @@
 
 <section class="s-data" id="method">
   <div class="wrap">
-    <div class="open"><h2>How it works, in one picture</h2></div>
-    <figure><div class="chart" data-chart="method" role="img" aria-label="Four steps in a row. A recording from several electrodes, an evidence curve with two peaks and a boundary between them, the same two bands for every electrode, and fifteen decoded attempts, fourteen of them correct. The curve, the boundary and the origin of the bands are kept for inspection."></div><figcaption>One public recording. It is a clear example: 14 of 15 attempts were right, and the average over 109 people was 62.7%. <a href="technology.html">Follow the method step by step</a></figcaption></figure>
+    <div class="open"><h2>From scalp signals to a decision</h2></div>
+    <figure><div class="chart" data-chart="method" role="img" aria-label="Four steps in a row. A recording from several electrodes, an evidence curve with two peaks and a boundary between them, the same two bands for every electrode, and fifteen decoded attempts, fourteen of them correct. The curve, the boundary and the origin of the bands are kept for inspection."></div><figcaption>In this selected example, the decoder classified 14 of 15 attempts correctly. Across 109 people, mean balanced accuracy was 62.7% (chance, 50%). <a href="technology.html">Follow the method step by step</a></figcaption></figure>
   </div>
 </section>
 
@@ -73,30 +74,36 @@
   <div class="wrap">
     <h2>What we found</h2>
     <dl class="figs f4" style="margin-top:1.8rem">
-      <div><dt>people shared one false rhythm</dt><dd class="n">20<small>of 25</small></dd><dd class="c">Their strongest signal lay near 24 Hz. A file conversion had made it. <a href="discoveries.html">How we found it</a></dd></div>
+      <div><dt>participants had the same leading candidate</dt><dd class="n">20<small>of 25</small></dd><dd class="c">The method ranked a peak near 24 Hz first in the released data. <a href="discoveries.html">How we found it</a></dd></div>
       <div><dt>simulated tests with the right number of bands</dt><dd class="n">73<small>of 80</small></dd><dd class="c">The MVMD search, an established method, managed 42 of 80. Version 1.0. <a href="performance.html#versions">See how the versions differ</a></dd></div>
-      <div><dt>to find the bands in one run</dt><dd class="n">0.16<small>s</small></dd><dd class="c">The tested MVMD search needed 11 s. <a href="performance.html#speed">Watch them side by side</a></dd></div>
-      <div><dt>of accuracy above matched MVMD</dt><dd class="n">+6<small>points</small></dd><dd class="c">62.2% on recorded EEG from 94 people. CSP, the standard method, reached 63.7% and stays ahead. <a href="performance.html#eeg">All comparisons</a></dd></div>
+      <div><dt>per simulated run</dt><dd class="n">0.16<small>s</small></dd><dd class="c">The tested MVMD search took 11.058 s versus 0.156 s for TS-GC-EWD, a 71-fold speedup. <a href="performance.html#speed">Watch them side by side</a></dd></div>
+      <div><dt>in balanced accuracy over matched MVMD</dt><dd class="n">+6<small>points</small></dd><dd class="c">Across 94 people, TS-GC-EWD reached 62.2%, MVMD 56.2% and CSP 63.7%. <a href="performance.html#eeg">All comparisons</a></dd></div>
     </dl>
   </div>
 </section>
 
 <section class="s-data" id="software">
   <div class="wrap">
-    <div class="open"><h2>Try the tools</h2><div><p class="lead">Two run in your browser and accept your own recording. No file leaves your device.</p></div></div>
+    <div class="open"><h2>Try the tools</h2><div><p class="lead">Replay a recorded session, inspect your own EEG or experiment with simulated signals. All three tools run in your browser.</p></div></div>
     <div class="apps">
-      <div class="app"><a class="pic" href="live.html" tabindex="-1" aria-hidden="true"><img src="assets/img/app-live.png" width="960" height="540" loading="lazy" alt=""></a><div class="txt"><h3>Real-time decoder</h3><p>Plays a recorded session in time order and decides: left or right fist?</p><a class="btn" href="live.html">Open the decoder</a></div></div>
+      <div class="app"><a class="pic" href="live.html" tabindex="-1" aria-hidden="true"><img src="assets/img/app-live.png" width="960" height="540" loading="lazy" alt=""></a><div class="txt"><h3>Real-time decoder</h3><p>Follow the decoder as it uses only the samples received so far to predict left or right fist imagery.</p><a class="btn" href="live.html">Open the decoder</a></div></div>
       <div class="app"><a class="pic" href="check.html" tabindex="-1" aria-hidden="true"><img src="assets/img/app-check.png" width="960" height="540" loading="lazy" alt=""></a><div class="txt"><h3>Signal Integrity Inspector</h3><p>Looks for warning signs in a recording before a decoder learns from it.</p><a class="btn" href="check.html">Inspect a recording</a></div></div>
       <div class="app"><a class="pic" href="technology.html#demo" tabindex="-1" aria-hidden="true"><img src="assets/img/app-core.png" width="960" height="540" loading="lazy" alt=""></a><div class="txt"><h3>Band finder</h3><p>Runs the method on simulated signals. Add an artefact and watch the bands move.</p><a class="btn" href="technology.html#demo">Run the method</a></div></div>
     </div>
   </div>
 </section>
 
+<section class="s-read" id="engineering-summary"><div class="wrap">
+<h2>Can the decoder keep up with incoming signals?</h2>
+<p class="lead">During replay of recordings from 118 people, a laptop took a median of <strong>1.3 ms</strong> to process each update. The decoder updated every 100 ms and issued its decision four seconds after the cue.</p>
+<p>In a separate simulation, 16-bit calculations preserved 99.92% of decisions. The next step is to measure timing and energy on physical hardware.</p>
+<div class="actions"><a class="btn" href="computing.html#latency">Explore the timing results</a><a class="btn" href="collaborate.html#invitations">Test a hardware design</a></div>
+</div></section>
 <section class="bleed flip s-pic" id="project">
   <div class="wide">
     <img src="assets/img/photo/lanzhou-mirror.jpg" width="1200" height="800" loading="lazy" alt="A person in an EEG cap sits at a mirror box. One hand moves in front of the mirror and the other is inside the box.">
     <div class="say2">
-      <h2>Essex and Lanzhou, one investigation</h2>
+      <h2>What the UK–China partnership made possible</h2>
       <p class="lead">Dr Muhammad Tariq Sadiq leads the project at the University of Essex. Dr Wenwen Chang leads it at Lanzhou Jiaotong University, whose raw recordings made it possible to trace the artefact.</p>
       <div class="faces"><img src="assets/img/photo/portrait-sadiq.jpg" width="400" height="500" loading="lazy" alt="Portrait of Dr Muhammad Tariq Sadiq"><img src="assets/img/photo/portrait-chang.jpg" width="154" height="192" loading="lazy" alt="Portrait of Dr Wenwen Chang"></div>
       <p><a href="team.html">Meet the team</a> &nbsp; <a href="resources.html#publications">Read the preprint</a></p>
@@ -108,7 +115,7 @@
 <section class="s-data" id="next">
   <div class="wrap">
     <h2>What comes next</h2>
-    <p class="lead" style="margin-top:1.2rem">How can a wearable decoder know when its signal is good enough to act on? We propose a programme to find out, with new funding, hardware partners and live volunteers.</p>
+    <p class="lead" style="margin-top:1.2rem">A future rehabilitation device needs to know when to wait. We are seeking partners to test whether signal checks can help a wearable decoder withhold unreliable commands.</p>
     <div class="actions" style="margin-bottom:0"><a class="btn main" href="future.html">See the proposed programme</a></div>
   </div>
 </section>

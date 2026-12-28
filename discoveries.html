@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The 24 Hz artefact hidden in public EEG data, TS-GC-EWD, University of Essex</title>
-<meta name="description" content="In 20 of 25 people of a public EEG dataset, the strongest rhythm did not come from the brain. How an inspectable method exposed a resampling artefact, and what changed after correction.">
+<meta name="description" content="The leading frequency candidate in 20 of 25 participants was near 24 Hz. Reprocessing 28 raw EEG recordings revealed how this peak arose.">
 <meta name="author" content="Muhammad Tariq Sadiq, University of Essex">
 <link rel="canonical" href="https://tariqbrighton-rgb.github.io/tsgcewd/discoveries.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TS-GC-EWD">
 <meta property="og:title" content="The 24 Hz artefact hidden in public EEG data, TS-GC-EWD, University of Essex">
-<meta property="og:description" content="In 20 of 25 people of a public EEG dataset, the strongest rhythm did not come from the brain. How an inspectable method exposed a resampling artefact, and what changed after correction.">
+<meta property="og:description" content="The leading frequency candidate in 20 of 25 participants was near 24 Hz. Reprocessing 28 raw EEG recordings revealed how this peak arose.">
 <meta property="og:url" content="https://tariqbrighton-rgb.github.io/tsgcewd/discoveries.html">
 <meta property="og:image" content="https://tariqbrighton-rgb.github.io/tsgcewd/assets/img/card-discovery.png">
 <meta property="og:image:width" content="1200">
@@ -22,6 +22,7 @@
 <link rel="preload" href="assets/fonts/sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="research.css">
 
 </head>
 <body>
@@ -38,10 +39,10 @@
 <main id="main">
 <section class="s-read" id="top">
   <div class="wrap">
-    <h1>The strongest rhythm did not come from the brain</h1>
-    <p class="lead">In a public EEG dataset, the strongest signal in 20 of 25 people was an artefact at 24 Hz. It was made when the files were resampled, that is, converted to a lower sampling rate. Accuracy had given no sign of it. The record kept by our method did.</p>
+    <h1>The 24 Hz peak that accuracy missed</h1>
+    <p class="lead">In the released EEG data, TS-GC-EWD ranked a frequency near 24 Hz first for 20 of 25 participants. An independent spectral analysis found the largest peak in the 13–30 Hz range at exactly 24 Hz for 22 of the 25. We returned to the raw recordings to find out why.</p><p class="scope-note">The first figure below refers to the 25 participants in the released epochs. The other three compare two processing orders using all 28 raw recordings.</p>
     <dl class="facts" style="margin-top:2.4rem">
-      <div><dt>20 of 25</dt><dd>people with the strongest evidence near 24 Hz, in the released files</dd></div>
+      <div><dt>20 of 25</dt><dd>participants with the top candidate near 24 Hz</dd></div>
       <div><dt>12.6 to 1.6 dB</dt><dd>mean excess power at 24 Hz, before and after correction</dd></div>
       <div><dt>89.4 to 26.4%</dt><dd>of folds that needed the default rule</dd></div>
       <div><dt>+2.3 points</dt><dd>of balanced accuracy, from 63.1% to 65.4%</dd></div>
@@ -51,26 +52,26 @@
 
 <section class="s-data" id="investigation">
   <div class="wrap">
-    <div class="open"><h2>The investigation in five stages</h2><div><p class="lead">The method did not repair the data by itself. It kept a record that looked wrong, and the record showed us where to look.</p></div></div>
+    <div class="open"><h2>Tracing the source of the peak</h2><div><p class="lead">The software recorded each time it had to fall back on a default rule. That gave us a clue. We tested the suspected cause by changing the processing order ourselves.</p></div></div>
     <ol class="stage5" id="case">
       <li>
         <div><h3><small></small>The scores looked normal</h3><p>We tested the method on a public dataset recorded in China. People imagined moving the left or the right hand. Accuracy was similar to that of most other methods.</p><p class="small">The default rule sets the bands when fewer than two peaks pass the test. A fold is one round of training and testing.</p></div>
         <figure><p class="msg">Accuracy did not show who needed the default rule.</p><ul class="key" id="cohort-key"></ul><div class="chart" data-chart="blind" role="img" aria-label="Scatter plot of 94 people: share of folds with the default partition against accuracy. High and low accuracies occur at both ends."></div><figcaption>One mark for each of 94 people, by origin of the dataset. People with the default in at least half of the folds averaged 62.9%, the others 62.2%.</figcaption></figure>
       </li>
       <li>
-        <div><h3><small></small>The default rule was used far too often</h3><p>Our method records whether the data or the default rule set the bands. In this dataset the rule was needed in 75.3% of folds. In the other three it was between 11% and 18%.</p></div>
+        <div><h3><small></small>One dataset relied heavily on the default rule</h3><p>Our method records whether the data or the default rule set the bands. In this dataset the rule was needed in 75.3% of folds. In the other three it was between 10.9% and 18.2%.</p></div>
         <figure><p class="msg">One dataset stood out.</p><div class="chart" data-chart="cohortfb" role="img" aria-label="Share of folds with a default partition: China 75.3 percent, Netherlands 18.2, Germany 11.2, Austria 10.9."></div><figcaption>Share of folds with the default rule, files as released by the providers.</figcaption></figure>
       </li>
       <li>
-        <div><h3><small></small>One frequency repeated across people</h3><p>In 20 of 25 people, a narrow peak at 24 Hz ranked above every other candidate. In the other datasets this occurred in none of 69. Brain rhythms differ from person to person. A peak that stays at one frequency points to equipment or processing.</p><p class="small">An independent spectral analysis agreed: in 22 of the 25, the strongest peak between 13 and 30 Hz lay at exactly 24.00 Hz.</p></div>
+        <div><h3><small></small>One frequency repeated across people</h3><p>In 20 of 25 people, a narrow peak at 24 Hz ranked above every other candidate. In the other datasets this occurred in none of 69. Brain rhythms differ from person to person. A peak at the same frequency across people prompted us to check the recording equipment and processing steps.</p><p class="small">An independent spectral analysis agreed: in 22 of the 25, the strongest peak between 13 and 30 Hz lay at exactly 24.00 Hz.</p></div>
         <figure><p class="msg">The same peak, person after person. Select one to enlarge it.</p><ul class="key"><li style="--c:var(--orange)"><i></i>strongest near 24 Hz</li><li style="--c:var(--blue)"><i></i>strongest elsewhere</li></ul><div id="crowd" role="group" aria-label="The 25 people of the dataset"></div><div id="who"><p aria-live="polite"></p><div class="chart" role="img" aria-label="Evidence curve of the selected person"></div></div></figure>
       </li>
       <li>
-        <div><h3><small></small>The cause was the order of two steps</h3><p>The amplifier records a large constant voltage, the offset, with the EEG. The files had been resampled from 1000 to 512 Hz before that offset was removed. Resampling leaves a faint copy of it at a new frequency:</p><p class="eq">|1000 − 2 × 512| = 24 Hz</p><p>So people with a larger offset should have a larger peak at 24 Hz, and only there. They did.</p><p class="small">Masking the evidence at 24 Hz lowered the use of the default rule from 75.3% to 3.6%. Masking any of five other frequencies left it between 74.5% and 76.2%.</p></div>
-        <figure><p class="msg">The peak follows the offset at 24 Hz and at no other frequency.</p><div class="chart" data-chart="origin" role="img" aria-label="Rank correlation between the constant voltage of the raw recording and the signal at five frequencies, one dot for each of 25 people. Near zero at 20, 22, 26 and 28 hertz, median 0.77 at 24 hertz."></div><figcaption>One dot per person, 25 people. The bar is the median, 0.77 at 24 Hz. In two people the relation was weak.</figcaption></figure>
+        <div><h3><small></small>The cause was the order of two steps</h3><p>The amplifier records a large constant voltage, the offset, with the EEG. The files had been resampled from 1000 to 512 Hz before that offset was removed. For this conversion, the predicted frequency of a residual copy of the offset was</p><p class="eq">|1000 − 2 × 512| = 24 Hz</p><p>The association with the offset was strongest at 24 Hz. The median rank correlation was 0.77, compared with values close to zero at the four neighbouring frequencies tested.</p><p class="small">Masking the evidence at 24 Hz lowered the use of the default rule from 75.3% to 3.6%. Masking any of five other frequencies left it between 74.5% and 76.2%.</p></div>
+        <figure><p class="msg">The association was strongest at 24 Hz among the five frequencies tested.</p><div class="chart" data-chart="origin" role="img" aria-label="Rank correlation between the constant voltage of the raw recording and the signal at five frequencies, one dot for each of 25 people. Near zero at 20, 22, 26 and 28 hertz, median 0.77 at 24 hertz."></div><figcaption>One dot per person, 25 people. The bar is the median, 0.77 at 24 Hz. In two people the relation was weak.</figcaption></figure>
       </li>
       <li>
-        <div><h3><small></small>The corrected order removed it</h3><p>We returned to the raw recordings of all 28 people and processed them twice. Only the order of two steps differed. The use of the default rule fell from 89.4% to 26.4% of folds, and balanced accuracy rose from 63.1% to 65.4%.</p><p class="small">The use of the rule fell in 24 people, stayed the same in one and rose in three. CSP, the standard method, gained about as much and remained the more accurate one.</p></div>
+        <div><h3><small></small>Changing the order reduced the peak</h3><p>We returned to the raw recordings of all 28 people and processed them twice. Only the order of two steps differed. The use of the default rule fell from 89.4% to 26.4% of folds, and balanced accuracy rose from 63.1% to 65.4%.</p><p class="small">The use of the rule fell in 24 people, stayed the same in one and rose in three. CSP also improved, from 65.6% to 67.6%, and remained more accurate. The improvement was therefore shared by both methods.</p></div>
         <div>
           <h4>As released</h4><ol class="chain" style="margin:.5rem 0 1.8rem"><li><b>Raw EEG</b>1000 Hz</li><li class="bad"><b>Resample</b>to 512 Hz</li><li><b>Remove offset</b>and filter</li><li class="bad"><b>Result</b>24 Hz copy remains</li></ol>
           <h4>Corrected</h4><ol class="chain" style="margin:.5rem 0 0"><li><b>Raw EEG</b>1000 Hz</li><li class="good"><b>Remove offset</b>and filter</li><li><b>Resample</b>to 512 Hz</li><li class="good"><b>Result</b>copy almost absent</li></ol>
@@ -127,7 +128,7 @@
 
 <section class="s-pic" id="calculator">
   <div class="wrap two">
-    <div><h2>Check your sampling rates</h2><p class="lead" style="margin-top:1.2rem">Enter the rates before and after conversion. If a large offset was still present, its first copy would appear at the frequency shown.</p><p>To avoid it, remove the offset or apply a high-pass filter before you change the sampling rate. <a href="guide-artefact.html">Read the guide</a></p></div>
+    <div><h2>Check your sampling rates</h2><p class="lead" style="margin-top:1.2rem">Enter the rates before and after conversion. The calculator shows where a residual copy of an offset could appear. The actual spectrum depends on the conversion filter.</p><p>Compare the spectra before and after offset removal using the same conversion filter. <a href="guide-artefact.html">Read the guide</a></p></div>
     <div class="box">
       <div class="calc"><div><label for="fs1">Original rate (Hz)</label><input id="fs1" type="number" min="10" max="100000" step="1" value="1000" inputmode="numeric"></div><div><label for="fs2">New rate (Hz)</label><input id="fs2" type="number" min="10" max="100000" step="1" value="512" inputmode="numeric"></div></div>
       <p class="eq" id="calc-out" aria-live="polite">24 Hz</p>
@@ -140,8 +141,8 @@
 <section class="s-read" id="further">
   <div class="wrap" style="max-width:var(--wide)">
     <h2>Further findings</h2>
-    <p class="lead" style="margin-top:1.2rem">Three more questions, each with its chart.</p>
-    <details class="fold" id="physiology"><summary>Is the movement response preserved?<span>Yes. The bands kept it to within 0.02 dB on average.</span></summary><div><div class="two wideright">
+    <p class="lead" style="margin-top:1.2rem">Explore the movement response, the contribution of each band and performance on new recordings.</p>
+    <details class="fold" id="physiology"><summary>Is the movement response preserved?<span>The mean beta lateralisation contrast changed by at most 0.02 dB in the reported comparison.</span></summary><div><div class="two wideright">
       <div><p>Imagining a right-hand movement can weaken the 13–30 Hz rhythm more over the left side of the head than over the right. We measured this difference in the original recording and again inside the band the method had assigned to it.</p><p>Simple splits that leave this rhythm in one piece also preserve it. This is a test the method passes, not an advantage over them.</p>
       <ul class="small">
         <li>Right-hand imagery, contrast between electrodes C3 and C4 in dB, held-out folds. Austria: nine people, two sessions. Netherlands: 55 people, calibration and feedback runs.</li>
@@ -155,13 +156,13 @@
       <div><p>Because the bands are explicit, their contribution can be measured. We scrambled one band at a time in the test trials and recorded how much accuracy was lost.</p><p>In the Austrian, German and Dutch datasets the decoder relied mainly on the upper band. In the Chinese dataset it relied on the lower band. There the boundary lay higher, at 17.6 Hz on average against about 9 Hz, partly because of the 24 Hz component, so the lower band contained more of the movement rhythms.</p><p class="small">Version 1.0 with two bands. Source: reliance_participants.csv, article Figure 7.</p></div>
       <figure><ul class="key"><li style="--c:var(--blue)"><i class="dot"></i>lower band scrambled</li><li style="--c:var(--cyan)"><i class="dot"></i>upper band scrambled</li></ul><div class="chart" data-chart="reliance" role="img" aria-label="Accuracy lost when the lower or upper band is scrambled, for each person in four datasets. The upper band matters more in Austria, Germany and the Netherlands, the lower band in China."></div><figcaption>One dot per person. The white bar is the mean.</figcaption></figure>
     </div></div></details>
-    <details class="fold" id="generalisation"><summary>Does it work on a new day, and on a new dataset?<span>On a new day, yes. Between datasets, transfer was weak for every method we tested.</span></summary><div><div class="two wideright">
+    <details class="fold" id="generalisation"><summary>Does it work on a new day, and on a new dataset?<span>The Austrian second-session test reached 75.3%. Transfer between datasets remained weak.</span></summary><div><div class="two wideright">
       <div><p>The Austrian test on a second day reached 75.3% balanced accuracy. For decoders trained on one dataset and tested on another, most averages were between 52% and 65%, where 50% is chance.</p><p class="small">Version 1.0. The datasets differ in equipment, electrodes, instructions, processing and people at once. These data cannot separate those influences, and we do not attribute any difference to culture, ethnicity or nationality.</p></div>
       <figure><div class="seg" data-for="general" role="group" aria-label="Test"><button type="button" data-v="same" aria-pressed="true">Same people, new recording</button><button type="button" data-v="transfer" aria-pressed="false">Other dataset</button></div><div class="chart" data-chart="general" role="img" aria-label="Mean balanced accuracy with 95 percent intervals. New day in Austria: TS-GC-EWD 75.3, fixed 13 hertz 76.8, fixed 18 hertz 74.1. New run in the Netherlands: 57.6, 57.8, 58.4. Transfer between datasets: between 51.6 and 64.7."></div><figcaption>Means and 95% intervals across people. Source: article Figure 9.</figcaption></figure>
     </div></div></details>
   </div>
 </section>
-</main>
+<section class="s-read"><div class="wrap"><h2>Check the results</h2><p class="lead">Compare the group averages for the two processing orders and inspect the spectrum behind the homepage figure.</p><div class="actions"><a class="btn" href="reprocessing.csv" download>Group results (CSV)</a><a class="btn" href="spectrum.csv" download>Median spectra (CSV)</a><a class="btn" href="resources.html#downloads">Data notes</a></div></div></section></main>
 <nav class="pager" aria-label="Next page"><div class="wrap"><a href="technology.html"><span>Next</span><b>Technology</b><span>How the method finds its bands</span></a></div></nav>
 <footer>
   <div class="wrap">

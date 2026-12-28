@@ -22,6 +22,7 @@
 <link rel="preload" href="assets/fonts/sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="research.css">
 
 </head>
 <body>
@@ -40,9 +41,9 @@
   <div class="wrap prose">
     <h1 class="tool">Data</h1>
     <p class="small" style="margin-top:1rem">The code will be released with the article. Reviewers can ask for <a href="software.html#access">access</a> today.</p>
-<p>The study uses four public datasets. They are not copied here. Please download them from the original sources and follow their terms.</p>
+<p>The four datasets below form the 94-person benchmark (25 + 9 + 5 + 55). The separate replay study used 109 PhysioNet participants and the nine Austrian participants. The two totals overlap. Download recordings from their original providers and follow their terms.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Table: Cohort in the article, Dataset, Participants, Source"><table class="stack"><thead><tr><th scope="col">Cohort in the article</th><th scope="col">Dataset</th><th scope="col">Participants</th><th scope="col">Source</th></tr></thead><tbody><tr><th scope="row">China</th><td data-h="Dataset">A multi-paradigm EEG dataset for studying upper limb rehabilitation exercises</td><td data-h="Participants">28 released (25 in the cleaned epochs that we received)</td><td data-h="Source">Article: <a href="https://doi.org/10.1038/s41597-025-06147-6">https://doi.org/10.1038/s41597-025-06147-6</a> <br> Raw: <a href="https://doi.org/10.6084/m9.figshare.28831730.v2">https://doi.org/10.6084/m9.figshare.28831730.v2</a> <br> Preprocessed: <a href="https://doi.org/10.6084/m9.figshare.28837016.v2">https://doi.org/10.6084/m9.figshare.28837016.v2</a></td></tr><tr><th scope="row">Austria</th><td data-h="Dataset">BCI Competition IV, dataset 2a</td><td data-h="Participants">9</td><td data-h="Source"><a href="https://www.bbci.de/competition/iv/download/">https://www.bbci.de/competition/iv/download/</a></td></tr><tr><th scope="row">Germany IVa</th><td data-h="Dataset">BCI Competition III, dataset IVa</td><td data-h="Participants">5</td><td data-h="Source"><a href="https://www.bbci.de/competition/iii/download/">https://www.bbci.de/competition/iii/download/</a></td></tr><tr><th scope="row">Netherlands</th><td data-h="Dataset">Psychological and Cognitive Factors in Motor Imagery Brain Computer Interfaces</td><td data-h="Participants">55</td><td data-h="Source"><a href="https://doi.org/10.34894/Z7ZVOD">https://doi.org/10.34894/Z7ZVOD</a></td></tr></tbody></table></div>
-<h2>Folder structure</h2>
+<h2>Folder structure</h2><p>These are the inputs expected by the analysis scripts. The published Chinese preprocessed files use the EEGLAB <code>.set</code> format. The study used derived, cleaned left/right imagery epochs in <code>.mat</code> files. Confirm the preprocessing and participant selection before trying to reproduce the 25-person analysis. Renaming files will not convert them.</p>
 <pre tabindex="0"><code>TSGCEWD_DATA/
   Chinese_Data/        S201_MI_left_right_clean.mat, ...   (left/right-hand motor-imagery epochs, 512 Hz)
   IV2a_Data/
@@ -53,7 +54,7 @@
   biosig-3.9.8-Windows-64bit/</code></pre>
 <p>Experiment 19 reads the raw Chinese recordings (EEGLAB <code>.set</code> and <code>.fdt</code> files). Put them in a folder <code>raw</code> inside the working folder that you pass to the <code>X19_*</code> functions.</p>
 <h2>Before you use the preprocessed Chinese data</h2>
-<p>They contain a narrow artefact at 24 Hz. See <a href="guide-artefact.html">step 6</a>.</p>
+<p>They contain a narrow artefact at 24 Hz. See <a href="guide-artefact.html">the artefact guide</a>.</p>
   </div>
 </section>
 </main>

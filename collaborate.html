@@ -22,6 +22,7 @@
 <link rel="preload" href="assets/fonts/sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="research.css">
 
 </head>
 <body>
@@ -38,9 +39,9 @@
 <section class="s-read" id="top">
   <div class="wrap">
     <h1>Work with us</h1>
-    <p class="lead">Start with one small exchange. Send the processing history of one dataset. We will run the inspector with you and share the report.</p>
+    <p class="lead">Help test whether a brain–computer interface can recognise an unreliable signal before it issues a command. We welcome EEG laboratories, device engineers and rehabilitation teams.</p>
     <div class="actions"><a class="btn main" href="mailto:m.t.sadiq@essex.ac.uk?subject=One%20dataset%20for%20the%20Signal%20Integrity%20Inspector&amp;body=Dataset%20and%20task%3A%0AAmplifier%20and%20sampling%20rate%3A%0AProcessing%20steps%2C%20in%20order%3A%0AQuestion%3A%0A">Send a processing history</a></div>
-    <p class="small">Who owns the data? You do. The recording stays with you, because the inspector runs on your device. Nothing will be published without your agreement. Please send no personal data and no recordings by email.</p>
+    <p class="small">For a first review, send the processing steps and sampling rates only. Please leave out personal information and recordings. The inspector analyses files on your device. Use only recordings you have permission to process.</p>
   </div>
 </section>
 
@@ -48,26 +49,26 @@
   <div class="wrap">
     <h2>Three ways to start</h2>
     <div class="three" style="margin-top:2rem">
-      <div><h3>EEG groups</h3><p>We are looking for groups that know how their recordings were processed. The report shows where the bands came from, how stable they are and which narrow peaks stand out.</p><p><a href="check.html">Try the inspector first</a></p></div>
-      <div><h3>Embedded engineers</h3><p>The workload, storage and 16-bit behaviour of the decoder have been counted. We are looking for groups with microcontroller or FPGA platforms to measure delay and energy.</p><p><a href="mailto:m.t.sadiq@essex.ac.uk?subject=Embedded%20implementation%20of%20TS-GC-EWD&amp;body=Platform%3A%0AExperience%20with%20fixed-point%20signal%20processing%3A%0AAim%3A%0A">Discuss an implementation</a></p></div>
-      <div><h3>Clinicians and therapists</h3><p>Before any study with patients, we need to know what a clinician must see to trust a decoder, and where it could help in hand rehabilitation. A first conversation needs no commitment.</p><p><a href="mailto:m.t.sadiq@essex.ac.uk?subject=Clinical%20perspective%20on%20EEG%20decoding">Share a clinical perspective</a></p></div>
+      <div><h3>EEG groups</h3><p>Bring the processing history of one dataset. Run the inspector locally with us and compare its flags with known processing events. We can then document detected faults, missed faults and false alarms.</p><p><a href="check.html">Try the inspector first</a></p></div>
+      <div><h3>Embedded engineers</h3><p>Run the same decoder on a microcontroller and an FPGA. Compare energy per decision, memory use and worst-case delay against reference predictions.</p><p><a href="mailto:m.t.sadiq@essex.ac.uk?subject=Embedded%20implementation%20of%20TS-GC-EWD&amp;body=Platform%3A%0AExperience%20with%20fixed-point%20signal%20processing%3A%0AAim%3A%0A">Discuss an implementation</a></p></div>
+      <div><h3>Clinicians and therapists</h3><p>Help define a hand rehabilitation task. Which errors would interrupt therapy? When should a device wait? An initial workshop could turn these questions into testable requirements.</p><p><a href="mailto:m.t.sadiq@essex.ac.uk?subject=Clinical%20perspective%20on%20EEG%20decoding">Share a clinical perspective</a></p></div>
     </div>
   </div>
 </section>
 
 <section class="s-pic" id="opportunities">
   <div class="wrap">
-    <div class="open"><h2>What we bring, and what we seek</h2></div>
+    <div class="open"><h2>Joint research opportunities</h2></div>
     <div class="scroll"><table class="stack">
-      <thead><tr><th scope="col" style="width:22%">Partner</th><th scope="col">What we bring</th><th scope="col">What we are looking for</th></tr></thead>
+      <thead><tr><th scope="col" style="width:22%">Partner</th><th scope="col">What we bring</th><th scope="col">Proposed joint work</th></tr></thead>
       <tbody>
         <tr><th scope="row">EEG researchers</th><td data-h="We bring">Software, benchmark protocol and the 24 Hz case</td><td data-h="We seek">Independent evaluation, and recordings whose processing history is known</td></tr>
-        <tr><th scope="row">Neuroscience laboratories</th><td data-h="We bring">An inspectable partition with a record of defaults</td><td data-h="We seek">Reproducible studies in which signal processing is reported and checked</td></tr>
+        <tr><th scope="row">Neuroscience laboratories</th><td data-h="We bring">An inspectable partition with a record of defaults</td><td data-h="We seek">Measure changes in beta lateralisation across sites and recording sessions</td></tr>
         <tr><th scope="row">Embedded engineers</th><td data-h="We bring">Counted operations, storage estimate, 16-bit simulation and reference decisions</td><td data-h="We seek">Microcontroller and FPGA implementation with measured delay and energy</td></tr>
         <tr><th scope="row">Clinical researchers</th><td data-h="We bring">Working research software for replayed recordings</td><td data-h="We seek">Requirements, workflows and the design of a future feasibility study</td></tr>
-        <tr><th scope="row">Industry</th><td data-h="We bring">A fixed, counted processing path under the MIT licence</td><td data-h="We seek">Integration and engineering evaluation in EEG systems</td></tr>
+        <tr><th scope="row">Industry</th><td data-h="We bring">A fixed, counted processing path under the MIT licence</td><td data-h="We seek">Benchmark memory, latency and energy on an existing EEG platform</td></tr>
         <tr><th scope="row">Research funders</th><td data-h="We bring">Preliminary evidence, an international team and defined decision points</td><td data-h="We seek">Support for independent validation and hardware development. <a href="future.html#programme">Proposed programme</a></td></tr>
-        <tr><th scope="row">Research software engineers</th><td data-h="We bring">Three implementations and agreement tests</td><td data-h="We seek">Packaging, testing, and links to MNE-Python, MOABB and streaming tools</td></tr>
+        <tr><th scope="row">Research software engineers</th><td data-h="We bring">Three implementations and agreement tests</td><td data-h="We seek">Develop an integration test using a shared EEG example and compare predictions across tools</td></tr>
       </tbody></table></div>
   </div>
 </section>

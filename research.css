@@ -1,0 +1,18 @@
+/* Presentation refinements for the research pages */
+.hero h1{font-size:clamp(2.25rem,4.3vw,4.05rem);text-wrap:balance;line-height:1.07}
+h1,h2,h3{text-wrap:balance}
+.hero .lead,.hero .fault .msg,.say2 p,.scope-note{text-wrap:pretty}
+.hero .actions{flex-wrap:wrap;gap:.75rem}
+.hero .actions .btn{white-space:normal;text-align:center}
+.hero .fault .msg{min-height:2.9em}
+.scope-note{margin:1.6rem 0 0;padding:.3rem 0 .3rem 1.1rem;border-left:3px solid var(--blue);max-width:75ch}
+.timing-key,.download-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem 2rem;margin-top:2rem}
+.timing-key>div,.download-grid>div{border-top:1px solid var(--ink3);padding-top:1rem;display:flex;flex-direction:column;align-items:flex-start}
+.timing-key p,.download-grid p{margin:.55rem 0 .8rem;color:var(--ink2)}
+.download-grid a{margin-top:auto;display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+#engineering-summary .lead{margin-top:1.25rem}
+#engineering-summary .actions{margin-top:1.4rem}
+#downloads .scope-note{max-width:95ch}
+#evidence td{overflow-wrap:anywhere}
+@media(max-width:58em){.timing-key,.download-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:40em){.timing-key,.download-grid{grid-template-columns:1fr;gap:1.1rem}.hero .lead{font-size:1.1rem}.hero .actions{gap:.6rem}.hero .actions .btn{font-size:1rem;flex:1 1 8.3rem;padding:.7rem .5rem}.hero h1{font-size:clamp(2.05rem,8vw,2.7rem)}.hero .fault .msg{min-height:0}}

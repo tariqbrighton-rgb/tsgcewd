@@ -22,6 +22,7 @@
 <link rel="preload" href="assets/fonts/sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="research.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "TS-GC-EWD", "description": "Research software that learns inspectable frequency bands from multichannel EEG and decodes imagined movement. Browser tools, and Python and MATLAB code.", "softwareVersion": "1.1.0", "applicationCategory": "EducationalApplication", "applicationSubCategory": "Research software for EEG", "operatingSystem": "Any, in a web browser", "url": "https://tariqbrighton-rgb.github.io/tsgcewd/software.html", "license": "https://opensource.org/license/mit", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@type": "Person", "name": "Muhammad Tariq Sadiq", "affiliation": "University of Essex", "identifier": "https://orcid.org/0000-0002-7410-5951"}}</script>
 </head>
 <body>
@@ -38,8 +39,8 @@
 <main id="main">
 <section class="s-read" id="top">
   <div class="wrap">
-    <h1>Run it, test it, inspect it</h1>
-    <p class="lead">Two tools run in your browser without installation, and your recordings stay on your device. The same method exists in MATLAB and Python, with matching results.</p>
+    <h1>Inspect EEG and replay a decoder</h1>
+    <p class="lead">Check a recording for unusual peaks, replay imagined hand movements or test how the method selects frequency bands. The browser processes files on your device.</p>
   </div>
 </section>
 
@@ -65,7 +66,7 @@
 
 <section class="s-pic" id="film">
   <div class="wrap">
-    <div class="open"><h2>The decoder at work</h2><div><p class="lead">Thirty-three seconds, four times faster than life. The decoder gets 14 of 15 attempts right for this person. The average over 109 people was 62.7%.</p></div></div>
+    <div class="open"><h2>The decoder at work</h2><div><p class="lead">This 33-second film shows recorded EEG at four times the original speed. The decoder gets 14 of 15 attempts right for this person. The average over 109 people was 62.7%.</p></div></div>
     <video controls preload="none" width="1280" height="720" poster="assets/video/decoder-poster.jpg" aria-describedby="film-text"><source src="assets/video/decoder.mp4" type="video/mp4"><track kind="captions" src="assets/video/decoder.vtt" srclang="en-GB" label="English"></video>
     <details><summary>Transcript</summary><div id="film-text"><ul><li>Recorded EEG of one person plays from right to left at four times its true speed. The shaded part marks the time in which the person imagined closing one fist.</li><li>The decoder uses past samples only. Four seconds after each instruction it decides: left or right fist. The first four decisions are correct.</li><li>The fifth decision is wrong. The person imagined the right fist, and the decoder said left.</li><li>The recording goes on. The decoder was trained on earlier recordings of the same person and is not changed during the test.</li><li>14 of 15 decisions are correct. This person was decoded well. The average over 109 people was 62.7%, where 50% is chance.</li></ul></div></details>
   </div>
@@ -95,7 +96,7 @@ m10 = TSGCEWD(fs=100, scaling="minmax").fit(X_train)</code></pre>
         <ul class="rows" style="margin-top:.8rem">
           <li><h4><a href="guide-installation.html">Installation</a></h4><p>Python or MATLAB, and a first test.</p></li>
           <li><h4><a href="guide-data.html">Data</a></h4><p>The four public datasets and their folders.</p></li>
-          <li><h4><a href="guide-reproduce.html">Reproduction</a></h4><p>Every experiment, its script and its expected result.</p></li>
+          <li><h4><a href="guide-reproduce.html">Reproduction</a></h4><p>Experiment folders, available scripts, reference values and archive limitations.</p></li>
           <li><h4><a href="guide-artefact.html">The 24 Hz artefact</a></h4><p>What it is and how to avoid it.</p></li>
         </ul>
       </div>
@@ -105,7 +106,7 @@ m10 = TSGCEWD(fs=100, scaling="minmax").fit(X_train)</code></pre>
 
 <section class="s-pic" id="agreement">
   <div class="wrap">
-    <div class="open"><h2>Three languages, one result</h2><div><p class="lead">MATLAB produced the results of the article. Python and the browser version were tested against it before they were used for anything else.</p></div></div>
+    <div class="open"><h2>Agreement across MATLAB, Python and the browser</h2><div><p class="lead">MATLAB produced the results of the article. Python and the browser version were tested against it before they were used for anything else.</p></div></div>
     <figure><div class="chart" data-chart="repro" role="img" aria-label="Agreement between implementations. Python reproduced 4,700 of 4,700 MATLAB partitions with equal bands and boundaries. The browser version made the same 60 of 60 predictions as Python on the reference signals."></div></figure>
     <details><summary>What was compared</summary><div><ul>
       <li>MATLAB and Python: all 4,700 folds of the main benchmark, for both versions and for both settings of the number of bands, 18,800 fits in total. The partition, the number of bands and the use of the default were equal in every fit. Accuracy was equal in 18,789. The other 11 differ by one trial close to the decision limit.</li>
@@ -117,7 +118,7 @@ m10 = TSGCEWD(fs=100, scaling="minmax").fit(X_train)</code></pre>
 
 <section class="s-data" id="embedded">
   <div class="wrap">
-    <div class="open"><h2>Towards a small device</h2><div><p class="lead">The processing path is fixed, its cost is counted, and decisions hold at 16 bits in simulation. That is a measured starting point for hardware.</p><p class="kind">Proposed. No chip, microcontroller version or integrated device has been built or measured.</p></div></div>
+    <div class="open"><h2>Towards a small device</h2><div><p class="lead">A 16-bit simulation reproduced 13,542 of 13,553 reference decisions (99.92%). The next engineering test is to measure timing, memory and energy on a physical processor.</p><p class="kind">Proposed. No chip, microcontroller version or integrated device has been built or measured.</p></div></div>
     <figure><div class="chart" data-chart="fpga" role="img" aria-label="Proposed architecture in five boxes. An existing amplifier, then conditioning, band filters, weights and a rule, and a decision with its record. Calibration in software supplies the bands, the weights and the rule."></div><figcaption>Dashed outlines mark proposed parts. The amplifier is an external, existing instrument.</figcaption></figure>
     <div class="three gap">
       <div><h3>Known today</h3><p>340,480 multiplications a second and about 10.5 KB of 16-bit storage with two bands. <a href="computing.html#engineering">Specification</a></p></div>

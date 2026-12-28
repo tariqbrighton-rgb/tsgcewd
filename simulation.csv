@@ -1,0 +1,7 @@
+method,mean_seconds_per_run,minimum_s,maximum_s,median_frequency_error_Hz,mean_frequency_error_Hz,mean_source_correlation,mixing_index,boundary_error_Hz
+TS-GC-EWD,0.156,0.101,0.224,0.186,0.574,0.964,0.112,0.622
+Adapted MEWT,0.156,0.084,0.275,0.217,1.889,0.899,0.214,1.416
+"MVMD, own search",11.058,4.06,29.268,0.386,0.508,0.977,0.093,0.31
+"MVMD, our mode count",0.541,0.217,4.13,0.427,1.052,0.919,0.138,0.741
+"MVMD, true mode count",0.337,0.113,2.847,0.408,0.841,0.941,0.109,0.717
+MEMD,20.677,2.464,41.965,1.199,1.971,0.913,0.209,0.874

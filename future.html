@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trustworthy neural interfaces, a proposed programme, TS-GC-EWD, University of Essex</title>
-<meta name="description" content="How can a wearable decoder know when its signal is good enough to act on? A proposed research programme on signal integrity, uncertainty and small devices, built on the TS-GC-EWD project.">
+<meta name="description" content="Can signal checks reduce wrong commands without making a device wait too often? A proposed research programme on signal integrity, uncertainty and small devices, built on the TS-GC-EWD project.">
 <meta name="author" content="Muhammad Tariq Sadiq, University of Essex">
 <link rel="canonical" href="https://tariqbrighton-rgb.github.io/tsgcewd/future.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TS-GC-EWD">
 <meta property="og:title" content="Trustworthy neural interfaces, a proposed programme, TS-GC-EWD, University of Essex">
-<meta property="og:description" content="How can a wearable decoder know when its signal is good enough to act on? A proposed research programme on signal integrity, uncertainty and small devices, built on the TS-GC-EWD project.">
+<meta property="og:description" content="Can signal checks reduce wrong commands without making a device wait too often? A proposed research programme on signal integrity, uncertainty and small devices, built on the TS-GC-EWD project.">
 <meta property="og:url" content="https://tariqbrighton-rgb.github.io/tsgcewd/future.html">
 <meta property="og:image" content="https://tariqbrighton-rgb.github.io/tsgcewd/assets/img/card-people.png">
 <meta property="og:image:width" content="1200">
@@ -22,6 +22,7 @@
 <link rel="preload" href="assets/fonts/sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="research.css">
 <script>(function(){var m={'#tool':'check.html','#more':'#scan','#chip':'software.html#embedded','#plan':'#roadmap','#vision':'#question','#mix':'check.html#strength'},t=m[location.hash];if(t)location.replace(t)})()</script>
 </head>
 <body>
@@ -40,9 +41,9 @@
   <div class="wide">
     <img src="assets/img/photo/lanzhou-setup-crop.jpg" width="770" height="590" style="object-position:0 50%" alt="Two hands in orange and black motorised gloves rest on a desk beside two white control units.">
     <div class="say2">
-      <h1>Trustworthy neural interfaces</h1>
-      <p class="lead">This page describes proposed work. Completed work is marked.</p>
-      <p>The programme starts from the results of the Royal Society project. It needs new funding, partners and approvals.</p>
+      <h1>When should a brain–computer interface wait?</h1>
+      <p class="lead">An unreliable EEG signal could trigger an unintended command. We propose to test whether a wearable decoder can recognise that risk and withhold its decision.</p>
+      <p>The Royal Society project exposed a processing artefact in recorded EEG. We are seeking funding and partners for independent tests, hardware development and studies with volunteers, subject to approval.</p>
       <div class="actions"><a class="btn main" href="#programme">See the programme</a><a class="btn" href="collaborate.html">Work with us</a></div>
       <p class="small">Rehabilitation gloves in the Lanzhou recordings with a healthy volunteer. Our decoder did not control them. Photo: Lanzhou group.</p>
     </div>
@@ -52,11 +53,11 @@
 <section class="s-read" id="question">
   <div class="wrap" style="max-width:var(--wide)">
     <h2>The research question</h2>
-    <p class="quote" style="margin:1.4rem 0 1.6rem;max-width:40ch">How can a wearable decoder know when its signal is good enough to act on?</p>
+    <p class="quote" style="margin:1.4rem 0 1.6rem;max-width:40ch">Can signal checks reduce wrong commands without making a device wait too often?</p>
     <div class="three">
       <div><h3>Why it matters</h3><p>In the South London Stroke Register, 77% of people with a first stroke had arm weakness in the acute stage. Rehabilitation devices that act on brain signals must notice when a signal is poor. <a href="https://doi.org/10.1161/01.str.32.6.1279">Lawrence <i>et al</i> 2001</a></p></div>
-      <div><h3>Why it is open</h3><p>Signal quality, uncertainty and efficiency are usually studied apart. Quality checks run offline, and uncertainty estimates assume clean input.</p></div>
-      <div><h3>What is needed</h3><p>Tests that find recording faults, honest estimates of uncertainty, and one small design in which both run beside the decoder.</p></div>
+      <div><h3>What remains open</h3><p>Researchers have tested <a href="https://pubmed.ncbi.nlm.nih.gov/42805221/">withholding uncertain predictions</a>. <a href="https://pubmed.ncbi.nlm.nih.gov/42790484/">Unfamiliar EEG patterns</a> can still be hard to recognise. Can the record of how bands were chosen improve those decisions?</p></div>
+      <div><h3>What is needed</h3><p>Compare confidence estimates alone with confidence plus signal checks. At the same fraction of decisions withheld, measure wrong commands across sessions, then measure delay and energy on a device.</p></div>
     </div>
     <figure style="margin-top:clamp(40px,5vw,68px)"><p class="msg">The route from a recording to therapy. Only the first step is done.</p><div class="chart" data-chart="path" role="img" aria-label="Four steps in a row. Recording: public recordings, analysed and replayed, done. Checked decision: proposed. Live volunteers at two sites: proposed. Hand therapy: later, only with approval and a clinical partner."></div></figure>
   </div>
@@ -89,7 +90,7 @@
       <thead><tr><th scope="col" style="width:24%">Need</th><th scope="col">Evidence today</th><th scope="col">Open question</th></tr></thead>
       <tbody>
         <tr><th scope="row">Signal integrity</th><td data-h="Today">An inspectable method led to a hidden 24 Hz artefact, with its cause and correction. <a href="discoveries.html">Investigation</a></td><td data-h="Open">Which other artefacts can be detected, and how reliably?</td></tr>
-        <tr><th scope="row">Uncertainty</th><td data-h="Today">Every use of the default rule is recorded. The record does not predict a person’s accuracy. <a href="live.html#tested">Live results</a></td><td data-h="Open">When should a decoder withhold a decision?</td></tr>
+        <tr><th scope="row">Uncertainty</th><td data-h="Today">Every use of the default rule is recorded. Its value for predicting individual errors remains unproven. <a href="live.html#tested">Replay results</a></td><td data-h="Open">When should a decoder withhold a decision?</td></tr>
         <tr><th scope="row">Small devices</th><td data-h="Today">Counted workload, about 10.5 KB of storage, 99.92% of decisions unchanged at 16 bits in simulation. <a href="computing.html#engineering">Specification</a></td><td data-h="Open">What delay, power and energy does real hardware need?</td></tr>
         <tr><th scope="row">Validation</th><td data-h="Today">94 people in the main benchmark, 118 in the live replay, four public datasets and PhysioNet. <a href="resources.html#protocols">Protocols</a></td><td data-h="Open">Does it hold for live users, at independent sites?</td></tr>
         <tr><th scope="row">Team</th><td data-h="Today">A working partnership between Essex and Lanzhou, with shared methods and code. <a href="team.html">Team</a></td><td data-h="Open">Which clinical and engineering partners should join?</td></tr>
@@ -102,7 +103,7 @@
 
 <section class="s-data" id="programme">
   <div class="wrap">
-    <div class="open"><h2>Three packages and one line of validation</h2><div><p class="lead">Each part has one question, one measure and one decision. A part continues only if its measure supports it.</p><p class="kind">Proposed research, subject to funding.</p></div></div>
+    <div class="open"><h2>Three questions for the next study</h2><div><p class="lead">Each part has one question, one measure and one decision. A part continues only if its measure supports it.</p><p class="kind">Proposed research, subject to funding.</p></div></div>
     <div class="wp q"><div><h3><small>1. Integrity</small>Which processing and equipment faults can be found from the recording alone?</h3><p>The first phase is limited to faults with a known cause.</p></div><div><h4>Measure</h4><p>Sensitivity and false alarms on independent recordings with known faults</p></div><div><h4>Decision</h4><p>Continue with the types of fault that can be found in data from more than one system</p></div><div><h4>Result</h4><p>Tested detection methods, annotated benchmark recordings and open signal-integrity reports</p></div></div>
     <div class="wp q"><div><h3><small>2. Uncertainty</small>When should a decoder withhold a decision?</h3><p>Standard calibration methods come first. The present record of defaults is not a measure of confidence.</p></div><div><h4>Measure</h4><p>Calibration, and accuracy at a stated share of withheld decisions</p></div><div><h4>Decision</h4><p>Add integrity information only if it improves on standard calibration</p></div><div><h4>Result</h4><p>Uncertainty estimates tested across people and sessions, also for neural networks trained on many people</p></div></div>
     <div class="wp q"><div><h3><small>3. Device</small>What delay and energy does the complete design need?</h3><p>A low-power microcontroller is compared with an FPGA first. <a href="software.html#embedded">Proposed architecture</a></p></div><div><h4>Measure</h4><p>Delay, energy and equality with the reference software, for the complete design</p></div><div><h4>Decision</h4><p>Choose one platform by measurement</p></div><div><h4>Result</h4><p>An experimental prototype with published measurements and test vectors</p></div></div>
@@ -113,7 +114,7 @@
 <section class="s-read" id="award">
   <div class="wrap">
     <h2>What further funding would deliver</h2>
-    <p class="lead" style="margin-top:1.2rem">The first award showed that an inspectable method can work and what it can reveal. It did not include hardware, new recordings or clinical partners.</p>
+    <p class="lead" style="margin-top:1.2rem">New funding would take the work from stored recordings to an instrumented prototype and a two-site study. The first technical milestone is a comparison against standard uncertainty estimates using independently documented faults.</p>
     <div class="scopebox"><h3>What an award would provide</h3>
       <dl class="answers" style="margin-top:1rem">
         <div><dt>Duration</dt><dd>Proposed, to be set with the funder</dd></div>
@@ -139,7 +140,7 @@
 
 <section class="s-pic" id="roadmap">
   <div class="wrap">
-    <div class="open"><h2>Roadmap with decision points</h2><div><p class="lead">Solid lines mark completed work. Dashed lines mark work that depends on funding, evidence and approval.</p></div></div>
+    <div class="open"><h2>Roadmap with decision points</h2><div><p class="lead">The method and software tests are complete. Device development and prospective validation require funding, partners and approvals.</p></div></div>
     <ol class="road">
       <li><p class="when">Stage 1. Royal Society research, to February 2027</p><h3>Scientific foundations</h3><ul><li>Decomposition method</li><li>Simulated benchmark and 94 people</li><li>Origin and correction of the 24 Hz artefact</li><li>Article in revision</li></ul></li>
       <li><p class="when">Stage 2. Completed additional software work</p><h3>Computational feasibility</h3><ul><li>Three implementations with agreement tests</li><li>Decoder replayed for 118 people</li><li>Signal Integrity Inspector</li><li>Workload count and 16-bit simulation</li></ul></li>
@@ -156,7 +157,7 @@
     <div class="four" style="margin-top:2rem">
       <div><h3>People with limited hand movement</h3><p>In the longer term, rehabilitation technology that knows when to wait.</p></div>
       <div><h3>Clinicians and therapists</h3><p>Decoders that show what a decision rests on, and state when the signal is not good enough.</p></div>
-      <div><h3>EEG researchers</h3><p>Processing faults found before publication, and results that others can repeat.</p></div>
+      <div><h3>EEG researchers</h3><p>A way to check processing histories and investigate suspicious peaks before publishing results.</p></div>
       <div><h3>Developers of devices</h3><p>A fixed, counted processing path with a record that can support verification.</p></div>
     </div>
   </div>

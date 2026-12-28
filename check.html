@@ -22,6 +22,7 @@
 <link rel="preload" href="assets/fonts/sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="research.css">
 
 </head>
 <body>
@@ -40,7 +41,7 @@
   <div class="wrap two">
     <div>
       <h1 class="tool">Signal Integrity Inspector</h1>
-      <p class="lead" style="margin-top:1rem">Examines an EEG recording before a decoder learns from it. The example is ready: a simulated recording with a hidden artefact.</p>
+      <p class="lead" style="margin-top:1rem">Check a recording before training a decoder. Look for narrow peaks, see how the software selected the bands and test whether the boundaries remain stable. Start with either simulation or open your own file.</p>
       <div class="actions" style="margin:1.4rem 0 .8rem"><button class="btn main" type="button" data-sample="fault">Find the hidden artefact</button><button class="btn" type="button" data-sample="clear">Two clear rhythms</button></div>
       <p class="small">Both examples are simulated. Your own recording stays on your device. Nothing is uploaded.</p>
       <p class="small">No file at hand? <button class="link" type="button" id="example-file">Save an example file</button> and open it here to see the format.</p>
@@ -65,7 +66,7 @@
 
 <section class="s-pic" id="strength">
   <div class="wrap two wideright">
-    <div><h2>How strong must an artefact be?</h2><p class="lead" style="margin-top:1.2rem">Add a 24 Hz component to a simulated recording and follow two separate measures: the use of the default rule and the search for narrow peaks.</p><p>The narrow peak becomes visible before the bands give way. That is why the inspector reports both.</p></div>
+    <div><h2>How strong must an artefact be?</h2><p class="lead" style="margin-top:1.2rem">Add a 24 Hz component to a simulated recording and follow two separate measures: the use of the default rule and the search for narrow peaks.</p><p>In this simulation, the peak is visible before the partition changes. The inspector reports both measures.</p></div>
     <figure id="mix"><p class="msg">The narrow peak shows first. The bands change later.</p>
       <label for="amount">Strength of the added component</label>
       <input type="range" id="amount" min="0" max="5" step="1" value="0" disabled>
@@ -83,7 +84,7 @@
 
 <section class="s-read" id="how">
   <div class="wrap">
-    <h2>Reading the result</h2><p class="lead" style="margin-top:1.2rem">The inspector answers three separate questions: where the bands came from, how stable they are, and whether narrow peaks are present. It does not measure decoding confidence or clinical safety.</p>
+    <h2>Act on the result</h2><p class="lead" style="margin-top:1.2rem">The inspector answers three separate questions: where the bands came from, how stable they are, and whether narrow peaks are present. If a warning appears, compare the peak with the original recording and check when the offset was removed. <a href="guide-artefact.html">Follow the resampling checks</a>. The report does not measure decoding confidence or clinical safety.</p>
     <div class="rows">
       <div><h3>Data-driven partition</h3><p>At least two separate peaks passed the test in most of the ten checks. This does not prove that they are brain rhythms. Pure noise usually gives the same result.</p></div>
       <div><h3>Inspect further</h3><p>The default rule was needed in at least five of ten checks, or a narrow peak lies where a file conversion could have put it. Weak evidence in a sound recording can have the same effect.</p></div>
@@ -102,14 +103,14 @@
 
 <section class="s-data" id="tested">
   <div class="wrap">
-    <div class="open"><h2>Tested on recordings with a known artefact</h2><div><p class="lead">The 24 Hz investigation supplied 28 recordings with the artefact and the same 28 without it.</p></div></div>
+    <div class="open"><h2>Tested on recordings with a known artefact</h2><div><p class="lead">We tested recordings from the same 28 participants before and after correcting the processing order. A flag identifies a recording for investigation. It cannot establish the cause.</p></div></div>
     <dl class="facts">
       <div><dt>26 of 28</dt><dd>recordings with the artefact needed the default rule</dd></div>
       <div><dt>28 of 28</dt><dd>had a narrow peak where the conversion test expected it, so all 28 were flagged</dd></div>
       <div><dt>3 of 28</dt><dd>were still flagged after correction</dd></div>
       <div><dt>9 of 103</dt><dd>recordings from six other public datasets were flagged</dd></div>
     </dl>
-    <p class="small" style="margin-top:1.4rem;max-width:52rem">The recordings of the first three numbers were single trials joined together, and the tool received the original sampling rate. We do not know whether the nine recordings in the last number contain an artefact. This was a test on one known artefact and not a general validation. Whether a boundary stays in place in the ten checks says little about its origin: boundaries set by the artefact were very stable.</p>
+    <p class="small" style="margin-top:1.4rem;max-width:52rem">For the first three results, we joined trials from each participant and supplied the original sampling rate. We do not know whether the nine recordings in the last number contain an artefact. This was a test on one known artefact and not a general validation. Whether a boundary stays in place in the ten checks says little about its origin: boundaries set by the artefact were very stable.</p>
   </div>
 </section>
 </main>

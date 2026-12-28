@@ -1,0 +1,5 @@
+participants,metric,unit,resampled_first,offset_removed_first
+28,Mean excess power at 24 Hz,dB,12.6,1.6
+28,Folds using default,%,89.4,26.4
+28,TS-GC-EWD automatic balanced accuracy,%,63.1,65.4
+28,CSP balanced accuracy,%,65.6,67.6

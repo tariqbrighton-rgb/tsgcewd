@@ -22,6 +22,7 @@
 <link rel="preload" href="assets/fonts/sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="research.css">
 
 </head>
 <body>
@@ -40,11 +41,11 @@
   <div class="wrap prose">
     <h1 class="tool">The 24 Hz resampling artefact</h1>
     <p class="small" style="margin-top:1rem">The code will be released with the article. Reviewers can ask for <a href="software.html#access">access</a> today.</p>
-<p><strong>What happens.</strong> A DC-coupled amplifier records a constant offset that can be much larger than the EEG. If the signal is resampled before this offset is removed, a small part of the offset appears at a new frequency. From 1000 to 512 Hz this frequency is |1000 - 2 x 512| = <strong>24 Hz</strong>, in the middle of the beta band.</p>
-<p><strong>How we know.</strong> (1) The frequency follows from the two sampling rates. (2) In the public data, the 24-Hz amplitude follows the offset of the raw recording (median rank correlation 0.77 over 25 participants; between -0.01 and 0.01 at the control frequencies). (3) When the offset is removed first, and nothing else is changed, the line disappears: the excess at 24 Hz falls from 12.6 to 1.6 dB.</p>
-<p><strong>What it is not.</strong> It is not brain activity, and it says nothing about the participants or their country.</p>
-<p><strong>How to avoid it.</strong> Remove the offset, or apply a high-pass filter, <em>before</em> resampling. Then look at the spectrum for narrow lines that have the same frequency in most participants.</p>
-<p>Try it on a simulated signal:</p>
+<p><strong>What happens.</strong> A DC-coupled amplifier records a constant offset that can be much larger than the EEG. In the conversion we investigated, resampling before removing the offset produced a narrow spectral peak. Its strength depends on the offset and the conversion filter. From 1000 to 512 Hz this frequency is |1000 − 2 × 512| = <strong>24 Hz</strong>, in the middle of the beta band.</p>
+<p><strong>How we know.</strong> (1) The frequency follows from the two sampling rates. (2) In the public data, the 24-Hz amplitude follows the offset of the raw recording (median rank correlation 0.77 over 25 participants; between -0.01 and 0.01 at the control frequencies). (3) Reprocessing the 28 raw recordings with offset removal first reduced mean excess power at 24 Hz from 12.6 to 1.6 dB.</p>
+<p><strong>What it is not.</strong> The processing artefact does not rule out genuine neural activity at the same frequency.</p>
+<p><strong>How to investigate it.</strong> Remove the offset, or apply a high-pass filter, <em>before</em> resampling. Then look at the spectrum for narrow lines that have the same frequency in most participants.</p>
+<p>Compare the result with the <a href="discoveries.html#before-after">paired recordings</a>. To run a simulation with the research code, use the following command.</p>
 <pre tabindex="0"><code>python examples/demo_resampling_artefact.py</code></pre>
   </div>
 </section>

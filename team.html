@@ -22,6 +22,7 @@
 <link rel="preload" href="assets/fonts/sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="research.css">
 
 </head>
 <body>
@@ -38,9 +39,9 @@
 <main id="main">
 <section class="s-read" id="top">
   <div class="wrap">
-    <h1>Essex and Lanzhou Jiaotong</h1>
-    <p class="lead">Signal processing at the University of Essex meets brain–computer interface research at Lanzhou Jiaotong University. The project is funded as “Enhancing Motor Intention Decoding: A Cross-Cultural Approach” and runs from 2024 to February 2027.</p>
-    <p>Cross-cultural here means that groups in the UK and China tested one method on recordings from four countries.</p>
+    <h1>EEG research across the UK and China</h1>
+    <p class="lead">The University of Essex developed the signal analysis method. Lanzhou Jiaotong University contributed the EEG expertise and original recordings that allowed the team to trace a hidden 24 Hz artefact.</p>
+    <p>The Royal Society funded <em>Enhancing Motor Intention Decoding: A Cross-Cultural Approach</em> through its 2024 programme. The UK and Chinese teams tested the method on recordings from four countries. The study cannot isolate the effects of culture from differences in equipment, tasks and processing.</p>
     <dl class="facts" style="margin-top:2.4rem">
       <div><dt>5 articles</dt><dd>published together in 2025 and 2026</dd></div>
       <div><dt>28 volunteers</dt><dd>recorded in Lanzhou, with the raw files made public</dd></div>
@@ -54,7 +55,7 @@
   <div class="wrap">
     <h2>Research leadership</h2>
     <div class="two" style="margin-top:2rem">
-      <div class="person"><div class="face"><img src="assets/img/photo/portrait-sadiq.jpg" width="400" height="500" loading="lazy" alt="Portrait of Dr Muhammad Tariq Sadiq"><h3>Dr Muhammad Tariq Sadiq<small>UK Principal Investigator</small><small>Lecturer, School of Computer Science and Electronic Engineering, University of Essex</small></h3></div><p class="lead">Works on methods that divide brain signals into their rhythms, and on decoding imagined movement from them.</p><p>Doctorate in control science and engineering from Northwestern Polytechnical University, China, in 2022. At the University of Brighton from 2022, and at Essex since 2024. Author of more than 80 peer-reviewed articles, Chartered Engineer, Senior Member of the IEEE and Fellow of the Higher Education Academy.</p><p><strong>In this project:</strong> led the method, the software, the analysis and the writing.</p><p><a href="mailto:m.t.sadiq@essex.ac.uk">m.t.sadiq@essex.ac.uk</a><br><a href="https://orcid.org/0000-0002-7410-5951">ORCID 0000-0002-7410-5951</a></p></div>
+      <div class="person"><div class="face"><img src="assets/img/photo/portrait-sadiq.jpg" width="400" height="500" loading="lazy" alt="Portrait of Dr Muhammad Tariq Sadiq"><h3>Dr Muhammad Tariq Sadiq<small>UK Principal Investigator</small><small>Lecturer, School of Computer Science and Electronic Engineering, University of Essex</small></h3></div><p class="lead">Works on methods that divide brain signals into their rhythms, and on decoding imagined movement from them.</p><p>Doctorate in control science and engineering from Northwestern Polytechnical University, China, in 2022. At the University of Brighton from 2022, and at Essex since 2024. Author of more than 80 peer-reviewed articles, Chartered Engineer, Senior Member of the IEEE and Fellow of the Higher Education Academy.</p><p><strong>In this project:</strong> led method development, software implementation, experimental analysis and manuscript preparation.</p><p><a href="mailto:m.t.sadiq@essex.ac.uk">m.t.sadiq@essex.ac.uk</a><br><a href="https://orcid.org/0000-0002-7410-5951">ORCID 0000-0002-7410-5951</a></p></div>
       <div class="person"><div class="face"><img src="assets/img/photo/portrait-chang.jpg" width="154" height="192" loading="lazy" alt="Portrait of Dr Wenwen Chang"><h3>Dr Wenwen Chang<small>Project lead in China</small><small>Associate Professor, School of Electronic and Information Engineering, Lanzhou Jiaotong University</small></h3></div><p class="lead">Works on EEG for rehabilitation, epilepsy and driving, and on networks in the brain.</p><p>Doctoral study in mechatronic engineering at Northeastern University, China, to 2019, with two years as a visiting scholar at the Center for Neuroprosthetics of EPFL, Switzerland. At Lanzhou Jiaotong University since 2019. Leads a project on EEG and driving behaviour, funded by the National Natural Science Foundation of China from 2024 to 2027.</p><p><strong>In this project:</strong> research resources and review of the work. Lead author of the upper-limb EEG dataset whose raw recordings made the 24 Hz investigation possible.</p><p><a href="mailto:changww2013@126.com">changww2013@126.com</a><br><a href="https://orcid.org/0000-0002-4984-2554">ORCID 0000-0002-4984-2554</a></p></div>
     </div>
   </div>
@@ -65,7 +66,7 @@
     <img src="assets/img/photo/lanzhou-vr.jpg" width="1200" height="800" loading="lazy" alt="A person seen from behind wears an EEG cap under a virtual-reality headset. The screen shows two virtual hands.">
     <div class="say2">
       <h2>What the partnership made possible</h2>
-      <p class="lead">Essex developed the method. The Lanzhou group had published a large EEG dataset with its raw files. The method pointed to the 24 Hz peak, and the raw files made it possible to trace the cause.</p>
+      <p class="lead">The released data showed the same unusual peak across participants. Access to the original recordings let us run a controlled comparison. We changed the order of two processing steps and measured how the peak, the frequency bands and the predictions changed.</p>
       <p>Research visits took place between Colchester and Lanzhou.</p>
       <p class="small">A volunteer watches a virtual hand and imagines the same movement. Photo: Lanzhou group.</p>
     </div>
@@ -129,8 +130,8 @@
       <div><h3 class="h4">A new method</h3><p>TS-GC-EWD divides brain signals into the same few frequency bands in every channel. It finds the number of bands and their boundaries from the training recordings. <a href="technology.html">How it works</a></p></div>
       <div><h3 class="h4">Tests on 94 people</h3><p>Four public datasets from Europe and China, and a second analysis of the raw recordings of all 28 people in the Chinese dataset. <a href="performance.html">See the evidence</a></p></div>
       <div><h3 class="h4">A hidden artefact explained</h3><p>The method pointed to a 24 Hz peak in a public dataset. The raw files showed how it had been made. <a href="discoveries.html">Read the case</a></p></div>
-      <div><h3 class="h4">A wide comparison</h3><p>More accurate than MVMD, and faster than MEMD and MVMD. Seven classifiers and two neural networks were run on the same people. <a href="performance.html#networks">All results</a></p></div>
-      <div><h3 class="h4">A live decoder</h3><p>It runs in a browser on recorded EEG, opens a user’s own recording and reports every step. <a href="live.html">Try it</a> or <a href="live.html#video">watch the video</a></p></div>
+      <div><h3 class="h4">A wide comparison</h3><p>Across 94 participants, TS-GC-EWD led matched MVMD by 6.0 percentage points in balanced accuracy. In simulations, mean runtime was 0.156 s per run versus 11.058 s for the MVMD search and 20.677 s for MEMD. <a href="performance.html#eeg">Compare the results</a></p></div>
+      <div><h3 class="h4">Real-time replay</h3><p>It runs in a browser on recorded EEG, opens a user’s own recording and reports every step. <a href="live.html">Try it</a> or <a href="live.html#video">watch the video</a></p></div>
       <div><h3 class="h4">Research software</h3><p>The method in MATLAB, Python and the browser, with worked examples and step-by-step documentation. <a href="software.html">Software</a></p></div>
     </div>
   </div>
@@ -139,7 +140,7 @@
 <section class="s-read" id="funding">
   <div class="wrap">
     <h2>Funding</h2>
-    <p class="lead" style="margin-top:1.2rem">International Exchanges 2024 Cost Share Programme (NSFC), The Royal Society, award IEC\NSFC\242277.</p><p>2024 is the year of the funding programme. The project runs to February 2027.</p><p>The live decoder, the Signal Integrity Inspector, the comparison with neural networks and the precision study go beyond the article. They are marked as additional software research wherever they appear.</p>
+    <p class="lead" style="margin-top:1.2rem">International Exchanges 2024 Cost Share Programme (NSFC), The Royal Society, award IEC\NSFC\242277.</p><p>2024 is the year of the funding programme. The project runs to February 2027.</p><p>The live decoder, the Signal Integrity Inspector, the comparison with neural networks and the precision study go beyond the article. See the <a href="resources.html#downloads">experimental summaries</a> for details.</p>
   </div>
 </section>
 </main>

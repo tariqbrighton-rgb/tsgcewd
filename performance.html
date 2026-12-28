@@ -22,6 +22,7 @@
 <link rel="preload" href="assets/fonts/sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="research.css">
 <script>(function(){var m={'#engineering':1,'#latency':1,'#precision':1};if(m[location.hash])location.replace('computing.html'+location.hash)})()</script>
 </head>
 <body>
@@ -38,8 +39,8 @@
 <main id="main">
 <section class="s-read" id="top">
   <div class="wrap">
-    <h1>Every comparison, with its conditions</h1>
-    <p class="lead">TS-GC-EWD found the correct number of frequency bands more often than the other automatic methods we tested, and it is fast. CSP, the standard method, stays a little more accurate. This page shows both.</p>
+    <h1>What the benchmarks show</h1>
+    <p class="lead">In 94 participants, TS-GC-EWD achieved 62.2% balanced accuracy, compared with 56.2% for matched MVMD and 63.7% for single-band CSP. TS-GC-EWD also records how it selected its frequency bands, so researchers can investigate unexpected results.</p>
   </div>
 </section>
 
@@ -47,8 +48,8 @@
   <div class="wrap">
     <h2>When to use TS-GC-EWD</h2>
     <div class="choose" style="margin-top:1.8rem">
-      <div><h3>Use TS-GC-EWD</h3><ul><li>to see which frequencies a decoder rests on</li><li>to compare people on the same bands</li><li>to find faults in the processing</li></ul></div>
-      <div><h3>Use CSP alone</h3><ul><li>when only the score matters. CSP was 1.5 points more accurate in this benchmark.</li></ul></div>
+      <div><h3>Use TS-GC-EWD</h3><ul><li>to see which frequencies a decoder rests on</li><li>to apply the same bands across electrodes within each trained model</li><li>to investigate unusual peaks and frequent use of the fallback rule</li></ul></div>
+      <div><h3>Use CSP alone</h3><ul><li>when prioritising classification accuracy in this benchmark. Single-band CSP led TS-GC-EWD by 1.5 percentage points.</li></ul></div>
     </div>
   </div>
 </section>
@@ -83,7 +84,7 @@
       <button class="btn" type="button" id="go">Play the comparison</button>
       <p class="small" style="margin:.8rem 0 2.2rem">The bars play the two measured mean times at true speed.</p>
       <div class="two wideright">
-        <div><h3>71 times faster than the MVMD search</h3><p>TS-GC-EWD needed 0.156 s on average for one simulated run. The MVMD search needed 11.058 s, because it repeats an optimisation for each candidate number of bands.</p><p>The factor applies to the search we ran. MVMD takes 0.34 to 0.54 s when the number of bands is supplied. Adapted MEWT takes the same time as TS-GC-EWD.</p><p>In a separate timing test on recorded EEG, one new trial took 0.87 ms, against 1.34 ms for CSP and 10.8 ms for nine-band FBCSP. Set-up took 103, 62.5 and 491 ms.</p></div>
+        <div><h3>A 71-fold speedup over the tested MVMD search</h3><p>TS-GC-EWD needed 0.156 s on average for one simulated run. The MVMD search needed 11.058 s, because it repeats an optimisation for each candidate number of bands.</p><p>The factor applies to the search we ran. MVMD takes 0.34 to 0.54 s when the number of bands is supplied. Adapted MEWT takes the same time as TS-GC-EWD.</p><p>In a separate timing test on recorded EEG, one new trial took 0.87 ms, against 1.34 ms for CSP and 10.8 ms for nine-band FBCSP. Set-up took 103, 62.5 and 491 ms.</p></div>
         <figure><div class="chart" data-chart="speed" role="img" aria-label="Mean seconds per simulated run: TS-GC-EWD 0.156, MEWT 0.156, MVMD with the true count 0.337, MVMD with our count 0.541, MVMD own search 11.1, MEMD 20.7."></div></figure>
       </div>
       <dl class="meta"><div><dt>Measured</dt><dd>Mean computing time for one run, 80 runs</dd></div><div><dt>Range</dt><dd>TS-GC-EWD 0.10 to 0.22 s, MVMD search 4.1 to 29.3 s</dd></div><div><dt>Software</dt><dd>MATLAB programs, version 1.0</dd></div><div><dt>Source</dt><dd>synthetic_runs.csv</dd></div></dl>
@@ -101,7 +102,7 @@
     <div class="tabbox" role="tabpanel" id="eeg" aria-labelledby="t4" hidden>
       <p class="msg">Six points above matched MVMD, 1.5 points below CSP.</p>
       <div class="two wideright">
-        <div><h3>Six points above matched MVMD on recorded EEG</h3><p>With the same 94 people, features and classifier, balanced accuracy was 62.2% for TS-GC-EWD and 56.2% for MVMD. The difference of 6.0 points (95% interval 4.4 to 7.6) held in larger electrode sets, at 5.9 to 6.5 points.</p><p>CSP, a standard method with one band, was 1.5 points more accurate than ours, and a split at half of the signal power 1.1 points. Where classification accuracy is the only aim, CSP is the better choice in this benchmark. TS-GC-EWD adds structure, inspection and a record of defaults at similar accuracy.</p></div>
+        <div><h3>Six percentage points above matched MVMD on recorded EEG</h3><p>With the same 94 people, features and classifier, balanced accuracy was 62.2% for TS-GC-EWD and 56.2% for MVMD. The difference of 6.0 percentage points (95% interval 4.4 to 7.6) held in larger electrode sets, at 5.9 to 6.5 points.</p><p>Single-band CSP led by 1.5 percentage points and the power-quantile split by 1.1 percentage points. Where classification accuracy is the only aim, CSP is the better choice in this benchmark. TS-GC-EWD adds structure, inspection and a record of defaults at similar accuracy.</p></div>
         <figure><div class="seg" data-for="bench" role="group" aria-label="What to show"><button type="button" data-v="diff" aria-pressed="true">Differences</button><button type="button" data-v="all" aria-pressed="false">All 94</button><button type="button" data-v="China" aria-pressed="false">China</button><button type="button" data-v="Austria" aria-pressed="false">Austria</button><button type="button" data-v="Germany IVa" aria-pressed="false">Germany</button><button type="button" data-v="Netherlands" aria-pressed="false">Netherlands</button></div><div class="chart" data-chart="bench" role="img" aria-label="Difference in balanced accuracy between two-band TS-GC-EWD and nine alternatives, with 95 percent intervals. MVMD plus 6.0, MEMD plus 1.1, filter-bank CSP plus 0.2, 18 hertz plus 0.1, MEWT plus 0.1, automatic count minus 0.2, 13 hertz minus 0.7, power quantile minus 1.1, CSP minus 1.5."></div><figcaption>Means and 95% intervals across people, not adjusted for multiple comparisons. After adjustment, MVMD is the only one of the three decompositions that differs significantly.</figcaption></figure>
       </div>
       <dl class="meta"><div><dt>People</dt><dd>China 25, Austria 9, Germany 5, Netherlands 55</dd></div><div><dt>Protocol</dt><dd>7 electrodes, 100 Hz, 10 repeats of 5 folds within each person</dd></div><div><dt>Software</dt><dd>Version 1.0. Two bands unless marked automatic</dd></div><div><dt>Source</dt><dd>benchmark_participants.csv, article Figure 4</dd></div></dl>
@@ -109,10 +110,10 @@
     </div>
 
     <div class="tabbox" role="tabpanel" id="networks" aria-labelledby="t5" hidden>
-      <p class="msg">Similar accuracy, trained in a fraction of a second.</p>
+      <p class="msg">Training times come from four participants. Classification results come from a separate comparison across 94 participants.</p>
       <div class="two">
-        <div><h3>Trained in milliseconds, not in tens of seconds</h3><p>TS-GC-EWD trained in 0.019 to 0.138 s for one person. EEGNet and ShallowConvNet needed 10 to 32 s on the same processor core.</p><div class="chart" data-chart="learning" role="img" aria-label="Training time for four people on a logarithmic scale. TS-GC-EWD 0.019 to 0.138 seconds, EEGNet 10 to 23 seconds, ShallowConvNet 10 to 32 seconds."></div><p class="small" style="margin-top:1rem">Timing: four people, one from each dataset, one CPU core, 200 epochs. A graphics card would shorten the time of the networks.</p></div>
-        <div><h3>Accuracy stayed close</h3><div class="scroll"><table class="num"><caption>A separate study with all 94 people</caption><thead><tr><th scope="col">Method</th><th scope="col">Balanced accuracy</th><th scope="col">Difference, points</th><th scope="col">95% interval</th></tr></thead><tbody><tr><th scope="row">ShallowConvNet</th><td>63.9%</td><td>+1.7</td><td>0.1 to 3.3</td></tr><tr><th scope="row">CSP</th><td>63.8%</td><td>+1.7</td><td>0.4 to 3.0</td></tr><tr><th scope="row">EEGNet</th><td>62.7%</td><td>+0.6</td><td>−1.1 to 2.3</td></tr><tr class="own"><th scope="row">TS-GC-EWD</th><td>62.1%</td><td></td><td></td></tr></tbody></table></div><p style="margin-top:1.2rem">Neither network differs significantly from TS-GC-EWD after correction for two comparisons (ShallowConvNet p = 0.077). Networks usually need more data than one person provides, and training on many people was not tested.</p></div>
+        <div><h3>Trained in milliseconds, not in tens of seconds</h3><p>TS-GC-EWD trained in 0.019 to 0.138 s for one person. EEGNet and ShallowConvNet needed 10 to 32 s on the same processor core.</p><div class="chart" data-chart="learning" role="img" aria-label="Training time for four people on a logarithmic scale. TS-GC-EWD 0.019 to 0.138 seconds, EEGNet 10 to 23 seconds, ShallowConvNet 10 to 32 seconds."></div><p class="small" style="margin-top:1rem">Timing: four people, one from each dataset, one CPU core, 200 epochs. GPU training was outside this timing test.</p></div>
+        <div><h3>Balanced accuracy across 94 participants</h3><div class="scroll"><table class="num"><caption>A separate study with all 94 people</caption><thead><tr><th scope="col">Method</th><th scope="col">Balanced accuracy</th><th scope="col">Difference, points</th><th scope="col">95% interval</th></tr></thead><tbody><tr><th scope="row">ShallowConvNet</th><td>63.9%</td><td>+1.7</td><td>0.1 to 3.3</td></tr><tr><th scope="row">CSP</th><td>63.8%</td><td>+1.7</td><td>0.4 to 3.0</td></tr><tr><th scope="row">EEGNet</th><td>62.7%</td><td>+0.6</td><td>−1.1 to 2.3</td></tr><tr class="own"><th scope="row">TS-GC-EWD</th><td>62.1%</td><td></td><td></td></tr></tbody></table></div><p style="margin-top:1.2rem">Neither network differs significantly from TS-GC-EWD after correction for two comparisons (ShallowConvNet p = 0.077). Networks usually need more data than one person provides, and training on many people was not tested.</p></div>
       </div>
       <details><summary>Protocol and classifiers</summary><div><ul>
         <li>First repeat of five folds, random starting weights in each fold, Adam with a learning rate of 0.001. Kernel and pooling lengths were scaled to 100 Hz. The networks received the same signals, filtered to 4–40 Hz.</li>
@@ -148,7 +149,7 @@
 
 <section class="s-data" id="people">
   <div class="wrap">
-    <div class="open"><h2>Inspect any of the 94 participants</h2><div><p class="lead">Choose a person to see the evidence curve, the spectral peaks and the accuracies.</p><p class="kind">Stored results of the article, version 1.0. Nothing is recomputed here, and the recordings remain with their original providers.</p></div></div>
+    <div class="open"><h2>Explore all 94 participants</h2><div><p class="lead">Choose a participant to inspect the frequency evidence, spectral peaks and balanced accuracies. <a href="resources.html#downloads">Download the group comparisons</a>.</p><p class="kind">Stored results of the article, version 1.0. Nothing is recomputed here, and the recordings remain with their original providers.</p></div></div>
     <div class="pick">
       <div><label for="pk-ds">Dataset</label><select id="pk-ds"></select></div>
       <div><label for="pk-id">Participant</label><select id="pk-id"></select></div>

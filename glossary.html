@@ -22,6 +22,7 @@
 <link rel="preload" href="assets/fonts/sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="research.css">
 
 </head>
 <body>
@@ -38,18 +39,18 @@
 <section class="s-read" id="top">
   <div class="wrap">
     <h1>Glossary</h1>
-    <p class="lead">The terms of this site in plain words.</p>
+    <p class="lead">A guide to the signals, measurements and tests used in this project.</p>
     <dl class="answers" style="margin-top:1.6rem">
       <div id="artefact"><dt>Artefact</dt><dd>A part of a recording that does not come from the brain, for example from equipment or file processing.</dd></div>
-      <div id="balanced-accuracy"><dt>Balanced accuracy</dt><dd>The average of the accuracies for the two classes. 50% is chance.</dd></div>
+      <div id="balanced-accuracy"><dt>Balanced accuracy</dt><dd>The mean of the two class-specific correct prediction rates. In this two-class task, chance performance is 50%.</dd></div>
       <div id="band"><dt>Band, or mode</dt><dd>A range of frequencies that is separated from the rest and used as one component.</dd></div>
-      <div id="csp"><dt>CSP</dt><dd>Common spatial patterns: weights for the electrodes that separate two classes. The standard method in this field.</dd></div>
+      <div id="bci"><dt>Brain–computer interface (BCI)</dt><dd>A system that translates patterns of brain activity into commands. Our demonstration displays predictions from recorded EEG.</dd></div><div id="replay"><dt>Causal replay</dt><dd>A stored recording is processed in time order. The decoder can use only samples that have already arrived.</dd></div><div id="csp"><dt>CSP</dt><dd>Common spatial patterns: weights for the electrodes that separate two classes. The standard method in this field.</dd></div>
       <div id="default-rule"><dt>Default rule, default partition, or fallback</dt><dd>Bands set by a rule because fewer than two peaks passed the test.</dd></div>
       <div id="eeg"><dt>EEG</dt><dd>Electroencephalography: recording of small voltages at the scalp.</dd></div>
       <div id="fold"><dt>Fold</dt><dd>One round of training on a part of the trials and testing on the rest.</dd></div>
       <div id="fpga"><dt>FPGA</dt><dd>Field-programmable gate array: a chip whose logic can be configured after manufacture.</dd></div>
       <div id="held-out"><dt>Held-out trial</dt><dd>A trial that was not used for learning.</dd></div>
-      <div id="microcontroller"><dt>Microcontroller</dt><dd>A small, low-power computer on one chip, as used in wearable devices.</dd></div>
+      <div id="latency"><dt>Latency</dt><dd>Time between two specified events. The time to compute one update differs from the time between the movement cue and the final decision.</dd></div><div id="microcontroller"><dt>Microcontroller</dt><dd>A small, low-power computer on one chip, as used in wearable devices.</dd></div>
       <div id="motor-imagery"><dt>Motor imagery</dt><dd>Imagining a movement without making it.</dd></div>
       <div id="mvmd"><dt>MVMD, MEMD, MEWT</dt><dd>Three other methods that split a signal into bands: multivariate variational mode decomposition, multivariate empirical mode decomposition and multivariate empirical wavelet transform. “MVMD search” means that MVMD also had to find the number of bands.</dd></div>
       <div id="offset"><dt>Offset</dt><dd>A constant voltage that an amplifier records together with the EEG.</dd></div>

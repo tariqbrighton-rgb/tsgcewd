@@ -22,6 +22,7 @@
 <link rel="preload" href="assets/fonts/sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="research.css">
 
 </head>
 <body>
@@ -40,19 +41,16 @@
   <div class="wrap prose">
     <h1 class="tool">Installation</h1>
     <p class="small" style="margin-top:1rem">The code will be released with the article. Reviewers can ask for <a href="software.html#access">access</a> today.</p>
-<h2>Python (examples, figures, statistics)</h2>
-<pre tabindex="0"><code>python -m venv .venv
-.venv\Scripts\activate            # Windows;  source .venv/bin/activate on Linux or macOS
-pip install -r requirements.txt
+<h2>Python environment</h2><p>Run these commands from the root of the research code package. The browser tools require no installation.</p>
+<pre tabindex="0"><code>python -m venv .venv</code></pre><p>Activate the environment in Windows Command Prompt.</p><pre tabindex="0"><code>.venv\Scripts\activate</code></pre><p>On Linux or macOS, use this command instead.</p><pre tabindex="0"><code>source .venv/bin/activate</code></pre><p>Install the dependencies and run the example.</p><pre tabindex="0"><code>python -m pip install -r requirements.txt
 python examples/demo.py</code></pre>
 <p>To import the package from your own scripts, add the folder <code>python</code> to the Python path.</p>
 <h2>MATLAB (experiments)</h2>
 <ul><li>A recent MATLAB release; the analyses of the revision were run in R2025a.</li><li>Signal Processing Toolbox, and Statistics and Machine Learning Toolbox.</li><li><a href="https://biosig.sourceforge.net">BioSig</a> to read the GDF files of BCI Competition IV 2a.</li><li>MEMD and MVMD, only if you want to repeat these two comparisons: see <code>matlab/third_party</code>.</li></ul>
 <p>Test the installation with <code>run('examples/demo.m')</code>.</p>
 <h2>Tell the scripts where the data are</h2>
-<p>Set one environment variable to the folder that holds the datasets (its structure is described in <a href="guide-data.html">step 3</a>):</p>
-<pre tabindex="0"><code>setx TSGCEWD_DATA "D:\EEG"        # Windows, then restart MATLAB
-export TSGCEWD_DATA=/data/EEG     # Linux or macOS</code></pre>
+<p>Set one environment variable to the folder that holds the datasets (its structure is described in <a href="guide-data.html">the data guide</a>):</p>
+<pre tabindex="0"><code>setx TSGCEWD_DATA "D:\EEG"</code></pre><p>On Windows, restart MATLAB from a new session after setting the variable. On Linux or macOS, set it in the shell before starting MATLAB.</p><pre tabindex="0"><code>export TSGCEWD_DATA=/data/EEG</code></pre>
   </div>
 </section>
 </main>

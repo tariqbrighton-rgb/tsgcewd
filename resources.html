@@ -22,6 +22,7 @@
 <link rel="preload" href="assets/fonts/sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="research.css">
 
 </head>
 <body>
@@ -38,13 +39,14 @@
 <main id="main">
 <section class="s-read" id="top">
   <div class="wrap">
-    <h1>Follow every result to its source</h1>
-    <p class="lead">Each main result leads to its evaluation, its data file and the software version that produced it.</p>
+    <h1>Research evidence and data</h1>
+    <p class="lead"><a href="#downloads">Download six numerical summaries</a>, explore the study figures or check which protocol produced each result. Source paths identify files in the research archive.</p>
     <p class="kind">The browser tools are open now. The MATLAB and Python code will be released with the article, and reviewers can ask for <a href="mailto:m.t.sadiq@essex.ac.uk?subject=TS-GC-EWD%20evidence%20access">access</a> today.</p>
     <div class="next"><a href="glossary.html">Glossary</a><a href="questions.html">Questions and answers</a><a href="media.html">For the media</a><a href="guide-installation.html">Installation</a><a href="guide-data.html">Data guide</a><a href="guide-reproduce.html">Reproduction guide</a><a href="guide-artefact.html">Artefact guide</a></div>
   </div>
 </section>
 
+<section class="s-pic" id="downloads"><div class="wrap"><div class="open"><h2>Download the chart data</h2><div><p class="lead">These CSV tables contain aggregate results from the public website. Each download uses the values stored for the charts, with their original rounding.</p></div></div><div class="download-grid"><div><h3>Balanced accuracy</h3><p>94 participants, four datasets and 95% intervals</p><a download href="benchmark.csv" aria-label="Download Balanced accuracy as CSV">Download CSV</a></div><div><h3>Simulated signals</h3><p>Runtime and reconstruction errors across 80 runs</p><a download href="simulation.csv" aria-label="Download Simulated signals as CSV">Download CSV</a></div><div><h3>24 Hz investigation</h3><p>Group means for 28 paired recordings</p><a download href="reprocessing.csv" aria-label="Download 24 Hz investigation as CSV">Download CSV</a></div><div><h3>Median spectra</h3><p>Homepage chart values by frequency, 28 recordings</p><a download href="spectrum.csv" aria-label="Download Median spectra as CSV">Download CSV</a></div><div><h3>Numerical precision</h3><p>Decision agreement at six precision levels</p><a download href="precision.csv" aria-label="Download Numerical precision as CSV">Download CSV</a></div><div><h3>Transfer across datasets</h3><p>Training and test datasets, accuracy and 95% intervals</p><a download href="transfer.csv" aria-label="Download Transfer across datasets as CSV">Download CSV</a></div></div><p class="small scope-note">Experiments 1, 7, 18 and 19 cover simulations, the main benchmark, transfer and reprocessing respectively. Precision testing was additional software work. The intervals across participants are unadjusted. The spectrum plots medians, whereas the reprocessing table reports means. These summaries do not contain raw EEG or individual predictions.</p></div></section>
 <section class="s-data" id="evidence">
   <div class="wrap">
     <h2 style="margin-bottom:1.6rem">Main results and their sources</h2>
@@ -53,7 +55,7 @@
       <tbody>
         <tr><th scope="row"><a href="performance.html#recovery">73 of 80 runs (91.25%)</a></th><td>Held-out trials, eight simulated scenarios</td><td>figure_data/synthetic_runs.csv, article Figure 3</td><td data-h="Version">1.0</td></tr>
         <tr><th scope="row"><a href="performance.html#components">78 of 80 runs (97.50%), ablations 87.50% and 86.25%</a></th><td>Original evaluation, scored on a learning trial</td><td>Article, Supplementary Section S2.3</td><td data-h="Version">1.0</td></tr>
-        <tr><th scope="row"><a href="performance.html#speed">0.16 against 11 s, 71 times faster</a></th><td>Mean time for one simulated run, against the MVMD search</td><td>figure_data/synthetic_runs.csv</td><td data-h="Version">1.0</td></tr>
+        <tr><th scope="row"><a href="performance.html#speed">0.156 vs 11.058 s, approximately 71-fold speedup</a></th><td>Mean time for one simulated run, against the MVMD search</td><td>figure_data/synthetic_runs.csv</td><td data-h="Version">1.0</td></tr>
         <tr><th scope="row"><a href="performance.html#frequency">75 of 80 runs, 0.186 against 0.386 Hz</a></th><td>Paired frequency error, held-out trials</td><td>figure_data/synthetic_runs.csv</td><td data-h="Version">1.0</td></tr>
         <tr><th scope="row"><a href="performance.html#eeg">62.2% against 56.2%</a></th><td>94 people, 10 repeats of 5 folds, matched features and classifier</td><td>figure_data/benchmark_participants.csv, article Figure 4</td><td data-h="Version">1.0</td></tr>
         <tr><th scope="row"><a href="discoveries.html#investigation">20 of 25 people near 24 Hz, default in 75.3% of folds</a></th><td>Released Chinese dataset, 25 people</td><td>figure_data/anchors.csv, article Figure 6</td><td data-h="Version">1.0</td></tr>
@@ -65,7 +67,7 @@
         <tr><th scope="row"><a href="computing.html#precision">13,542 of 13,553 decisions (99.92%)</a></th><td>Software simulation with 16-bit values, 94 people</td><td>live_and_networks/low_precision_per_participant.csv</td><td data-h="Version">1.1</td></tr>
         <tr><th scope="row"><a href="software.html#agreement">4,700 of 4,700 partitions</a></th><td>Python against MATLAB</td><td>results/language_check</td><td data-h="Version">1.0 and 1.1</td></tr>
       </tbody></table></div>
-    <p class="small" style="margin-top:1rem">Results of version 1.0 are results of the article. Results of version 1.1 come from additional software work and are not part of it.</p>
+    <p class="small" style="margin-top:1rem">The neural-network comparison, replay tests, implementation checks and precision study are additional evaluations. The software version alone does not establish which results appear in the manuscript.</p>
   </div>
 </section>
 
@@ -80,24 +82,24 @@
       <div><h3>Causal replay</h3><p>Calibration on earlier runs, then decoding in time order with an update every 0.1 s. PhysioNet, 109 people, and Austria, nine people.</p></div>
       <div><h3>Statistics</h3><p>Paired differences across people with 95% intervals. Holm adjustment where several methods are tested together. Balanced accuracy throughout.</p></div>
     </div>
-    <p style="margin-top:2rem"><a href="guide-reproduce.html">Every experiment, with its script and expected result</a></p>
+    <p style="margin-top:2rem"><a href="guide-reproduce.html">Experiment guide, reference values and archive limitations</a></p>
   </div>
 </section>
 
 <section class="s-data" id="figures">
   <div class="wrap">
-    <div class="open"><h2>Figures of the article</h2><div><p class="lead">These are the figures as printed. Each has an interactive version on this site, drawn from the same data.</p></div></div>
+    <div class="open"><h2>Figures of the article</h2><div><p class="lead">The figures below accompany the revised manuscript. Follow the links to explore related demonstrations and data.</p></div></div>
     <div class="gallery">
       <figure><h3>1. Method</h3><p class="msg2">Everything is learned from training data and then frozen.</p><p><a href="technology.html#architecture">Open the interactive version</a></p><a class="pic" href="figures/fig01_method.png"><img src="figures/fig01_method.png" loading="lazy" alt="Overview of the method: evidence curves, peak detection, boundaries, filter bank and decoder."></a></figure>
       <figure><h3>2. Example partitions</h3><p class="msg2">One set by the data, one by the default rule.</p><p><a href="technology.html#demo">Open the interactive version</a></p><a class="pic" href="figures/fig02_auto_k_examples.png"><img src="figures/fig02_auto_k_examples.png" loading="lazy" alt="Examples of learned partitions, one set by the data and one by the default rule."></a></figure>
       <figure><h3>3. Simulated signals</h3><p class="msg2">The right number of bands in 73 of 80 runs.</p><p><a href="performance.html#recovery">Open the interactive version</a></p><a class="pic" href="figures/fig03_synthetic_independent.png"><img src="figures/fig03_synthetic_independent.png" loading="lazy" alt="Held-out results on simulated signals for six configurations."></a></figure>
       <figure><h3>4. Main benchmark</h3><p class="msg2">Six points above MVMD, 1.5 points below CSP.</p><p><a href="performance.html#eeg">Open the interactive version</a></p><a class="pic" href="figures/fig04_benchmark_participants.png"><img src="figures/fig04_benchmark_participants.png" loading="lazy" alt="Participant-level balanced accuracy in the main benchmark."></a></figure>
-      <figure><h3>5. Components</h3><p class="msg2">Single components change the bands, hardly the accuracy.</p><p><a href="performance.html#components">Open the interactive version</a></p><a class="pic" href="figures/fig05_real_eeg_ablation.png"><img src="figures/fig05_real_eeg_ablation.png" loading="lazy" alt="Ablation of method components on recorded EEG."></a></figure>
+      <figure><h3>5. Components</h3><p class="msg2">Changing individual components shifted balanced accuracy by at most 0.3 percentage points.</p><p><a href="performance.html#components">Open the interactive version</a></p><a class="pic" href="figures/fig05_real_eeg_ablation.png"><img src="figures/fig05_real_eeg_ablation.png" loading="lazy" alt="Ablation of method components on recorded EEG."></a></figure>
       <figure><h3>6. The 24 Hz peak</h3><p class="msg2">Masking one frequency, 24 Hz, removed most defaults.</p><p><a href="discoveries.html#investigation">Open the interactive version</a></p><a class="pic" href="figures/fig06_fallback_24hz.png"><img src="figures/fig06_fallback_24hz.png" loading="lazy" alt="Default partitions and the 24 hertz component in the released Chinese dataset."></a></figure>
-      <figure><h3>7. Reliance on bands</h3><p class="msg2">The dataset with the artefact relied on the lower band.</p><p><a href="discoveries.html#reliance">Open the interactive version</a></p><a class="pic" href="figures/fig07_mode_reliance.png"><img src="figures/fig07_mode_reliance.png" loading="lazy" alt="Reliance of the decoder on the lower and the upper band in four datasets."></a></figure>
-      <figure><h3>8. Physiology</h3><p class="msg2">The movement response is kept to within 0.02 dB.</p><p><a href="discoveries.html#physiology">Open the interactive version</a></p><a class="pic" href="figures/fig08_physiology.png"><img src="figures/fig08_physiology.png" loading="lazy" alt="Beta lateralisation before and after decomposition."></a></figure>
-      <figure><h3>9. New days and datasets</h3><p class="msg2">Good on a new day, weak between datasets.</p><p><a href="discoveries.html#generalisation">Open the interactive version</a></p><a class="pic" href="figures/fig09_generalisation.png"><img src="figures/fig09_generalisation.png" loading="lazy" alt="Accuracy in new sessions, new runs and between datasets."></a></figure>
-      <figure><h3>10. Reprocessed recordings</h3><p class="msg2">The corrected order removed the peak.</p><p><a href="discoveries.html#before-after">Open the interactive version</a></p><a class="pic" href="figures/fig10_china_reprocessed.png"><img src="figures/fig10_china_reprocessed.png" loading="lazy" alt="Results after reprocessing the raw Chinese recordings."></a></figure>
+      <figure><h3>7. Reliance on bands</h3><p class="msg2">The decoder relied more on the lower band in the dataset with the artefact.</p><p><a href="discoveries.html#reliance">Open the interactive version</a></p><a class="pic" href="figures/fig07_mode_reliance.png"><img src="figures/fig07_mode_reliance.png" loading="lazy" alt="Reliance of the decoder on the lower and the upper band in four datasets."></a></figure>
+      <figure><h3>8. Physiology</h3><p class="msg2">Mean beta lateralisation agreed within 0.02 dB in the reported comparison.</p><p><a href="discoveries.html#physiology">Open the interactive version</a></p><a class="pic" href="figures/fig08_physiology.png"><img src="figures/fig08_physiology.png" loading="lazy" alt="Beta lateralisation before and after decomposition."></a></figure>
+      <figure><h3>9. New days and datasets</h3><p class="msg2">75.3% balanced accuracy on the Austrian second day, with weaker results between datasets.</p><p><a href="discoveries.html#generalisation">Open the interactive version</a></p><a class="pic" href="figures/fig09_generalisation.png"><img src="figures/fig09_generalisation.png" loading="lazy" alt="Accuracy in new sessions, new runs and between datasets."></a></figure>
+      <figure><h3>10. Reprocessed recordings</h3><p class="msg2">Changing the processing order reduced the 24 Hz peak.</p><p><a href="discoveries.html#before-after">Open the interactive version</a></p><a class="pic" href="figures/fig10_china_reprocessed.png"><img src="figures/fig10_china_reprocessed.png" loading="lazy" alt="Results after reprocessing the raw Chinese recordings."></a></figure>
     </div>
     <p class="small" style="margin-top:1.6rem">Select a figure to open it at full size.</p>
   </div>
@@ -110,10 +112,10 @@
       <thead><tr><th scope="col">Recorded in</th><th scope="col">Dataset</th><th scope="col">People</th><th scope="col">Used for</th></tr></thead>
       <tbody>
         <tr><th scope="row">China</th><td><a href="https://doi.org/10.1038/s41597-025-06147-6">Multi-paradigm upper-limb dataset</a>, <a href="https://doi.org/10.6084/m9.figshare.28831730.v2">raw recordings</a></td><td>25 in the cleaned epochs, 28 raw</td><td>Main benchmark, 24 Hz investigation</td></tr>
-        <tr><th scope="row">Austria</th><td><a href="https://www.bbci.de/competition/iv/">BCI Competition IV, dataset 2a</a></td><td>9</td><td>Main benchmark, new session, live replay</td></tr>
-        <tr><th scope="row">Germany</th><td><a href="https://www.bbci.de/competition/iii/">BCI Competition III, dataset IVa</a></td><td>5</td><td>Main benchmark</td></tr>
+        <tr><th scope="row">Austria</th><td><a href="https://www.bbci.de/competition/iv/">BCI Competition IV, dataset 2a</a></td><td>9</td><td>Main benchmark, new session and replay (same nine participants)</td></tr>
+        <tr><th scope="row">Germany</th><td><a href="https://www.bbci.de/competition/iii/">BCI Competition III, dataset IVa</a></td><td>5</td><td>Main benchmark, right hand versus right foot</td></tr>
         <tr><th scope="row">Netherlands</th><td><a href="https://doi.org/10.34894/Z7ZVOD">Motor-imagery dataset, DataverseNL</a></td><td>55</td><td>Main benchmark, held-out run</td></tr>
-        <tr><th scope="row">PhysioNet, USA</th><td><a href="https://doi.org/10.13026/C28G6P">EEG Motor Movement/Imagery Dataset</a> (Schalk <i>et al</i> 2004)</td><td>109</td><td>Live replay only</td></tr>
+        <tr><th scope="row">PhysioNet, USA</th><td><a href="https://doi.org/10.13026/C28G6P">EEG Motor Movement/Imagery Dataset</a> (Schalk 2009, dataset v1.0.0, <a href="https://pubmed.ncbi.nlm.nih.gov/15188875/">BCI2000 paper, 2004</a>)</td><td>109</td><td>Recorded-signal replay only</td></tr>
       </tbody></table></div>
   </div>
 </section>
@@ -124,7 +126,7 @@
     <h3 style="margin-top:2rem">From this project</h3>
     <ul class="pubs">
       <li>Sadiq M T, Akbari H, Chang W and Nawaz R. Trial-Stable Graph-Coherence Empirical Wavelet Decomposition for Motor-Imagery EEG: Structural Recovery and Preservation of Sensorimotor Beta Lateralisation. <strong>Manuscript in revision.</strong></li>
-      <li>Sadiq M T, Akbari H, Chang W and Nawaz R 2026 Trial-Stable Graph-Coherence Empirical Wavelet Decomposition for Motor-Imagery EEG: Structural Recovery and Neurophysiological Correspondence. <strong>Preprint of the first version, not peer reviewed.</strong> Zenodo, 26 November 2026. <a href="https://doi.org/10.5281/zenodo.24555865">Read the preprint</a><span class="small" style="display:block;margin-top:.5rem">Some numbers have changed since. The preprint gives 78 of 80 simulated runs with the right number of bands, scored on a trial that was also used for learning. The revised article scores on unseen trials only and gives 73 of 80, the number on this site.</span></li>
+      <li>Sadiq M T, Akbari H, Chang W and Nawaz R 2026 Trial-Stable Graph-Coherence Empirical Wavelet Decomposition for Motor-Imagery EEG: Structural Recovery and Neurophysiological Correspondence. <strong>Preprint of the first version, not peer reviewed.</strong> Zenodo, 26 November 2026. <a href="https://doi.org/10.5281/zenodo.24555865">Read the preprint</a> · <a href="https://api.datacite.org/dois/10.5281/zenodo.24555865">DataCite record (JSON)</a><span class="small" style="display:block;margin-top:.5rem">Some numbers have changed since. The preprint gives 78 of 80 simulated runs with the right number of bands, scored on a trial that was also used for learning. The revised article scores on unseen trials only and gives 73 of 80, the number on this site.</span></li>
       <li>TS-GC-EWD software for MATLAB and Python, version 1.1.0, MIT licence. Citation file, <a href="software.html#access">access</a>.</li>
     </ul>
     <h3 style="margin-top:2.4rem">Related work by team members</h3>
