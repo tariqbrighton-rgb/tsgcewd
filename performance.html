@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence and benchmarks, TS-GC-EWD, University of Essex</title>
+<meta name="description" content="How TS-GC-EWD compares with CSP, MVMD, MEMD and neural networks: structure, speed, frequency error and accuracy on recorded EEG from 94 people, with the results in which other methods lead.">
+<meta name="author" content="Muhammad Tariq Sadiq, University of Essex">
+<link rel="canonical" href="https://tariqbrighton-rgb.github.io/tsgcewd/performance.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TS-GC-EWD">
+<meta property="og:title" content="Evidence and benchmarks, TS-GC-EWD, University of Essex">
+<meta property="og:description" content="How TS-GC-EWD compares with CSP, MVMD, MEMD and neural networks: structure, speed, frequency error and accuracy on recorded EEG from 94 people, with the results in which other methods lead.">
+<meta property="og:url" content="https://tariqbrighton-rgb.github.io/tsgcewd/performance.html">
+<meta property="og:image" content="https://tariqbrighton-rgb.github.io/tsgcewd/assets/img/card-software.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TS-GC-EWD, EEG decoding you can inspect. The browser decoder replaying a public EEG recording, with its decision and the origin of its frequency bands.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#071522">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){var m={'#engineering':1,'#latency':1,'#precision':1};if(m[location.hash])location.replace('computing.html'+location.hash)})()</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="strip"><div class="wrap"><nav aria-label="Parts of this site"><a href="index.html" aria-current="true">Research &amp; Achievements</a><a href="future.html">Innovation &amp; Future Vision</a></nav><p>University of Essex and Lanzhou Jiaotong University. Funded by the Royal Society with NSFC</p></div></div>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M1 27C5 27 6 9 10 9s5 14 9 14 5-20 9-20 5 24 9 24" fill="none" stroke="#f4f8fc" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2v26" stroke="#67b9ff" stroke-width="2.6"/></svg><span><b>TS-GC-EWD</b><span>EEG decoding you can inspect</span></span></a>
+    <button class="btn menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><ul><li><a href="index.html">Overview</a></li><li><a href="discoveries.html">Discovery</a></li><li><a href="technology.html">Technology</a></li><li><a href="performance.html" aria-current="page">Evidence</a></li><li><a href="software.html">Software</a></li><li><a href="team.html">Team</a></li></ul><ul class="side2"><li><a href="resources.html">Resources</a></li><li><a class="btn" href="collaborate.html">Work with us</a></li></ul></nav>
+  </div>
+</header>
+<nav class="sub" aria-label="On this page"><div class="wrap"><a class="page" href="performance.html" aria-current="page">Benchmarks</a><a class="page" href="computing.html">Computing cost</a><a href="#when">When to use it</a><a href="#explorer">Benchmark explorer</a><a href="#people">94 participants</a><a href="#scope">Scope</a></div></nav>
+<main id="main">
+<section class="s-read" id="top">
+  <div class="wrap">
+    <h1>Every comparison, with its conditions</h1>
+    <p class="lead">TS-GC-EWD found the correct number of frequency bands more often than the other automatic methods we tested, and it is fast. CSP, the standard method, stays a little more accurate. This page shows both.</p>
+  </div>
+</section>
+
+<section class="s-read" id="when">
+  <div class="wrap">
+    <h2>When to use TS-GC-EWD</h2>
+    <div class="choose" style="margin-top:1.8rem">
+      <div><h3>Use TS-GC-EWD</h3><ul><li>to see which frequencies a decoder rests on</li><li>to compare people on the same bands</li><li>to find faults in the processing</li></ul></div>
+      <div><h3>Use CSP alone</h3><ul><li>when only the score matters. CSP was 1.5 points more accurate in this benchmark.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="s-data" id="explorer">
+  <div class="wrap">
+    <div class="open"><h2>Benchmark explorer</h2><div><p class="lead">Select a question. Point at a mark to read its value. <a href="glossary.html">What the short names mean</a></p></div></div>
+    <div class="tabs" role="tablist" aria-label="Benchmarks">
+      <button role="tab" id="t1" aria-controls="recovery" aria-selected="true">Structural recovery</button>
+      <button role="tab" id="t2" aria-controls="speed" aria-selected="false" tabindex="-1">Computational speed</button>
+      <button role="tab" id="t3" aria-controls="frequency" aria-selected="false" tabindex="-1">Frequency error</button>
+      <button role="tab" id="t4" aria-controls="eeg" aria-selected="false" tabindex="-1">Recorded EEG</button>
+      <button role="tab" id="t5" aria-controls="networks" aria-selected="false" tabindex="-1">Neural networks</button>
+      <button role="tab" id="t6" aria-controls="components" aria-selected="false" tabindex="-1">Components</button>
+      <button role="tab" id="t7" aria-controls="versions" aria-selected="false" tabindex="-1">Versions</button>
+    </div>
+
+    <div class="tabbox" role="tabpanel" id="recovery" aria-labelledby="t1">
+      <p class="msg">The right number of bands in 73 of 80 runs. The MVMD search managed 42.</p>
+      <div class="chart" data-chart="dots80" role="img" aria-label="Two rows of 80 dots, one dot for each simulated run. TS-GC-EWD found the correct number of bands in 73 runs, the MVMD search in 42."></div>
+      <div class="two wideright" style="margin-top:2.2rem">
+        <div><h3>91.25% held-out structural recovery</h3><p>Each simulated signal contains a known number of sources. TS-GC-EWD found that number in 73 of 80 runs, scored on trials it had not learned from (held-out trials).</p><p>The MVMD search was right in 55.83% of the test trials, and in all three trials of 42 runs. MVMD reached the same recovery as TS-GC-EWD when it was given our count, and 100% when it was given the true one.</p><p class="small">In the original evaluation, which scored a learning trial, the count was right in 78 of 80 runs (97.50%).</p></div>
+        <figure><div class="seg" data-for="recovery" role="group" aria-label="What to show"><button type="button" data-v="trials" aria-pressed="true">Test trials</button><button type="button" data-v="runs" aria-pressed="false">Complete runs</button><button type="button" data-v="scenario" aria-pressed="false">By scenario</button></div><div class="chart" data-chart="recovery" role="img" aria-label="Correct number of bands. Test trials: TS-GC-EWD 91.25 percent, MEWT 66.25, MVMD own search 55.83, MEMD 19.58, MVMD with our count 91.25, MVMD with the true count 100. Complete runs out of 80: 73, 53, 42, 10, 73 and 80."></div><figcaption>A complete run has the correct count in all three of its test trials.</figcaption></figure>
+      </div>
+      <dl class="meta"><div><dt>Signals</dt><dd>8 scenarios, 10 seeds each, 8 channels, 10 s at 250 Hz</dd></div><div><dt>Protocol</dt><dd>Learned on 40 trials, scored on 3 other trials</dd></div><div><dt>Software</dt><dd>Version 1.0, as in the article</dd></div><div><dt>Source</dt><dd>synthetic_runs.csv, article Figure 3</dd></div></dl>
+    </div>
+
+    <div class="tabbox" role="tabpanel" id="speed" aria-labelledby="t2" hidden>
+      <p class="msg">A fraction of a second, where the MVMD search needs eleven seconds.</p>
+      <div class="lane"><span>TS-GC-EWD</span><div class="track"><i id="lane-a"></i></div><b id="time-a">0.16 s</b></div>
+      <div class="lane"><span>MVMD search</span><div class="track"><i id="lane-b"></i></div><b id="time-b">11.1 s</b></div>
+      <button class="btn" type="button" id="go">Play the comparison</button>
+      <p class="small" style="margin:.8rem 0 2.2rem">The bars play the two measured mean times at true speed.</p>
+      <div class="two wideright">
+        <div><h3>71 times faster than the MVMD search</h3><p>TS-GC-EWD needed 0.156 s on average for one simulated run. The MVMD search needed 11.058 s, because it repeats an optimisation for each candidate number of bands.</p><p>The factor applies to the search we ran. MVMD takes 0.34 to 0.54 s when the number of bands is supplied. Adapted MEWT takes the same time as TS-GC-EWD.</p><p>In a separate timing test on recorded EEG, one new trial took 0.87 ms, against 1.34 ms for CSP and 10.8 ms for nine-band FBCSP. Set-up took 103, 62.5 and 491 ms.</p></div>
+        <figure><div class="chart" data-chart="speed" role="img" aria-label="Mean seconds per simulated run: TS-GC-EWD 0.156, MEWT 0.156, MVMD with the true count 0.337, MVMD with our count 0.541, MVMD own search 11.1, MEMD 20.7."></div></figure>
+      </div>
+      <dl class="meta"><div><dt>Measured</dt><dd>Mean computing time for one run, 80 runs</dd></div><div><dt>Range</dt><dd>TS-GC-EWD 0.10 to 0.22 s, MVMD search 4.1 to 29.3 s</dd></div><div><dt>Software</dt><dd>MATLAB programs, version 1.0</dd></div><div><dt>Source</dt><dd>synthetic_runs.csv</dd></div></dl>
+    </div>
+
+    <div class="tabbox" role="tabpanel" id="frequency" aria-labelledby="t3" hidden>
+      <p class="msg">Closer to the true frequency than the MVMD search in 75 of 80 runs. Rings mark the five exceptions.</p>
+      <div class="two wideright">
+        <div><h3>Closer to the true frequency in 75 of 80 runs</h3><p>The median instantaneous-frequency error was 0.186 Hz, the lowest of the six configurations. The MVMD search had 0.386 Hz.</p><p>The mean tells the other half: 0.574 Hz for TS-GC-EWD and 0.508 Hz for the MVMD search. Five runs of the motor-imagery-like scenario raise our mean. In them the number of bands was wrong and the error was about 6 Hz. They are shown as rings.</p><p class="small">Each mark is one run. Below the diagonal, TS-GC-EWD was closer.</p></div>
+        <figure><div class="seg" data-for="iferr" role="group" aria-label="Compare with"><button type="button" data-v="4" aria-pressed="true">MVMD search</button><button type="button" data-v="3" aria-pressed="false">MEWT</button><button type="button" data-v="5" aria-pressed="false">MVMD, our count</button><button type="button" data-v="6" aria-pressed="false">MVMD, true count</button><button type="button" data-v="7" aria-pressed="false">MEMD</button></div><div class="chart" data-chart="iferr" role="img" aria-label="Scatter plot of the frequency error of TS-GC-EWD against another method for 80 runs, on logarithmic axes. TS-GC-EWD is closer in 75 runs against each MVMD configuration and MEMD, and in 52 against MEWT."></div></figure>
+      </div>
+      <dl class="meta"><div><dt>Measured</dt><dd>Error of the instantaneous frequency, mean of 3 test trials for each run</dd></div><div><dt>Original evaluation</dt><dd>Lowest mean error (0.262 Hz) and mode mixing (0.0635) of the six configurations</dd></div><div><dt>Software</dt><dd>Version 1.0</dd></div><div><dt>Source</dt><dd>synthetic_runs.csv, article Figure 3</dd></div></dl>
+    </div>
+
+    <div class="tabbox" role="tabpanel" id="eeg" aria-labelledby="t4" hidden>
+      <p class="msg">Six points above matched MVMD, 1.5 points below CSP.</p>
+      <div class="two wideright">
+        <div><h3>Six points above matched MVMD on recorded EEG</h3><p>With the same 94 people, features and classifier, balanced accuracy was 62.2% for TS-GC-EWD and 56.2% for MVMD. The difference of 6.0 points (95% interval 4.4 to 7.6) held in larger electrode sets, at 5.9 to 6.5 points.</p><p>CSP, a standard method with one band, was 1.5 points more accurate than ours, and a split at half of the signal power 1.1 points. Where classification accuracy is the only aim, CSP is the better choice in this benchmark. TS-GC-EWD adds structure, inspection and a record of defaults at similar accuracy.</p></div>
+        <figure><div class="seg" data-for="bench" role="group" aria-label="What to show"><button type="button" data-v="diff" aria-pressed="true">Differences</button><button type="button" data-v="all" aria-pressed="false">All 94</button><button type="button" data-v="China" aria-pressed="false">China</button><button type="button" data-v="Austria" aria-pressed="false">Austria</button><button type="button" data-v="Germany IVa" aria-pressed="false">Germany</button><button type="button" data-v="Netherlands" aria-pressed="false">Netherlands</button></div><div class="chart" data-chart="bench" role="img" aria-label="Difference in balanced accuracy between two-band TS-GC-EWD and nine alternatives, with 95 percent intervals. MVMD plus 6.0, MEMD plus 1.1, filter-bank CSP plus 0.2, 18 hertz plus 0.1, MEWT plus 0.1, automatic count minus 0.2, 13 hertz minus 0.7, power quantile minus 1.1, CSP minus 1.5."></div><figcaption>Means and 95% intervals across people, not adjusted for multiple comparisons. After adjustment, MVMD is the only one of the three decompositions that differs significantly.</figcaption></figure>
+      </div>
+      <dl class="meta"><div><dt>People</dt><dd>China 25, Austria 9, Germany 5, Netherlands 55</dd></div><div><dt>Protocol</dt><dd>7 electrodes, 100 Hz, 10 repeats of 5 folds within each person</dd></div><div><dt>Software</dt><dd>Version 1.0. Two bands unless marked automatic</dd></div><div><dt>Source</dt><dd>benchmark_participants.csv, article Figure 4</dd></div></dl>
+      <p class="small" style="margin-top:1rem">Country names give the origin of a dataset, not anyone’s nationality. A difference that is not significant is not proof that two methods are equal.</p>
+    </div>
+
+    <div class="tabbox" role="tabpanel" id="networks" aria-labelledby="t5" hidden>
+      <p class="msg">Similar accuracy, trained in a fraction of a second.</p>
+      <div class="two">
+        <div><h3>Trained in milliseconds, not in tens of seconds</h3><p>TS-GC-EWD trained in 0.019 to 0.138 s for one person. EEGNet and ShallowConvNet needed 10 to 32 s on the same processor core.</p><div class="chart" data-chart="learning" role="img" aria-label="Training time for four people on a logarithmic scale. TS-GC-EWD 0.019 to 0.138 seconds, EEGNet 10 to 23 seconds, ShallowConvNet 10 to 32 seconds."></div><p class="small" style="margin-top:1rem">Timing: four people, one from each dataset, one CPU core, 200 epochs. A graphics card would shorten the time of the networks.</p></div>
+        <div><h3>Accuracy stayed close</h3><div class="scroll"><table class="num"><caption>A separate study with all 94 people</caption><thead><tr><th scope="col">Method</th><th scope="col">Balanced accuracy</th><th scope="col">Difference, points</th><th scope="col">95% interval</th></tr></thead><tbody><tr><th scope="row">ShallowConvNet</th><td>63.9%</td><td>+1.7</td><td>0.1 to 3.3</td></tr><tr><th scope="row">CSP</th><td>63.8%</td><td>+1.7</td><td>0.4 to 3.0</td></tr><tr><th scope="row">EEGNet</th><td>62.7%</td><td>+0.6</td><td>−1.1 to 2.3</td></tr><tr class="own"><th scope="row">TS-GC-EWD</th><td>62.1%</td><td></td><td></td></tr></tbody></table></div><p style="margin-top:1.2rem">Neither network differs significantly from TS-GC-EWD after correction for two comparisons (ShallowConvNet p = 0.077). Networks usually need more data than one person provides, and training on many people was not tested.</p></div>
+      </div>
+      <details><summary>Protocol and classifiers</summary><div><ul>
+        <li>First repeat of five folds, random starting weights in each fold, Adam with a learning rate of 0.001. Kernel and pooling lengths were scaled to 100 Hz. The networks received the same signals, filtered to 4–40 Hz.</li>
+        <li>The planned training stopped early, using 20% of the training trials. In many folds it stopped after very few epochs, which was unfair to the networks: EEGNet reached 55.4% and ShallowConvNet 59.9%. We therefore added full training with 200 epochs on all training trials. The table shows this fairer result. We decided this after seeing part of the results.</li>
+        <li>We also changed the last step of our method, over all ten repeats. Against ridge logistic regression (62.4%): linear discriminant analysis +0.1 points (−0.2 to 0.4), linear support vector machine −0.1 (−0.3 to 0.1), random forest −0.4 (−0.7 to 0.0), radial support vector machine −0.4 (−0.8 to −0.1), small neural network −0.4 (−0.7 to −0.2), k-nearest neighbours −1.7 (−2.2 to −1.3).</li>
+      </ul></div></details>
+      <dl class="meta"><div><dt>Status</dt><dd>Additional work, not part of the article</dd></div><div><dt>Software</dt><dd>Version 1.0 partitions, first repeat of the folds</dd></div><div><dt>Source</dt><dd>results/live_and_networks</dd></div></dl>
+    </div>
+
+    <div class="tabbox" role="tabpanel" id="components" aria-labelledby="t6" hidden>
+      <p class="msg">Each kind of evidence helps to find the structure. None of them changes the accuracy on recorded EEG measurably.</p>
+      <div class="two">
+        <div><h3>Both added kinds of evidence improve recovery</h3><p>Removing trial stability lowered recovery from 97.50% to 87.50%. Removing cross-channel concentration lowered it to 86.25%.</p><div class="chart" data-chart="ablation" role="img" aria-label="Runs with the correct number of bands in the original evaluation: all evidence 78 of 80, without stability 70, without concentration 69."></div><p class="small" style="margin-top:1rem">Original evaluation, scored on a learning trial. These values are separate from the held-out result of 91.25%.</p></div>
+        <div><h3>On recorded EEG, accuracy hardly depends on them</h3><p>The components change the partition. Their effect on classification was between −0.3 and +0.3 points.</p><div class="chart" data-chart="ablationreal" role="img" aria-label="Difference in balanced accuracy on recorded EEG between the full method and six variants. All lie between minus 0.3 and plus 0.3 points."></div></div>
+      </div>
+      <dl class="meta"><div><dt>Software</dt><dd>Version 1.0, automatic number of bands</dd></div><div><dt>Source</dt><dd>Article, Supplementary Section S2.3 and Figure 5; fallback_by_variant.csv</dd></div></dl>
+    </div>
+
+    <div class="tabbox" role="tabpanel" id="versions" aria-labelledby="t7" hidden>
+      <h3>Two software versions, reported separately</h3>
+      <p>1.0 is the version of the article. 1.1 is the maintained version. They differ in one step, the scaling of the candidate peaks. Version 1.0 uses min–max scaling. Version 1.1 divides by the best candidate, so the weakest one is no longer removed automatically.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Results by software version"><table class="stack"><thead><tr><th scope="col">Result</th><th scope="col">Version 1.0, article</th><th scope="col">Version 1.1, current software</th></tr></thead><tbody>
+        <tr><th scope="row">Correct number of bands, simulated, held out</th><td data-h="Version 1.0">73 of 80 runs (91.25%)</td><td data-h="Version 1.1">52 of 80 runs (65.0%)</td></tr>
+        <tr><th scope="row">Recorded EEG, 94 people, two bands</th><td data-h="Version 1.0">62.2% balanced accuracy</td><td data-h="Version 1.1">62.2%, a change of −0.01 points</td></tr>
+        <tr><th scope="row">Live replay, 109 people</th><td data-h="Version 1.0">62.7% live, 62.2% with look ahead</td><td data-h="Version 1.1">62.7% live, 61.2% with look ahead</td></tr>
+        <tr><th scope="row">Live replay, 9 people, another day</th><td data-h="Version 1.0">76.3% live, 76.8% with look ahead</td><td data-h="Version 1.1">76.1% live, 76.3% with look ahead</td></tr>
+        <tr><th scope="row">Used for</th><td data-h="Version 1.0">All results of the article</td><td data-h="Version 1.1">Browser tools, live decoder, precision study</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:1.2rem">The count on simulated signals is sensitive to this scaling. On recorded EEG the change made almost no difference. The 91.25% result belongs to version 1.0 only. Version 1.0 remains available in the software as an option.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s-data" id="people">
+  <div class="wrap">
+    <div class="open"><h2>Inspect any of the 94 participants</h2><div><p class="lead">Choose a person to see the evidence curve, the spectral peaks and the accuracies.</p><p class="kind">Stored results of the article, version 1.0. Nothing is recomputed here, and the recordings remain with their original providers.</p></div></div>
+    <div class="pick">
+      <div><label for="pk-ds">Dataset</label><select id="pk-ds"></select></div>
+      <div><label for="pk-id">Participant</label><select id="pk-id"></select></div>
+      <button class="btn" type="button" id="pk-prev">Previous</button><button class="btn" type="button" id="pk-next">Next</button>
+    </div>
+    <div class="box">
+      <div class="flag" id="pk-flag" aria-live="polite"><strong></strong><span></span></div>
+      <div class="two">
+        <div><h3 class="h4" style="margin-top:0">Evidence and boundary</h3><ul class="key"><li style="--c:var(--ink)"><i></i>combined</li><li style="--c:var(--ink3)"><i></i>power</li><li style="--c:var(--violet)"><i></i>concentration</li><li style="--c:var(--cyan)"><i></i>stability</li></ul><div class="chart" id="pk-ev" role="img" aria-label="Evidence curves of the selected participant"></div>
+        <h3 class="h4">Peaks above the background spectrum, C3 and C4</h3><div class="chart" id="pk-ex" role="img" aria-label="Spectrum above the background of the selected participant"></div></div>
+        <div><h3 class="h4" style="margin-top:0">Balanced accuracy of seven methods</h3><div class="chart" id="pk-ba" role="img" aria-label="Accuracy of the selected participant with seven methods"></div><p class="small" style="margin:1rem 0 0">Vertical grey lines show the average of the whole group. The peaks above the background come from an independent analysis (IRASA) that the method does not use.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s-read" id="scope">
+  <div class="wrap">
+    <h2>Scope of validation</h2>
+    <p class="lead" style="margin-top:1.2rem">The evidence covers simulated signals and public recordings. These points define where it ends.</p>
+    <ul class="plain">
+      <li>No patients took part, and clinical benefit has not been tested.</li>
+      <li>The live version was tested on replayed recordings. A headset with a live user has not been tested.</li>
+      <li>Better structural recovery on simulated signals did not translate into better classification of recorded EEG.</li>
+      <li>The method always returns at least two bands, so it cannot report that no rhythm is present. For pure noise it reported the default rule in only one of ten simulated runs.</li>
+      <li>A selected frequency is not proof of a brain rhythm. Outside the Chinese recordings, about a quarter matched an independent spectral peak.</li>
+      <li>Transfer of a trained decoder between datasets remains weak. <a href="discoveries.html#generalisation">See the transfer results</a></li>
+      <li>Embedded hardware has not been built. <a href="computing.html">What has been counted and simulated</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="s-pic" id="more">
+  <div class="wrap">
+    <h2 style="margin-bottom:1.6rem">Further results</h2>
+    <details class="fold" id="measures"><summary>Six measures side by side<span>MVMD with its own search is slightly better in some of them.</span></summary><div><p>No single number describes a decomposition. MVMD with its own search reconstructed the sources slightly better on average (correlation 0.977 against 0.964), with less mixing and a smaller boundary error, once it is allowed the longer search.</p>
+    <div class="multi" id="synthetic" style="margin-top:1.8rem"></div><ul>
+      <li>All values are held-out results of version 1.0. A missed source counts as zero in the correlation.</li>
+      <li>With the settings used for EEG (3 s, seven channels), the count was exact in 89 of 100 runs with at least two sources, and the mean source correlation was 0.849. Recovery was poor at a low signal-to-noise ratio.</li>
+      <li>Offline computing work on recorded EEG: MEMD needed about one hundred times that of TS-GC-EWD.</li>
+    </ul></div></details>
+    <details class="fold" id="live-result"><summary>Decoding in time order<span>Past samples only, and no clear loss of accuracy.</span></summary><div><p>The article filters complete trials. The live version uses past samples only.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Live replay results"><table class="num">
+      <thead><tr><th scope="col">Recordings</th><th scope="col">People</th><th scope="col">Live</th><th scope="col">With look ahead</th><th scope="col">Difference, points</th><th scope="col">95% interval</th></tr></thead>
+      <tbody><tr><th scope="row">PhysioNet, last run of the same day</th><td>109</td><td>62.7%</td><td>61.2%</td><td>+1.5</td><td>−1.2 to 4.2</td></tr><tr><th scope="row">Austria, another day</th><td>9</td><td>76.1%</td><td>76.3%</td><td>−0.2</td><td>−2.5 to 2.1</td></tr></tbody></table></div>
+    <p class="small" style="margin-top:1rem">Version 1.1, additional work beyond the article. An interval that includes zero does not prove that the two versions are equal. With filters of half a second the decision comes 0.25 s earlier, and the mean in the first dataset was 61.6%.</p>
+    <p><a class="btn" href="live.html">Open the decoder</a></p></div></details>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="Next page"><div class="wrap"><a href="computing.html"><span>Next</span><b>Computing cost</b><span>What the decoder needs to run</span></a></div></nav>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h2>TS-GC-EWD</h2><p>Trial-stable graph-coherence empirical wavelet decomposition. Research software for multichannel EEG whose signal processing can be inspected.</p><p>Contact: <a href="mailto:m.t.sadiq@essex.ac.uk">m.t.sadiq@essex.ac.uk</a></p></div>
+      <div><h2>Research</h2><ul><li><a href="discoveries.html">Discovery</a></li><li><a href="technology.html">Technology</a></li><li><a href="performance.html">Evidence</a></li><li><a href="computing.html">Computing cost</a></li><li><a href="team.html">Team</a></li></ul></div>
+      <div><h2>Software</h2><ul><li><a href="software.html">Overview</a></li><li><a href="live.html">Real-time decoder</a></li><li><a href="check.html">Signal Integrity Inspector</a></li><li><a href="guide-installation.html">Guides</a></li></ul></div>
+      <div><h2>Next</h2><ul><li><a href="future.html">Proposed programme</a></li><li><a href="collaborate.html">Work with us</a></li><li><a href="media.html">For the media</a></li></ul></div>
+      <div><h2>Help</h2><ul><li><a href="questions.html">Questions</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="resources.html">Resources</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="accessibility.html#privacy">Privacy</a></li></ul></div>
+    </div>
+    <div class="legal"><p>This research was funded by The Royal Society (UK) through the International Exchanges 2024 Cost Share Programme (NSFC), under award IEC\NSFC\242277, supporting collaborative work between the University of Essex and Lanzhou Jiaotong University. The views on this site are those of the project team.</p><p>The study is a secondary analysis of public, de-identified recordings. The software is research software. It is not a medical device and must not be used for diagnosis or to control equipment.</p><p>AI tools helped to write and check parts of the code and this site. The site uses no cookies and no tracking. Software: MIT licence. The browser tools use version 1.1, and the results of the article were made with version 1.0. </p></div>
+  </div>
+</footer>
+<noscript><p class="wrap">The charts and interactive tools need JavaScript. The figures of the study are shown as images on the <a href="resources.html#figures">resources page</a>.</p></noscript>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/evidence.js"></script>
+<script src="assets/js/study.js"></script>
+<script src="assets/js/lab.js"></script>
+</body>
+</html>

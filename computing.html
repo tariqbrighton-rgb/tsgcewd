@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computing cost and 16-bit test, TS-GC-EWD, University of Essex</title>
+<meta name="description" content="What the TS-GC-EWD decoder costs to run: time for one update, multiplications a second, storage, and what happens to its decisions when numbers are stored with fewer bits. No hardware has been built.">
+<meta name="author" content="Muhammad Tariq Sadiq, University of Essex">
+<link rel="canonical" href="https://tariqbrighton-rgb.github.io/tsgcewd/computing.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TS-GC-EWD">
+<meta property="og:title" content="Computing cost and 16-bit test, TS-GC-EWD, University of Essex">
+<meta property="og:description" content="What the TS-GC-EWD decoder costs to run: time for one update, multiplications a second, storage, and what happens to its decisions when numbers are stored with fewer bits. No hardware has been built.">
+<meta property="og:url" content="https://tariqbrighton-rgb.github.io/tsgcewd/computing.html">
+<meta property="og:image" content="https://tariqbrighton-rgb.github.io/tsgcewd/assets/img/card-software.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TS-GC-EWD, EEG decoding you can inspect. The browser decoder replaying a public EEG recording, with its decision and the origin of its frequency bands.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#071522">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="strip"><div class="wrap"><nav aria-label="Parts of this site"><a href="index.html" aria-current="true">Research &amp; Achievements</a><a href="future.html">Innovation &amp; Future Vision</a></nav><p>University of Essex and Lanzhou Jiaotong University. Funded by the Royal Society with NSFC</p></div></div>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M1 27C5 27 6 9 10 9s5 14 9 14 5-20 9-20 5 24 9 24" fill="none" stroke="#f4f8fc" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2v26" stroke="#67b9ff" stroke-width="2.6"/></svg><span><b>TS-GC-EWD</b><span>EEG decoding you can inspect</span></span></a>
+    <button class="btn menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><ul><li><a href="index.html">Overview</a></li><li><a href="discoveries.html">Discovery</a></li><li><a href="technology.html">Technology</a></li><li><a href="performance.html" aria-current="true">Evidence</a></li><li><a href="software.html">Software</a></li><li><a href="team.html">Team</a></li></ul><ul class="side2"><li><a href="resources.html">Resources</a></li><li><a class="btn" href="collaborate.html">Work with us</a></li></ul></nav>
+  </div>
+</header>
+<nav class="sub" aria-label="On this page"><div class="wrap"><a class="page" href="performance.html">Benchmarks</a><a class="page" href="computing.html" aria-current="page">Computing cost</a><a href="#engineering">Time and work</a><a href="#precision">Fewer bits</a></div></nav>
+<main id="main">
+<section class="s-read" id="top">
+  <div class="wrap">
+    <h1>What the decoder costs to run</h1>
+    <p class="lead">A wearable device has little power and memory. So we counted the work of the decoder and tested its decisions with less exact numbers.</p>
+    <p class="kind">Counted and simulated in software, beyond the article. No device has been built or measured.</p>
+  </div>
+</section>
+
+<section class="s-pic" id="engineering">
+  <div class="wrap">
+    <div class="open"><h2>A small and fixed amount</h2><div><p class="lead">The bands are learned once, during calibration. Every new second of signal then costs the same.</p></div></div>
+    <dl class="facts f3">
+      <div><dt>1.3 ms</dt><dd>median time for one update, on a laptop (118 people)</dd></div>
+      <div><dt>0.34 million</dt><dd>multiplications a second, two bands and seven electrodes</dd></div>
+      <div><dt>10.5 KB</dt><dd>estimated numerical storage with 16-bit values</dd></div>
+    </dl>
+    <div class="gap" id="latency">
+      <p class="msg">Four seconds of signal, 1.3 milliseconds of computation.</p>
+      <figure><div class="chart" data-chart="latency" role="img" aria-label="Timeline from cue to decision: 0.5 seconds initial delay, 3 seconds evidence window, 0.5 seconds filter delay, decision at 4 seconds. Below, one update interval of 100 milliseconds, of which 1.3 milliseconds are median computation."></div><figcaption>Rare updates took longer, up to 779 ms, on a laptop with a general-purpose operating system. It happened at least once above 100 ms for 17 of 118 people. The cause has not been traced. A fixed-time processor is the planned test.</figcaption></figure>
+    </div>
+    <div style="margin-top:2.6rem">
+    <details class="fold"><summary>Full specification<span>Signals, timing, workload, storage and environments, with conditions.</span></summary><div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Engineering specification"><table class="stack">
+      <tbody>
+        <tr><th scope="row">Signal and task</th><td>Multichannel scalp EEG, evaluated on motor imagery</td><td>Common benchmark montage of seven channels, processed at 100 Hz</td></tr>
+        <tr><th scope="row">Model training</th><td>19 to 138 ms for one person</td><td>Four people, one CPU core, version 1.0</td></tr>
+        <tr><th scope="row">Update rate</th><td>10 updates a second</td><td>Live decoder, replayed recordings, version 1.1</td></tr>
+        <tr><th scope="row">Processing time</th><td>1.3 ms median, 3.1 ms at the 99th percentile</td><td>118 people, Python on a laptop, version 1.1</td></tr>
+        <tr><th scope="row">Cue-to-decision time</th><td>4.0 s</td><td>0.5 s settling, 3 s of signal, 0.5 s filter delay</td></tr>
+        <tr><th scope="row">Workload</th><td>340,480 multiplications a second with two bands; 1,507,660 with nine</td><td>Counted in the running program, seven channels</td></tr>
+        <tr><th scope="row">Numerical storage</th><td>10.5 KB with two bands; 41.8 KB with nine</td><td>Estimate for 16-bit values</td></tr>
+        <tr><th scope="row">Reduced precision</th><td>99.92% of decisions unchanged at 16 bits</td><td>Software simulation, 94 people, version 1.1</td></tr>
+        <tr><th scope="row">Environments</th><td>MATLAB, Python and browser JavaScript</td><td>Research software</td></tr>
+      </tbody></table></div>
+    </div></details>
+    <details class="fold"><summary>Work and storage in detail<span>Electrode weights and band filters take nine tenths of the multiplications.</span></summary><div>
+    <div class="two">
+      <div><h3>Where the multiplications go</h3><p>With two bands and seven channels, the live program performs 340,480 multiplications a second, plus 320 divisions and 80 logarithms. A calculation and a count in the running program gave the same number.</p><p>A leaner design, which applies the electrode weights once to each new sample, would need 155,760 a second and 6.9 KB. It has not been built.</p></div>
+      <figure><div class="chart" data-chart="work" role="img" aria-label="Multiplications a second with two bands: sensor weights 168,000, mode filters 141,400, variance 24,000, band-pass filter 7,000, decoder 80."></div></figure>
+    </div>
+    <ul>
+      <li>With nine bands the leaner design would need 676,420 multiplications a second and 25.8 KB. In the 470 folds of the precision study, 348 (74%) had two bands, and nine was the largest number.</li>
+      <li>The storage covers the filter values and states, the input of the filters, the filtered signals of one window, the electrode weights and the classifier. The Python program uses 64-bit numbers and needs four times as much. This is not the memory, logic or power that a chip would need. Those have not been measured.</li>
+      <li>Adapted MEWT with the same number of bands needs the same work after set-up, because it uses the same kind of filters. CSP with one band needs less. MVMD and MEMD, as we ran them, repeat a search for every trial.</li>
+    </ul></div></details>
+    </div>
+    <p style="margin-top:1.6rem">These measurements support the feasibility of embedded development, subject to verification in hardware. <a href="software.html#embedded">See the proposed architecture</a></p>
+  </div>
+</section>
+
+<section class="s-data" id="precision">
+  <div class="wrap">
+    <div class="open"><h2>Decisions hold at 16 bits</h2><div><p class="lead">Small processors store numbers with fewer bits. We repeated the decisions of all 94 people with rounded values. At 16 bits, 13,542 of 13,553 decisions stayed the same.</p></div></div>
+    <figure><div class="chart" data-chart="bits" role="img" aria-label="Decision agreement and balanced accuracy by precision. 64 bits: 100 and 62.19 percent. 16 bits: 99.92 and 62.23. 12 bits: 99.54 and 62.33. 10 bits: 98.10 and 62.22. 8 bits: 91.61 and 62.21. 6 bits: 72.14 and 58.97."></div><figcaption>At 8 bits the average accuracy is unchanged although 8.4% of individual decisions differ. At 6 bits both measures fall.</figcaption></figure>
+    <details><summary>What was simulated</summary><div><p>Set-up ran in full precision. The samples, filter values, filtered signals, electrode weights, features and decoder weights were rounded. The filtering itself, the rescaling, the variance, the logarithm, the standardisation and the final score were calculated with floating-point numbers. The simulation does not copy a chip bit by bit. Version 1.1, first repeat of five folds. Additional work, not part of the article. Source: low_precision_per_participant.csv</p></div></details>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="Next page"><div class="wrap"><a href="software.html"><span>Next</span><b>Software</b><span>Run the tools</span></a></div></nav>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h2>TS-GC-EWD</h2><p>Trial-stable graph-coherence empirical wavelet decomposition. Research software for multichannel EEG whose signal processing can be inspected.</p><p>Contact: <a href="mailto:m.t.sadiq@essex.ac.uk">m.t.sadiq@essex.ac.uk</a></p></div>
+      <div><h2>Research</h2><ul><li><a href="discoveries.html">Discovery</a></li><li><a href="technology.html">Technology</a></li><li><a href="performance.html">Evidence</a></li><li><a href="computing.html">Computing cost</a></li><li><a href="team.html">Team</a></li></ul></div>
+      <div><h2>Software</h2><ul><li><a href="software.html">Overview</a></li><li><a href="live.html">Real-time decoder</a></li><li><a href="check.html">Signal Integrity Inspector</a></li><li><a href="guide-installation.html">Guides</a></li></ul></div>
+      <div><h2>Next</h2><ul><li><a href="future.html">Proposed programme</a></li><li><a href="collaborate.html">Work with us</a></li><li><a href="media.html">For the media</a></li></ul></div>
+      <div><h2>Help</h2><ul><li><a href="questions.html">Questions</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="resources.html">Resources</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="accessibility.html#privacy">Privacy</a></li></ul></div>
+    </div>
+    <div class="legal"><p>This research was funded by The Royal Society (UK) through the International Exchanges 2024 Cost Share Programme (NSFC), under award IEC\NSFC\242277, supporting collaborative work between the University of Essex and Lanzhou Jiaotong University. The views on this site are those of the project team.</p><p>The study is a secondary analysis of public, de-identified recordings. The software is research software. It is not a medical device and must not be used for diagnosis or to control equipment.</p><p>AI tools helped to write and check parts of the code and this site. The site uses no cookies and no tracking. Software: MIT licence. The browser tools use version 1.1, and the results of the article were made with version 1.0. </p></div>
+  </div>
+</footer>
+<noscript><p class="wrap">The charts and interactive tools need JavaScript. The figures of the study are shown as images on the <a href="resources.html#figures">resources page</a>.</p></noscript>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/evidence.js"></script>
+<script src="assets/js/study.js"></script>
+<script src="assets/js/lab.js"></script>
+</body>
+</html>

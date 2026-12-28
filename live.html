@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real-time decoder, on recorded EEG, TS-GC-EWD, University of Essex</title>
+<meta name="description" content="Watch recorded EEG being decoded in time order in your browser, with a built-in recording or your own. See every decision, its timing and where the frequency bands came from.">
+<meta name="author" content="Muhammad Tariq Sadiq, University of Essex">
+<link rel="canonical" href="https://tariqbrighton-rgb.github.io/tsgcewd/live.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TS-GC-EWD">
+<meta property="og:title" content="Real-time decoder, on recorded EEG, TS-GC-EWD, University of Essex">
+<meta property="og:description" content="Watch recorded EEG being decoded in time order in your browser, with a built-in recording or your own. See every decision, its timing and where the frequency bands came from.">
+<meta property="og:url" content="https://tariqbrighton-rgb.github.io/tsgcewd/live.html">
+<meta property="og:image" content="https://tariqbrighton-rgb.github.io/tsgcewd/assets/img/card-software.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TS-GC-EWD, EEG decoding you can inspect. The browser decoder replaying a public EEG recording, with its decision and the origin of its frequency bands.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#071522">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="strip"><div class="wrap"><nav aria-label="Parts of this site"><a href="index.html" aria-current="true">Research &amp; Achievements</a><a href="future.html">Innovation &amp; Future Vision</a></nav><p>University of Essex and Lanzhou Jiaotong University. Funded by the Royal Society with NSFC</p></div></div>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M1 27C5 27 6 9 10 9s5 14 9 14 5-20 9-20 5 24 9 24" fill="none" stroke="#f4f8fc" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2v26" stroke="#67b9ff" stroke-width="2.6"/></svg><span><b>TS-GC-EWD</b><span>EEG decoding you can inspect</span></span></a>
+    <button class="btn menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><ul><li><a href="index.html">Overview</a></li><li><a href="discoveries.html">Discovery</a></li><li><a href="technology.html">Technology</a></li><li><a href="performance.html">Evidence</a></li><li><a href="software.html" aria-current="true">Software</a></li><li><a href="team.html">Team</a></li></ul><ul class="side2"><li><a href="resources.html">Resources</a></li><li><a class="btn" href="collaborate.html">Work with us</a></li></ul></nav>
+  </div>
+</header>
+<nav class="sub" aria-label="On this page"><div class="wrap"><a class="page" href="software.html">Software overview</a><a class="page" href="live.html" aria-current="page">Real-time decoder</a><a class="page" href="check.html">Signal Integrity Inspector</a><a href="#own">Your recording</a><a href="#tested">Tests</a><a href="#video">Films</a></div></nav>
+<main id="main">
+<section class="s-data" id="top" style="padding-top:clamp(28px,3.4vw,48px)">
+  <div class="wrap">
+    <h1 class="tool">Real-time decoder, on recorded EEG</h1>
+    <p class="lead" style="margin:1rem 0 1.4rem">A recorded session plays through the decoder as if it were arriving now. The person imagined closing the left or the right fist. The decoder uses past samples only.</p>
+    <div class="people2" role="group" aria-label="Choose a recording">
+      <button class="btn" type="button" data-person="0" aria-pressed="false"><strong>Play person A</strong><span>Decoded well</span></button>
+      <button class="btn" type="button" data-person="1" aria-pressed="false"><strong>Play person B</strong><span>Close to chance, default rule used</span></button>
+      <a class="btn" href="#own"><strong>Your recording</strong><span>Processed on your device</span></a>
+    </div>
+    <p id="status" role="status">The example is ready. Select person A to start.</p>
+
+    <div id="live" class="device" hidden>
+      <ol class="lights" id="lights" aria-label="Steps of one decision"><li><b>1. Signal</b>collected for 4 s</li><li><b>2. Bands</b>filtered and weighed</li><li><b>3. Decision</b>left or right</li></ol>
+      <div class="stage">
+        <div class="screen">
+          <canvas id="eeg" role="img" aria-label="Signals from the electrodes over the last eight seconds"></canvas>
+        </div>
+        <div class="screen side">
+          <dl class="ask2"><div><dt>Instruction to the person</dt><dd id="asked">Rest</dd></div><div><dt>Decoder output</dt><dd id="says">–</dd></div></dl>
+          <p id="verdict"></p>
+          <div class="gauge" aria-hidden="true"><div class="rail"><i id="needle" class="off"></i></div><p><span id="one"></span><span id="two"></span></p></div>
+          <div class="lampline"><span class="lampdot" aria-hidden="true"></span><strong id="lamp"></strong></div>
+        </div>
+      </div>
+      <div class="controls"><button class="btn" type="button" id="play" disabled>Start</button><button class="btn" type="button" id="reset" disabled>Reset</button><div class="seg" role="group" aria-label="Playing speed"><button type="button" data-speed="1" aria-pressed="true">True speed</button><button type="button" data-speed="4" aria-pressed="false">4 times faster</button></div></div>
+      <ol id="trials" aria-label="Attempts"></ol>
+      <p id="heard" class="sr" aria-live="polite"></p>
+      <dl class="facts">
+        <div><dt id="score">–</dt><dd>attempts decoded correctly</dd></div>
+        <div><dt>0.1 s</dt><dd>between two updates</dd></div>
+        <div><dt id="ms">–</dt><dd>to compute one update on this device</dd></div>
+        <div><dt id="wait">–</dt><dd>from the cue to the decision</dd></div>
+      </dl>
+      <div class="two gap" style="margin-top:2.4rem">
+        <div><h2 style="font-size:1.4rem">Where the bands came from</h2><p id="bands" style="margin-top:.7rem"></p><p id="lamp-why"></p><p class="small">This describes the signal. It is not a measure of decoding confidence or clinical safety.</p></div>
+        <figure><div class="chart" id="evidence" role="img" aria-label="Evidence at each frequency, with the learned boundaries"></div><figcaption>Evidence at each frequency. <span id="edge">Solid lines are boundaries set by the data.</span></figcaption></figure>
+      </div>
+      <div id="report" hidden></div>
+    </div>
+    <p class="small" style="margin-top:1rem">Recordings of two volunteers from the public <a href="https://doi.org/10.13026/C28G6P">PhysioNet motor imagery dataset</a>, used under the <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By licence</a>. One was chosen because the decoder works well, the other because it does not. Nobody is connected to this page.</p>
+  </div>
+</section>
+
+<section class="s-pic" id="own">
+  <div class="wrap two">
+    <div>
+      <h2>Use your own recording</h2>
+      <p class="lead" style="margin-top:1.2rem">The decoder learns from the first two thirds of the attempts and is tested on the rest. The report lists every step and every decision, with export as text, CSV and JSON.</p>
+      <p>There is nothing to install, and your file is not uploaded.</p>
+    </div>
+    <form class="box" id="own-form" onsubmit="return false">
+      <label for="file">Recording</label>
+      <input type="file" id="file" multiple accept=".edf,.csv,.txt,.tsv" aria-describedby="file-help">
+      <p class="small" id="file-help" style="margin-top:.6rem">EDF+ files with events, or a CSV file with one column for each electrode and a column called cue. Write 1 or 2 in that column where an attempt starts, and 0 everywhere else. You can choose several files from the same person.</p>
+      <label for="rate">Sampling rate of a CSV file, in Hz</label>
+      <input type="number" id="rate" min="100" max="1000" step="1" value="250" inputmode="numeric">
+      <p class="small" style="margin:1rem 0 0">To see the format, choose person A above and then <button class="link" type="button" id="example">save that recording as a CSV file</button>.</p>
+    </form>
+  </div>
+</section>
+
+<section class="s-read" id="tested">
+  <div class="wrap">
+    <h2>Tested on 118 people</h2><p class="lead" style="margin-top:1.2rem">We replayed the recordings of 109 people in time order. The decoder had learned only from their earlier recordings. The use of past samples alone cost no accuracy that we could detect.</p>
+    <dl class="facts" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div><dt>62.7%</dt><dd>balanced accuracy, live</dd></div>
+      <div><dt>61.2%</dt><dd>with access to later samples. Chance is 50%.</dd></div>
+    </dl>
+    <div style="margin-top:2.4rem">
+      <p>In a second dataset, with nine people from Austria tested on another day, the result was 76.1% live and 76.3% with later samples. Performance varies between people: of the 109, 40 reached 70% or more, and 32 were at or below 50%.</p>
+      <p>The default rule was needed for 11 of the 109 people. They averaged 59.6%, the others 63.0%. The difference is too small to predict a person’s result from the origin of the partition.</p>
+    </div>
+    <details><summary>How the live version works</summary><div><ul>
+      <li>The live version was 1.5 points higher on average, with a 95% interval from −1.2 to 4.2. This does not prove that the two are equal.</li>
+      <li>The method in the article filters each trial forwards and backwards and needs later samples. The live version uses a causal Butterworth band-pass and one linear-phase filter of one second for each band, which adds 0.5 s.</li>
+      <li>Bands, spatial filters and classifier are learned from the first part of a recording. Nothing is learned during the live part.</li>
+      <li>The decision comes 4.0 s after the cue. The first half second is skipped, three seconds of signal are used, and the filters add half a second. Computation takes 1.3 ms for one update (median), on a laptop without a graphics card. Rare updates took longer, up to 779 ms, on a laptop with a general-purpose operating system. A fixed-time processor is the planned remedy to test. A headset would add its own delay, which we have not measured.</li>
+      <li>The decoder is told when each attempt starts. It does not detect by itself whether a person is imagining a movement.</li>
+      <li>The Python version is <code>tsgcewd.live</code>. The browser and Python versions made the same decisions for both people above.</li>
+      <li>These values were measured with version 1.1. With version 1.0, the version of the article, the averages were 62.7% live and 62.2% with later samples. The article does not contain the live test.</li>
+    </ul></div></details>
+  </div>
+</section>
+
+<section class="s-data" id="video">
+  <div class="wrap">
+    <div class="open"><h2>Two films</h2><div><p class="lead">The decoder at work, and the research in 89 seconds. Both have text in the picture and no sound.</p></div></div>
+    <div class="two">
+      <figure><h3>The decoder at work</h3><video controls preload="none" width="1280" height="720" poster="assets/video/decoder-poster.jpg" aria-describedby="transcript" style="margin-top:1rem"><source src="assets/video/decoder.mp4" type="video/mp4"><track kind="captions" src="assets/video/decoder.vtt" srclang="en-GB" label="English"></video>
+        <details><summary>Transcript</summary><div id="transcript"><ul><li>Recorded EEG of one person plays from right to left at four times its true speed. The shaded part marks the time in which the person imagined closing one fist.</li><li>The decoder uses past samples only. Four seconds after each instruction it decides: left or right fist. The first four decisions are correct.</li><li>The fifth decision is wrong. The person imagined the right fist, and the decoder said left.</li><li>The recording goes on. The decoder was trained on earlier recordings of the same person and is not changed during the test.</li><li>14 of 15 decisions are correct. This person was decoded well. The average over 109 people was 62.7%, where 50% is chance.</li></ul></div></details></figure>
+      <figure><h3>The research</h3><video controls preload="none" width="1920" height="1080" poster="assets/video/research-poster.jpg" aria-describedby="transcript-research" style="margin-top:1rem"><source src="assets/video/research-demonstration.mp4" type="video/mp4"><track kind="captions" src="assets/video/research-demonstration.vtt" srclang="en-GB" label="English"></video>
+        <details><summary>Transcript</summary><div id="transcript-research"><ul><li>A brain–computer interface is judged by how often it is right. Accuracy does not show which signals a decision rests on.</li><li>TS-GC-EWD: EEG decoding you can inspect. A project of the University of Essex and Lanzhou Jiaotong University.</li><li>The method learns its frequency bands from the EEG itself. It measures power, spatial concentration and stability across trials.</li><li>Persistent peaks set the number of bands. A boundary is placed between them, and the same bands apply to every electrode.</li><li>In 73 of 80 simulated runs, the method found the correct number of bands on trials it had not learned from.</li><li>That is 91.25%, against 66.25% for adapted MEWT, 55.83% for the MVMD search and 19.58% for MEMD.</li><li>One simulated run took 0.16 seconds, 71 times faster than the tested MVMD search.</li><li>On EEG from 94 people, accuracy was 6.0 points above matched MVMD. CSP was 1.5 points more accurate than TS-GC-EWD.</li><li>In one public dataset the method's record looked unusual, although classification accuracy had looked normal.</li><li>20 of 25 people had their strongest evidence at the same frequency, 24 hertz.</li><li>Resampling the files had created this component. We processed the raw recordings again in the correct order.</li><li>The use of the default rule fell from 89.4% to 26.4% of folds, and balanced accuracy rose from 63.1% to 65.4%.</li><li>The software decodes a recording in time order, at true speed. It uses past samples only and decides four seconds after the cue.</li><li>In a replay test on 109 people, balanced accuracy was 62.7% live and 61.2% with look ahead. The difference is not clear.</li><li>One live update takes 1.3 milliseconds. The workload is fixed, and 99.92% of decisions stay the same at 16 bits in simulation.</li><li>The proposed next step is an embedded decoder that carries signal-integrity information. No device has been built.</li><li>An open method you can inspect. The proposed next programme is called Trustworthy neural interfaces. Funded by the Royal Society with NSFC.</li></ul></div></details></figure>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="Next page"><div class="wrap"><a href="check.html"><span>Next</span><b>Signal Integrity Inspector</b><span>Look for warning signs in a recording</span></a></div></nav>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h2>TS-GC-EWD</h2><p>Trial-stable graph-coherence empirical wavelet decomposition. Research software for multichannel EEG whose signal processing can be inspected.</p><p>Contact: <a href="mailto:m.t.sadiq@essex.ac.uk">m.t.sadiq@essex.ac.uk</a></p></div>
+      <div><h2>Research</h2><ul><li><a href="discoveries.html">Discovery</a></li><li><a href="technology.html">Technology</a></li><li><a href="performance.html">Evidence</a></li><li><a href="computing.html">Computing cost</a></li><li><a href="team.html">Team</a></li></ul></div>
+      <div><h2>Software</h2><ul><li><a href="software.html">Overview</a></li><li><a href="live.html">Real-time decoder</a></li><li><a href="check.html">Signal Integrity Inspector</a></li><li><a href="guide-installation.html">Guides</a></li></ul></div>
+      <div><h2>Next</h2><ul><li><a href="future.html">Proposed programme</a></li><li><a href="collaborate.html">Work with us</a></li><li><a href="media.html">For the media</a></li></ul></div>
+      <div><h2>Help</h2><ul><li><a href="questions.html">Questions</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="resources.html">Resources</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="accessibility.html#privacy">Privacy</a></li></ul></div>
+    </div>
+    <div class="legal"><p>This research was funded by The Royal Society (UK) through the International Exchanges 2024 Cost Share Programme (NSFC), under award IEC\NSFC\242277, supporting collaborative work between the University of Essex and Lanzhou Jiaotong University. The views on this site are those of the project team.</p><p>Two volunteers of the public PhysioNet dataset are shown. They have no link to this project and do not endorse it. The software is research software. It is not a medical device and must not be used for diagnosis or to control equipment.</p><p>AI tools helped to write and check parts of the code and this site. The site uses no cookies and no tracking. Software: MIT licence. The browser tools use version 1.1, and the results of the article were made with version 1.0. </p></div>
+  </div>
+</footer>
+<noscript><p class="wrap">The charts and interactive tools need JavaScript. The figures of the study are shown as images on the <a href="resources.html#figures">resources page</a>.</p></noscript>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/algorithm.js"></script>
+<script src="assets/js/realtime.js"></script>
+<script src="assets/js/check.js"></script>
+<script src="assets/js/live.js"></script>
+</body>
+</html>

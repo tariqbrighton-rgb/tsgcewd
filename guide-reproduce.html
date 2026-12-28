@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide: reproduce the experiments, TS-GC-EWD, University of Essex</title>
+<meta name="description" content="Every experiment of the TS-GC-EWD study with its question, its script and its expected result.">
+<meta name="author" content="Muhammad Tariq Sadiq, University of Essex">
+<link rel="canonical" href="https://tariqbrighton-rgb.github.io/tsgcewd/guide-reproduce.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TS-GC-EWD">
+<meta property="og:title" content="Guide: reproduce the experiments, TS-GC-EWD, University of Essex">
+<meta property="og:description" content="Every experiment of the TS-GC-EWD study with its question, its script and its expected result.">
+<meta property="og:url" content="https://tariqbrighton-rgb.github.io/tsgcewd/guide-reproduce.html">
+<meta property="og:image" content="https://tariqbrighton-rgb.github.io/tsgcewd/assets/img/card-software.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TS-GC-EWD, EEG decoding you can inspect. The browser decoder replaying a public EEG recording, with its decision and the origin of its frequency bands.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#071522">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="strip"><div class="wrap"><nav aria-label="Parts of this site"><a href="index.html" aria-current="true">Research &amp; Achievements</a><a href="future.html">Innovation &amp; Future Vision</a></nav><p>University of Essex and Lanzhou Jiaotong University. Funded by the Royal Society with NSFC</p></div></div>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M1 27C5 27 6 9 10 9s5 14 9 14 5-20 9-20 5 24 9 24" fill="none" stroke="#f4f8fc" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2v26" stroke="#67b9ff" stroke-width="2.6"/></svg><span><b>TS-GC-EWD</b><span>EEG decoding you can inspect</span></span></a>
+    <button class="btn menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><ul><li><a href="index.html">Overview</a></li><li><a href="discoveries.html">Discovery</a></li><li><a href="technology.html">Technology</a></li><li><a href="performance.html">Evidence</a></li><li><a href="software.html">Software</a></li><li><a href="team.html">Team</a></li></ul><ul class="side2"><li><a href="resources.html" aria-current="true">Resources</a></li><li><a class="btn" href="collaborate.html">Work with us</a></li></ul></nav>
+  </div>
+</header>
+<nav class="sub" aria-label="On this page"><div class="wrap"><a class="page" href="guide-installation.html">Installation</a><a class="page" href="guide-data.html">Data</a><a class="page" href="guide-reproduce.html" aria-current="page">Reproduction</a><a class="page" href="guide-artefact.html">24 Hz artefact</a></div></nav>
+<main id="main">
+<section class="s-read" id="top">
+  <div class="wrap prose">
+    <h1 class="tool">Reproduce the experiments</h1>
+    <p class="small" style="margin-top:1rem">The code will be released with the article. Reviewers can ask for <a href="software.html#access">access</a> today.</p>
+<p>Each experiment has its own folder in <code>matlab/experiments</code>. Before you run a script, set <code>TSGCEWD_DATA</code> (<a href="guide-installation.html">step 2</a>) and add the shared functions:</p>
+<pre tabindex="0"><code>addpath('matlab/core'); addpath('matlab/third_party');</code></pre>
+<p>The first lines of each script list its options. Where a script has a mode argument, start with <code>'preflight'</code> (checks files and settings only), then <code>'pilot'</code> (a few participants), then <code>'full'</code>.</p>
+<h2>Experiments</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table: No., Question, Folder, Start with"><table class="stack"><thead><tr><th scope="col">No.</th><th scope="col">Question</th><th scope="col">Folder</th><th scope="col">Start with</th></tr></thead><tbody><tr><th scope="row">1</th><td data-h="Question">Recovery of known sources</td><td data-h="Folder"><code>exp01_synthetic</code>; held-out trials in <code>rev01_synthetic_heldout</code></td><td data-h="Start with"><code>RUN_JNE_R01.m</code></td></tr><tr><th scope="row">2</th><td data-h="Question">Sources that are close in frequency</td><td data-h="Folder"><code>exp02_close_frequencies</code></td><td data-h="Start with"><code>RUN_EXPERIMENT_D.m</code></td></tr><tr><th scope="row">3</th><td data-h="Question">China, five time windows</td><td data-h="Folder"><code>exp03_china_windows</code></td><td data-h="Start with"><code>RUN_CHINESE_MI_ALL25.m</code></td></tr><tr><th scope="row">4</th><td data-h="Question">Austria, session to session</td><td data-h="Folder"><code>exp04_austria_sessions</code></td><td data-h="Start with"><code>RUN_BCI_IV2A_ALL9_TSGCEWD_V2_QC.m</code></td></tr><tr><th scope="row">5</th><td data-h="Question">Netherlands, held-out runs and pre-cue control</td><td data-h="Folder"><code>exp05_netherlands_runs</code></td><td data-h="Start with"><code>RUN_LEEUWIS2021_NL_TSGCEWD_V3_FULL55_NEGCTRL.m</code></td></tr><tr><th scope="row">6</th><td data-h="Question">Germany IVa, hand against foot</td><td data-h="Folder"><code>exp06_germany_hand_foot</code></td><td data-h="Start with"><code>main_06_...m</code></td></tr><tr><th scope="row">7</th><td data-h="Question">Main benchmark, 94 participants</td><td data-h="Folder"><code>exp07_benchmark</code></td><td data-h="Start with"><code>RUN_EXPERIMENT_B.m</code>, <code>RUN_EXPERIMENT_E.m</code></td></tr><tr><th scope="row">8</th><td data-h="Question">Boundary rules</td><td data-h="Folder"><code>exp08_boundary_controls</code></td><td data-h="Start with"><code>RUN_EXPERIMENT_C.m</code></td></tr><tr><th scope="row">9</th><td data-h="Question">Which mode the decoder relies on</td><td data-h="Folder"><code>exp09_mode_reliance</code></td><td data-h="Start with"><code>RUN_EXPERIMENT_G.m</code></td></tr><tr><th scope="row">10</th><td data-h="Question">Boundary moved to 13 or 18 Hz</td><td data-h="Folder"><code>exp10_boundary_policy</code></td><td data-h="Start with"><code>RUN_EXPERIMENT_H.m</code></td></tr><tr><th scope="row">11, 13</th><td data-h="Question">Beta lateralisation, before and after decomposition</td><td data-h="Folder"><code>exp11_...</code>, <code>exp13_...</code></td><td data-h="Start with">one script each</td></tr><tr><th scope="row">12, 14, 15</th><td data-h="Question">Time window, processing context, repeated training</td><td data-h="Folder"><code>exp12_...</code>, <code>exp14_...</code>, <code>exp15_...</code></td><td data-h="Start with">one script each</td></tr><tr><th scope="row">16, 17</th><td data-h="Question">New session and new run</td><td data-h="Folder"><code>exp16_17_new_recordings</code></td><td data-h="Start with"><code>RUN_EXPERIMENT_L_FIXED.m</code></td></tr><tr><th scope="row">18</th><td data-h="Question">Transfer between cohorts</td><td data-h="Folder"><code>exp18_cohort_transfer</code></td><td data-h="Start with"><code>RUN_EXPERIMENT_M_ZERO_SHOT.m</code></td></tr><tr><th scope="row">19</th><td data-h="Question">Chinese cohort from the raw recordings</td><td data-h="Folder"><code>exp19_china_raw</code> (read <code>PROTOCOL.md</code> first)</td><td data-h="Start with"><code>X19_prep</code>, then <code>X19_eval</code>, <code>X19_phys</code>, <code>X19_transfer</code></td></tr></tbody></table></div>
+<p>The original script of the Chinese five-window analysis in Experiment 3 was not recovered. The folder holds the closest archived version.</p>
+<h2>Additional analyses of the revision</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table: Folder, Analysis"><table class="stack"><thead><tr><th scope="col">Folder</th><th scope="col">Analysis</th></tr></thead><tbody><tr><th scope="row"><code>rev01_synthetic_heldout</code></th><td data-h="Analysis">Experiment 1 scored on independent trials; 12 extended scenarios</td></tr><tr><th scope="row"><code>rev02_weight_sensitivity</code></th><td data-h="Analysis">Exponents and mixing weights</td></tr><tr><th scope="row"><code>rev03_eeg_ablation</code></th><td data-h="Analysis">Component ablation in 94 participants</td></tr><tr><th scope="row"><code>rev04_electrode_sets</code></th><td data-h="Analysis">7, 16, original and all channels</td></tr><tr><th scope="row"><code>rev05_physiology_spectra</code></th><td data-h="Analysis">Physiology in 64 participants, periodic peaks (IRASA)</td></tr><tr><th scope="row"><code>rev06_windows_timing</code></th><td data-h="Analysis">Netherlands time windows; computing time</td></tr><tr><th scope="row"><code>rev07_candidate_scaling</code></th><td data-h="Analysis">Versions 1.0 and 1.1 of the learner</td></tr></tbody></table></div>
+<p>Some of these folders contain a zip file with archived results that the script compares with. Unpack it in the same folder before you run the script.</p>
+<h2>Statistics and figures</h2>
+<p>The figures need only the CSV files in <code>results/figure_data</code>:</p>
+<pre tabindex="0"><code>python python/figures/make_figures.py                  # all figures, into python/figures/out
+python python/figures/make_figures.py bench physio     # only some of them</code></pre>
+<p>The scripts in <code>python/analysis</code> compute the statistics from the full output of the MATLAB runs. Set <code>TSGCEWD_RESULTS</code> to the folder with these outputs. They are kept as a record; to check a number, the CSV files are the quickest way.</p>
+<h2>Version of the learner</h2>
+<p>The article was calculated with version 1.0. <code>matlab/core/estimateKandPeaks_CSPMD.m</code> contains both versions. The settings of the article (<code>EXPERIMENT_B_CONFIG.m</code>) select version 1.0 with <code>cfg.candidateScaling = 'minmax'</code>; without this line, version 1.1 is used. The other experiment scripts contain their own copy of version 1.0. Experiment 1 uses its own learner (<code>R01_LEGACY_ENGINE.m</code>), which was not changed. The comparison of the two versions is in <code>matlab/experiments/rev07_candidate_scaling</code>, and its results are in <code>results/candidate_scaling</code>.</p>
+<h2>Do the three languages agree?</h2>
+<pre tabindex="0"><code>python tests/test_languages.py --browser</code></pre>
+<p>Without the website files, leave out <code>--browser</code>. In MATLAB, <code>tests/test_input_checks.m</code> tests the input checks.</p>
+<p>This compares Python and the browser version with stored MATLAB results for 12 peak patterns and one two-class recording. <code>tests/make_reference.m</code> calculates the MATLAB results again.</p>
+<h2>Expected values</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table: Command, Expected result"><table class="stack"><thead><tr><th scope="col">Command</th><th scope="col">Expected result</th></tr></thead><tbody><tr><th scope="row"><code>RUN_JNE_R01('full')</code></th><td data-h="Expected result">TS-GC-EWD: 73 of 80 runs with the exact count, mean source correlation 0.9635, mean IF error 0.574 Hz. Compare with <code>results/synthetic_heldout/trials.csv</code></td></tr><tr><th scope="row"><code>X19_transfer(S,'1.0',out)</code></th><td data-h="Expected result">354 participant values, equal to <code>results/figure_data/x19_transfer.csv</code></td></tr><tr><th scope="row"><code>python tests/test_languages.py --browser</code></th><td data-h="Expected result"><code>ALL EQUAL</code></td></tr></tbody></table></div>
+<h2>What was tested in this repository</h2>
+<p>The examples, the figure script, the tests, the held-out synthetic benchmark (without MEMD and MVMD) and the cohort transfer of Experiment 19 were run from a copy of this folder on 27 December 2026 (MATLAB R2025a, Python 3.13). In <code>RUN_JNE_R01.m</code>, the search for MEMD and MVMD and the way files are saved were changed, and the archived correction for a single source was put back. In the other experiment scripts only the paths were changed after the archived runs; the other experiments were not run again from this folder.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h2>TS-GC-EWD</h2><p>Trial-stable graph-coherence empirical wavelet decomposition. Research software for multichannel EEG whose signal processing can be inspected.</p><p>Contact: <a href="mailto:m.t.sadiq@essex.ac.uk">m.t.sadiq@essex.ac.uk</a></p></div>
+      <div><h2>Research</h2><ul><li><a href="discoveries.html">Discovery</a></li><li><a href="technology.html">Technology</a></li><li><a href="performance.html">Evidence</a></li><li><a href="computing.html">Computing cost</a></li><li><a href="team.html">Team</a></li></ul></div>
+      <div><h2>Software</h2><ul><li><a href="software.html">Overview</a></li><li><a href="live.html">Real-time decoder</a></li><li><a href="check.html">Signal Integrity Inspector</a></li><li><a href="guide-installation.html">Guides</a></li></ul></div>
+      <div><h2>Next</h2><ul><li><a href="future.html">Proposed programme</a></li><li><a href="collaborate.html">Work with us</a></li><li><a href="media.html">For the media</a></li></ul></div>
+      <div><h2>Help</h2><ul><li><a href="questions.html">Questions</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="resources.html">Resources</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="accessibility.html#privacy">Privacy</a></li></ul></div>
+    </div>
+    <div class="legal"><p>This research was funded by The Royal Society (UK) through the International Exchanges 2024 Cost Share Programme (NSFC), under award IEC\NSFC\242277, supporting collaborative work between the University of Essex and Lanzhou Jiaotong University. The views on this site are those of the project team.</p><p>The study is a secondary analysis of public, de-identified recordings. The software is research software. It is not a medical device and must not be used for diagnosis or to control equipment.</p><p>AI tools helped to write and check parts of the code and this site. The site uses no cookies and no tracking. Software: MIT licence. The browser tools use version 1.1, and the results of the article were made with version 1.0. </p></div>
+  </div>
+</footer>
+<noscript><p class="wrap">The charts and interactive tools need JavaScript. The figures of the study are shown as images on the <a href="resources.html#figures">resources page</a>.</p></noscript>
+<script src="assets/js/core.js"></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software for inspectable EEG decoding, TS-GC-EWD, University of Essex</title>
+<meta name="description" content="TS-GC-EWD in the browser, in Python and in MATLAB: a real-time decoder for recorded EEG, the Signal Integrity Inspector and the core method, with agreement tests and guides.">
+<meta name="author" content="Muhammad Tariq Sadiq, University of Essex">
+<link rel="canonical" href="https://tariqbrighton-rgb.github.io/tsgcewd/software.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TS-GC-EWD">
+<meta property="og:title" content="Software for inspectable EEG decoding, TS-GC-EWD, University of Essex">
+<meta property="og:description" content="TS-GC-EWD in the browser, in Python and in MATLAB: a real-time decoder for recorded EEG, the Signal Integrity Inspector and the core method, with agreement tests and guides.">
+<meta property="og:url" content="https://tariqbrighton-rgb.github.io/tsgcewd/software.html">
+<meta property="og:image" content="https://tariqbrighton-rgb.github.io/tsgcewd/assets/img/card-software.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TS-GC-EWD, EEG decoding you can inspect. The browser decoder replaying a public EEG recording, with its decision and the origin of its frequency bands.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#071522">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "TS-GC-EWD", "description": "Research software that learns inspectable frequency bands from multichannel EEG and decodes imagined movement. Browser tools, and Python and MATLAB code.", "softwareVersion": "1.1.0", "applicationCategory": "EducationalApplication", "applicationSubCategory": "Research software for EEG", "operatingSystem": "Any, in a web browser", "url": "https://tariqbrighton-rgb.github.io/tsgcewd/software.html", "license": "https://opensource.org/license/mit", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@type": "Person", "name": "Muhammad Tariq Sadiq", "affiliation": "University of Essex", "identifier": "https://orcid.org/0000-0002-7410-5951"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="strip"><div class="wrap"><nav aria-label="Parts of this site"><a href="index.html" aria-current="true">Research &amp; Achievements</a><a href="future.html">Innovation &amp; Future Vision</a></nav><p>University of Essex and Lanzhou Jiaotong University. Funded by the Royal Society with NSFC</p></div></div>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M1 27C5 27 6 9 10 9s5 14 9 14 5-20 9-20 5 24 9 24" fill="none" stroke="#f4f8fc" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2v26" stroke="#67b9ff" stroke-width="2.6"/></svg><span><b>TS-GC-EWD</b><span>EEG decoding you can inspect</span></span></a>
+    <button class="btn menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><ul><li><a href="index.html">Overview</a></li><li><a href="discoveries.html">Discovery</a></li><li><a href="technology.html">Technology</a></li><li><a href="performance.html">Evidence</a></li><li><a href="software.html" aria-current="page">Software</a></li><li><a href="team.html">Team</a></li></ul><ul class="side2"><li><a href="resources.html">Resources</a></li><li><a class="btn" href="collaborate.html">Work with us</a></li></ul></nav>
+  </div>
+</header>
+<nav class="sub" aria-label="On this page"><div class="wrap"><a class="page" href="software.html" aria-current="page">Software overview</a><a class="page" href="live.html">Real-time decoder</a><a class="page" href="check.html">Signal Integrity Inspector</a><a href="#components">Tools</a><a href="#example">Example</a><a href="#agreement">Agreement</a><a href="#embedded">Embedded</a><a href="#access">Access</a></div></nav>
+<main id="main">
+<section class="s-read" id="top">
+  <div class="wrap">
+    <h1>Run it, test it, inspect it</h1>
+    <p class="lead">Two tools run in your browser without installation, and your recordings stay on your device. The same method exists in MATLAB and Python, with matching results.</p>
+  </div>
+</section>
+
+<section class="s-data" id="components">
+  <div class="wrap">
+    <h2 class="sr">Tools</h2>
+    <div class="apps">
+      <div class="app"><a class="pic" href="live.html" tabindex="-1" aria-hidden="true"><img src="assets/img/app-live.png" width="960" height="540" alt=""></a><div class="txt"><h3>Real-time decoder</h3><p>Calibrates on the first part of a recording and decodes the rest in time order. It reads EDF+ and CSV files and saves every decision.</p><a class="btn" href="live.html">Open the decoder</a></div></div>
+      <div class="app"><a class="pic" href="check.html" tabindex="-1" aria-hidden="true"><img src="assets/img/app-check.png" width="960" height="540" alt=""></a><div class="txt"><h3>Signal Integrity Inspector</h3><p>Reports where the bands of a recording came from, how stable they are, and which narrow peaks stand out.</p><a class="btn" href="check.html">Inspect a recording</a></div></div>
+      <div class="app"><a class="pic" href="technology.html#demo" tabindex="-1" aria-hidden="true"><img src="assets/img/app-core.png" width="960" height="540" alt=""></a><div class="txt"><h3>Core method</h3><p>Finds the number of bands, their boundaries and the shared filters, then trains a decoder. Try it on simulated signals.</p><a class="btn" href="technology.html#demo">Run the method</a></div></div>
+    </div>
+    <p style="margin-top:1.8rem">These tools use version 1.1, the maintained version. The article used version 1.0. On simulated signals the two differ in how often they find the right number of bands: 73 of 80 runs with 1.0, 52 of 80 with 1.1. On recorded EEG they agree to within 0.01 points. <a href="performance.html#versions">Compare the versions</a></p>
+    <details><summary>Components and versions</summary><div><div class="scroll" tabindex="0" role="region" aria-label="Capabilities of the software"><table class="stack">
+      <thead><tr><th scope="col">Component</th><th scope="col">Where it runs</th><th scope="col">Version</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Core method and experiments</th><td data-h="Runs in">MATLAB</td><td data-h="Version">1.0 for the article, 1.1 current</td></tr>
+        <tr><th scope="row">Core method, statistics, live decoder</th><td data-h="Runs in">Python</td><td data-h="Version">1.1, with 1.0 as an option</td></tr>
+        <tr><th scope="row">Demonstrations, decoder, inspector</th><td data-h="Runs in">Browser JavaScript</td><td data-h="Version">1.1</td></tr>
+      </tbody></table></div>
+    <p class="small" style="margin-top:1rem">The live decoder, the inspector and the precision study are additional software research beyond the article.</p></div></details>
+  </div>
+</section>
+
+<section class="s-pic" id="film">
+  <div class="wrap">
+    <div class="open"><h2>The decoder at work</h2><div><p class="lead">Thirty-three seconds, four times faster than life. The decoder gets 14 of 15 attempts right for this person. The average over 109 people was 62.7%.</p></div></div>
+    <video controls preload="none" width="1280" height="720" poster="assets/video/decoder-poster.jpg" aria-describedby="film-text"><source src="assets/video/decoder.mp4" type="video/mp4"><track kind="captions" src="assets/video/decoder.vtt" srclang="en-GB" label="English"></video>
+    <details><summary>Transcript</summary><div id="film-text"><ul><li>Recorded EEG of one person plays from right to left at four times its true speed. The shaded part marks the time in which the person imagined closing one fist.</li><li>The decoder uses past samples only. Four seconds after each instruction it decides: left or right fist. The first four decisions are correct.</li><li>The fifth decision is wrong. The person imagined the right fist, and the decoder said left.</li><li>The recording goes on. The decoder was trained on earlier recordings of the same person and is not changed during the test.</li><li>14 of 15 decisions are correct. This person was decoded well. The average over 109 people was 62.7%, where 50% is chance.</li></ul></div></details>
+  </div>
+</section>
+
+<section class="s-data" id="example">
+  <div class="wrap">
+    <div class="open"><h2>From a recording to an inspected decoder</h2><div><p class="lead">A complete analysis takes a few lines. The bands are learned without labels. Labels enter only when the decoder is trained.</p></div></div>
+    <div class="two wideleft">
+      <pre tabindex="0" aria-label="Python example"><code>from tsgcewd import TSGCEWD, ModeCSPClassifier
+
+# trials x channels x samples, at 100 Hz
+m = TSGCEWD(fs=100).fit(X_train)
+
+print(m.n_modes_)      # number of bands
+print(m.boundaries_)   # where the signal is divided
+print(m.fallback_)     # True: the default rule set it
+
+clf = ModeCSPClassifier()
+clf.fit(m.transform(X_train), y_train)
+y_hat = clf.predict(m.transform(X_test))
+
+# settings of the article
+m10 = TSGCEWD(fs=100, scaling="minmax").fit(X_train)</code></pre>
+      <div>
+        <h3>Guides</h3>
+        <ul class="rows" style="margin-top:.8rem">
+          <li><h4><a href="guide-installation.html">Installation</a></h4><p>Python or MATLAB, and a first test.</p></li>
+          <li><h4><a href="guide-data.html">Data</a></h4><p>The four public datasets and their folders.</p></li>
+          <li><h4><a href="guide-reproduce.html">Reproduction</a></h4><p>Every experiment, its script and its expected result.</p></li>
+          <li><h4><a href="guide-artefact.html">The 24 Hz artefact</a></h4><p>What it is and how to avoid it.</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s-pic" id="agreement">
+  <div class="wrap">
+    <div class="open"><h2>Three languages, one result</h2><div><p class="lead">MATLAB produced the results of the article. Python and the browser version were tested against it before they were used for anything else.</p></div></div>
+    <figure><div class="chart" data-chart="repro" role="img" aria-label="Agreement between implementations. Python reproduced 4,700 of 4,700 MATLAB partitions with equal bands and boundaries. The browser version made the same 60 of 60 predictions as Python on the reference signals."></div></figure>
+    <details><summary>What was compared</summary><div><ul>
+      <li>MATLAB and Python: all 4,700 folds of the main benchmark, for both versions and for both settings of the number of bands, 18,800 fits in total. The partition, the number of bands and the use of the default were equal in every fit. Accuracy was equal in 18,789. The other 11 differ by one trial close to the decision limit.</li>
+      <li>Python and browser: a simulated reference set with stored values. The boundaries agreed to within rounding and all 60 predictions were the same. On both built-in live recordings the two versions made the same decisions.</li>
+      <li>Results: results/language_check. Test: tests/test_languages.py.</li>
+    </ul></div></details>
+  </div>
+</section>
+
+<section class="s-data" id="embedded">
+  <div class="wrap">
+    <div class="open"><h2>Towards a small device</h2><div><p class="lead">The processing path is fixed, its cost is counted, and decisions hold at 16 bits in simulation. That is a measured starting point for hardware.</p><p class="kind">Proposed. No chip, microcontroller version or integrated device has been built or measured.</p></div></div>
+    <figure><div class="chart" data-chart="fpga" role="img" aria-label="Proposed architecture in five boxes. An existing amplifier, then conditioning, band filters, weights and a rule, and a decision with its record. Calibration in software supplies the bands, the weights and the rule."></div><figcaption>Dashed outlines mark proposed parts. The amplifier is an external, existing instrument.</figcaption></figure>
+    <div class="three gap">
+      <div><h3>Known today</h3><p>340,480 multiplications a second and about 10.5 KB of 16-bit storage with two bands. <a href="computing.html#engineering">Specification</a></p></div>
+      <div><h3>To be measured</h3><p>Delay, power, energy for each decision, memory, and agreement with the reference software on the same recordings.</p></div>
+      <div><h3>First step</h3><p>Compare a low-power microcontroller with an FPGA, a configurable chip, on one two-band decoder. Then choose one platform.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s-pic" id="interoperability">
+  <div class="wrap">
+    <h2 style="margin-bottom:1.6rem">Working with other tools</h2>
+    <details class="fold"><summary>Files, formats and platforms<span>NumPy, MATLAB, EDF+, CSV and JSON.</span></summary><div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Files and formats"><table class="stack">
+      <thead><tr><th scope="col">Environment</th><th scope="col">What it provides</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">NumPy arrays and MATLAB matrices</th><td>Trials in the order trials, channels, samples</td></tr>
+        <tr><th scope="row">EDF+ and CSV files</th><td>Direct reading in the browser decoder; CSV in the inspector</td></tr>
+        <tr><th scope="row">CSV and JSON reports</th><td>Partition, origin, peaks, timing and decisions in machine-readable form</td></tr>
+      </tbody></table></div>
+    </div></details>
+  </div>
+</section>
+
+<section class="s-read" id="access">
+  <div class="wrap">
+    <h2>Access, licence and citation</h2>
+      <p class="lead" style="margin-top:1.2rem">The browser tools are open now. The MATLAB and Python code will be released with the article, and reviewers can ask for access today.</p>
+      <p><a class="btn main" href="mailto:m.t.sadiq@essex.ac.uk?subject=TS-GC-EWD%20software%20access">Request access</a></p>
+    <h3 style="margin-top:2.4rem">Cite the software</h3>
+    <p>The code, documentation and result files have the MIT licence. Please cite the article once it has been published. Until then, cite the <a href="https://doi.org/10.5281/zenodo.24555865">preprint</a> for the method and this entry for the software:</p>
+    <p id="cite-text">Sadiq M T, Akbari H, Chang W and Nawaz R. TS-GC-EWD: trial-stable graph-coherence empirical wavelet decomposition for motor-imagery EEG. Software, version 1.1.0.</p>
+    <p><button class="btn" type="button" data-copy="cite-text">Copy citation</button> <button class="btn" type="button" data-copy="cite-bib">Copy BibTeX</button> <span class="small" id="copied" role="status"></span></p>
+    <details><summary>BibTeX</summary><div><pre tabindex="0" aria-label="BibTeX entry"><code class="bib" id="cite-bib">@software{tsgcewd_software,
+  author  = {Sadiq, Muhammad Tariq and Akbari, Hesam and Chang, Wenwen and Nawaz, Rab},
+  title   = {&#123;TS-GC-EWD}: trial-stable graph-coherence empirical wavelet decomposition for motor-imagery {EEG}},
+  version = {1.1.0},
+  year    = {2026},
+  license = {MIT}
+}</code></pre></div></details>
+    <h3 style="margin-top:2.4rem">Versions</h3>
+    <ul class="plain"><li><strong>1.1, the maintained version.</strong> It compares candidate peaks with the best one, so the weakest is no longer removed automatically. It has clearer error messages and agreement tests.</li><li><strong>1.0, the version of the article.</strong> It produced all results of the article and is still included as an option.</li></ul>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="Next page"><div class="wrap"><a href="live.html"><span>Next</span><b>Real-time decoder</b><span>Watch it decode a recording</span></a></div></nav>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h2>TS-GC-EWD</h2><p>Trial-stable graph-coherence empirical wavelet decomposition. Research software for multichannel EEG whose signal processing can be inspected.</p><p>Contact: <a href="mailto:m.t.sadiq@essex.ac.uk">m.t.sadiq@essex.ac.uk</a></p></div>
+      <div><h2>Research</h2><ul><li><a href="discoveries.html">Discovery</a></li><li><a href="technology.html">Technology</a></li><li><a href="performance.html">Evidence</a></li><li><a href="computing.html">Computing cost</a></li><li><a href="team.html">Team</a></li></ul></div>
+      <div><h2>Software</h2><ul><li><a href="software.html">Overview</a></li><li><a href="live.html">Real-time decoder</a></li><li><a href="check.html">Signal Integrity Inspector</a></li><li><a href="guide-installation.html">Guides</a></li></ul></div>
+      <div><h2>Next</h2><ul><li><a href="future.html">Proposed programme</a></li><li><a href="collaborate.html">Work with us</a></li><li><a href="media.html">For the media</a></li></ul></div>
+      <div><h2>Help</h2><ul><li><a href="questions.html">Questions</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="resources.html">Resources</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="accessibility.html#privacy">Privacy</a></li></ul></div>
+    </div>
+    <div class="legal"><p>This research was funded by The Royal Society (UK) through the International Exchanges 2024 Cost Share Programme (NSFC), under award IEC\NSFC\242277, supporting collaborative work between the University of Essex and Lanzhou Jiaotong University. The views on this site are those of the project team.</p><p>The study is a secondary analysis of public, de-identified recordings. The software is research software. It is not a medical device and must not be used for diagnosis or to control equipment.</p><p>AI tools helped to write and check parts of the code and this site. The site uses no cookies and no tracking. Software: MIT licence. The browser tools use version 1.1, and the results of the article were made with version 1.0. </p></div>
+  </div>
+</footer>
+<noscript><p class="wrap">The charts and interactive tools need JavaScript. The figures of the study are shown as images on the <a href="resources.html#figures">resources page</a>.</p></noscript>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/evidence.js"></script>
+<script src="assets/js/flagship.js"></script>
+<script src="assets/js/study.js"></script>
+</body>
+</html>

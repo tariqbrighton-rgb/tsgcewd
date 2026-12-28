@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TS-GC-EWD: EEG decoding you can inspect | University of Essex</title>
+<meta name="description" content="Open research on EEG decoding that shows how its frequency bands were chosen. See how the method exposed a hidden 24 Hz artefact, and try the tools in your browser. University of Essex and Lanzhou Jiaotong University.">
+<meta name="author" content="Muhammad Tariq Sadiq, University of Essex">
+<link rel="canonical" href="https://tariqbrighton-rgb.github.io/tsgcewd/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TS-GC-EWD">
+<meta property="og:title" content="TS-GC-EWD: EEG decoding you can inspect | University of Essex">
+<meta property="og:description" content="Open research on EEG decoding that shows how its frequency bands were chosen. See how the method exposed a hidden 24 Hz artefact, and try the tools in your browser. University of Essex and Lanzhou Jiaotong University.">
+<meta property="og:url" content="https://tariqbrighton-rgb.github.io/tsgcewd/">
+<meta property="og:image" content="https://tariqbrighton-rgb.github.io/tsgcewd/assets/img/card-discovery.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TS-GC-EWD, EEG decoding you can inspect. Two spectra of recorded EEG from 28 people, with a 24 Hz artefact in orange and the corrected signal in blue.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#071522">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ResearchProject", "name": "Enhancing Motor Intention Decoding: A Cross-Cultural Approach", "alternateName": "TS-GC-EWD", "url": "https://tariqbrighton-rgb.github.io/tsgcewd/", "description": "Research on inspectable spectral decomposition for motor-imagery EEG and brain-computer interfaces.", "funding": {"@type": "Grant", "identifier": "IEC\\NSFC\\242277", "funder": {"@type": "Organization", "name": "The Royal Society"}}, "member": [{"@type": "Person", "name": "Muhammad Tariq Sadiq", "jobTitle": "Lecturer", "affiliation": "University of Essex", "identifier": "https://orcid.org/0000-0002-7410-5951", "image": "https://tariqbrighton-rgb.github.io/tsgcewd/assets/img/photo/portrait-sadiq.jpg"}, {"@type": "Person", "name": "Wenwen Chang", "jobTitle": "Associate Professor", "affiliation": "Lanzhou Jiaotong University", "identifier": "https://orcid.org/0000-0002-4984-2554", "image": "https://tariqbrighton-rgb.github.io/tsgcewd/assets/img/photo/portrait-chang.jpg"}], "subjectOf": {"@type": "ScholarlyArticle", "name": "Trial-Stable Graph-Coherence Empirical Wavelet Decomposition for Motor-Imagery EEG: Structural Recovery and Neurophysiological Correspondence", "creativeWorkStatus": "Preprint", "datePublished": "2026-11-26", "sameAs": "https://doi.org/10.5281/zenodo.24555865"}}</script><script>(function(){var m={'#game':'discoveries.html#exercise','#live-now':'live.html','#question':'technology.html','#idea':'technology.html#basics','#light':'technology.html#evidence','#contact':'collaborate.html'},t=m[location.hash];if(t)location.replace(t)})()</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="strip"><div class="wrap"><nav aria-label="Parts of this site"><a href="index.html" aria-current="true">Research &amp; Achievements</a><a href="future.html">Innovation &amp; Future Vision</a></nav><p>University of Essex and Lanzhou Jiaotong University. Funded by the Royal Society with NSFC</p></div></div>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M1 27C5 27 6 9 10 9s5 14 9 14 5-20 9-20 5 24 9 24" fill="none" stroke="#f4f8fc" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2v26" stroke="#67b9ff" stroke-width="2.6"/></svg><span><b>TS-GC-EWD</b><span>EEG decoding you can inspect</span></span></a>
+    <button class="btn menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><ul><li><a href="index.html" aria-current="page">Overview</a></li><li><a href="discoveries.html">Discovery</a></li><li><a href="technology.html">Technology</a></li><li><a href="performance.html">Evidence</a></li><li><a href="software.html">Software</a></li><li><a href="team.html">Team</a></li></ul><ul class="side2"><li><a href="resources.html">Resources</a></li><li><a class="btn" href="collaborate.html">Work with us</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero s-data" id="top">
+  <div class="wrap">
+    <h1>See what a brain decoder listens to</h1>
+    <p class="lead">EEG records brain signals from the scalp. Software can learn from them whether a person imagines moving the left or the right hand. Ours also shows which frequencies it uses and why, so that people can check it.</p>
+    <div class="actions"><a class="btn main" href="discoveries.html">See what it exposed</a><a class="btn" href="live.html">Try the decoder</a></div>
+    <figure class="fault">
+      <p class="msg" id="fault-msg" aria-live="polite">This peak looked like a brain rhythm. The file conversion had made it.</p>
+      <div class="chart" data-chart="correction" role="img" aria-label="Median spectrum of recorded EEG from 28 people. When the files were resampled before the offset was removed, a sharp peak stands at 24 hertz. When the offset was removed first, the peak is almost gone."></div>
+      <div class="order"><button class="btn" type="button" id="correct">Correct the order</button><ol class="flow" id="order-flow" aria-label="Order of the two processing steps"><li>Resample</li><li>Remove offset</li></ol></div>
+      <figcaption>Recorded EEG from 28 people, processed twice from the raw files. Thick lines are medians.</figcaption>
+    </figure>
+    <p class="cred">Funded by the Royal Society with NSFC. Led by the University of Essex with Lanzhou Jiaotong University.</p>
+  </div>
+</section>
+
+<section class="bleed s-pic" id="why">
+  <div class="wide">
+    <img src="assets/img/photo/lanzhou-cap-crop.jpg" width="1000" height="760" loading="lazy" alt="A person in a black EEG cap with many electrodes, seen from behind, in front of a screen.">
+    <div class="say2">
+      <h2>A good score can hide a fault</h2>
+      <p class="lead">A decoder can score well for the wrong reason. If it follows a fault in the recording and not the brain, it may fail when the equipment changes.</p>
+      <p>Our method kept falling back on its default rule. Following that sign led to a processing fault at 24 Hz that accuracy had not shown.</p>
+      <p class="small">EEG recording at Lanzhou Jiaotong University, for the dataset in which the 24 Hz artefact was found. Photo: Lanzhou group.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s-data" id="method">
+  <div class="wrap">
+    <div class="open"><h2>How it works, in one picture</h2></div>
+    <figure><div class="chart" data-chart="method" role="img" aria-label="Four steps in a row. A recording from several electrodes, an evidence curve with two peaks and a boundary between them, the same two bands for every electrode, and fifteen decoded attempts, fourteen of them correct. The curve, the boundary and the origin of the bands are kept for inspection."></div><figcaption>One public recording. It is a clear example: 14 of 15 attempts were right, and the average over 109 people was 62.7%. <a href="technology.html">Follow the method step by step</a></figcaption></figure>
+  </div>
+</section>
+
+<section class="s-pic" id="numbers">
+  <div class="wrap">
+    <h2>What we found</h2>
+    <dl class="figs f4" style="margin-top:1.8rem">
+      <div><dt>people shared one false rhythm</dt><dd class="n">20<small>of 25</small></dd><dd class="c">Their strongest signal lay near 24 Hz. A file conversion had made it. <a href="discoveries.html">How we found it</a></dd></div>
+      <div><dt>simulated tests with the right number of bands</dt><dd class="n">73<small>of 80</small></dd><dd class="c">The MVMD search, an established method, managed 42 of 80. Version 1.0. <a href="performance.html#versions">See how the versions differ</a></dd></div>
+      <div><dt>to find the bands in one run</dt><dd class="n">0.16<small>s</small></dd><dd class="c">The tested MVMD search needed 11 s. <a href="performance.html#speed">Watch them side by side</a></dd></div>
+      <div><dt>of accuracy above matched MVMD</dt><dd class="n">+6<small>points</small></dd><dd class="c">62.2% on recorded EEG from 94 people. CSP, the standard method, reached 63.7% and stays ahead. <a href="performance.html#eeg">All comparisons</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="s-data" id="software">
+  <div class="wrap">
+    <div class="open"><h2>Try the tools</h2><div><p class="lead">Two run in your browser and accept your own recording. No file leaves your device.</p></div></div>
+    <div class="apps">
+      <div class="app"><a class="pic" href="live.html" tabindex="-1" aria-hidden="true"><img src="assets/img/app-live.png" width="960" height="540" loading="lazy" alt=""></a><div class="txt"><h3>Real-time decoder</h3><p>Plays a recorded session in time order and decides: left or right fist?</p><a class="btn" href="live.html">Open the decoder</a></div></div>
+      <div class="app"><a class="pic" href="check.html" tabindex="-1" aria-hidden="true"><img src="assets/img/app-check.png" width="960" height="540" loading="lazy" alt=""></a><div class="txt"><h3>Signal Integrity Inspector</h3><p>Looks for warning signs in a recording before a decoder learns from it.</p><a class="btn" href="check.html">Inspect a recording</a></div></div>
+      <div class="app"><a class="pic" href="technology.html#demo" tabindex="-1" aria-hidden="true"><img src="assets/img/app-core.png" width="960" height="540" loading="lazy" alt=""></a><div class="txt"><h3>Band finder</h3><p>Runs the method on simulated signals. Add an artefact and watch the bands move.</p><a class="btn" href="technology.html#demo">Run the method</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="bleed flip s-pic" id="project">
+  <div class="wide">
+    <img src="assets/img/photo/lanzhou-mirror.jpg" width="1200" height="800" loading="lazy" alt="A person in an EEG cap sits at a mirror box. One hand moves in front of the mirror and the other is inside the box.">
+    <div class="say2">
+      <h2>Essex and Lanzhou, one investigation</h2>
+      <p class="lead">Dr Muhammad Tariq Sadiq leads the project at the University of Essex. Dr Wenwen Chang leads it at Lanzhou Jiaotong University, whose raw recordings made it possible to trace the artefact.</p>
+      <div class="faces"><img src="assets/img/photo/portrait-sadiq.jpg" width="400" height="500" loading="lazy" alt="Portrait of Dr Muhammad Tariq Sadiq"><img src="assets/img/photo/portrait-chang.jpg" width="154" height="192" loading="lazy" alt="Portrait of Dr Wenwen Chang"></div>
+      <p><a href="team.html">Meet the team</a> &nbsp; <a href="resources.html#publications">Read the preprint</a></p>
+      <p class="small">Mirror therapy recording at Lanzhou Jiaotong University. Photo: Lanzhou group.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s-data" id="next">
+  <div class="wrap">
+    <h2>What comes next</h2>
+    <p class="lead" style="margin-top:1.2rem">How can a wearable decoder know when its signal is good enough to act on? We propose a programme to find out, with new funding, hardware partners and live volunteers.</p>
+    <div class="actions" style="margin-bottom:0"><a class="btn main" href="future.html">See the proposed programme</a></div>
+  </div>
+</section>
+
+<section class="s-pic" id="start">
+  <div class="wrap">
+    <h2>Where would you like to start?</h2>
+    <div class="four routes" style="margin-top:2rem">
+      <div><h3>I am new to EEG</h3><p>What it measures, and what a decoder does with it.</p><p><a href="technology.html#basics">Start with the basics</a></p></div>
+      <div><h3>I analyse EEG</h3><p>Look for warning signs in a recording of your own.</p><p><a href="check.html">Inspect a recording</a></p></div>
+      <div><h3>I work in rehabilitation</h3><p>What has been tested, what has not, and what we need to learn from you.</p><p><a href="questions.html">Read the short answers</a></p></div>
+      <div><h3>I fund or build technology</h3><p>What we bring to a partnership, and what we are looking for.</p><p><a href="collaborate.html">Work with us</a></p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h2>TS-GC-EWD</h2><p>Trial-stable graph-coherence empirical wavelet decomposition. Research software for multichannel EEG whose signal processing can be inspected.</p><p>Contact: <a href="mailto:m.t.sadiq@essex.ac.uk">m.t.sadiq@essex.ac.uk</a></p></div>
+      <div><h2>Research</h2><ul><li><a href="discoveries.html">Discovery</a></li><li><a href="technology.html">Technology</a></li><li><a href="performance.html">Evidence</a></li><li><a href="computing.html">Computing cost</a></li><li><a href="team.html">Team</a></li></ul></div>
+      <div><h2>Software</h2><ul><li><a href="software.html">Overview</a></li><li><a href="live.html">Real-time decoder</a></li><li><a href="check.html">Signal Integrity Inspector</a></li><li><a href="guide-installation.html">Guides</a></li></ul></div>
+      <div><h2>Next</h2><ul><li><a href="future.html">Proposed programme</a></li><li><a href="collaborate.html">Work with us</a></li><li><a href="media.html">For the media</a></li></ul></div>
+      <div><h2>Help</h2><ul><li><a href="questions.html">Questions</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="resources.html">Resources</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="accessibility.html#privacy">Privacy</a></li></ul></div>
+    </div>
+    <div class="legal"><p>This research was funded by The Royal Society (UK) through the International Exchanges 2024 Cost Share Programme (NSFC), under award IEC\NSFC\242277, supporting collaborative work between the University of Essex and Lanzhou Jiaotong University. The views on this site are those of the project team.</p><p>The study is a secondary analysis of public, de-identified recordings. The software is research software. It is not a medical device and must not be used for diagnosis or to control equipment.</p><p>AI tools helped to write and check parts of the code and this site. The site uses no cookies and no tracking. Software: MIT licence. The browser tools use version 1.1, and the results of the article were made with version 1.0. </p></div>
+  </div>
+</footer>
+<noscript><p class="wrap">The charts and interactive tools need JavaScript. The figures of the study are shown as images on the <a href="resources.html#figures">resources page</a>.</p></noscript>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/front.js"></script>
+<script src="assets/js/flagship.js"></script>
+<script src="assets/js/study.js"></script>
+</body>
+</html>

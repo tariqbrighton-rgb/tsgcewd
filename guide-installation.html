@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide: installation, TS-GC-EWD, University of Essex</title>
+<meta name="description" content="Install the TS-GC-EWD code for Python or MATLAB, run the first example and tell the scripts where the data are.">
+<meta name="author" content="Muhammad Tariq Sadiq, University of Essex">
+<link rel="canonical" href="https://tariqbrighton-rgb.github.io/tsgcewd/guide-installation.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TS-GC-EWD">
+<meta property="og:title" content="Guide: installation, TS-GC-EWD, University of Essex">
+<meta property="og:description" content="Install the TS-GC-EWD code for Python or MATLAB, run the first example and tell the scripts where the data are.">
+<meta property="og:url" content="https://tariqbrighton-rgb.github.io/tsgcewd/guide-installation.html">
+<meta property="og:image" content="https://tariqbrighton-rgb.github.io/tsgcewd/assets/img/card-software.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TS-GC-EWD, EEG decoding you can inspect. The browser decoder replaying a public EEG recording, with its decision and the origin of its frequency bands.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#071522">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="strip"><div class="wrap"><nav aria-label="Parts of this site"><a href="index.html" aria-current="true">Research &amp; Achievements</a><a href="future.html">Innovation &amp; Future Vision</a></nav><p>University of Essex and Lanzhou Jiaotong University. Funded by the Royal Society with NSFC</p></div></div>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M1 27C5 27 6 9 10 9s5 14 9 14 5-20 9-20 5 24 9 24" fill="none" stroke="#f4f8fc" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2v26" stroke="#67b9ff" stroke-width="2.6"/></svg><span><b>TS-GC-EWD</b><span>EEG decoding you can inspect</span></span></a>
+    <button class="btn menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><ul><li><a href="index.html">Overview</a></li><li><a href="discoveries.html">Discovery</a></li><li><a href="technology.html">Technology</a></li><li><a href="performance.html">Evidence</a></li><li><a href="software.html">Software</a></li><li><a href="team.html">Team</a></li></ul><ul class="side2"><li><a href="resources.html" aria-current="true">Resources</a></li><li><a class="btn" href="collaborate.html">Work with us</a></li></ul></nav>
+  </div>
+</header>
+<nav class="sub" aria-label="On this page"><div class="wrap"><a class="page" href="guide-installation.html" aria-current="page">Installation</a><a class="page" href="guide-data.html">Data</a><a class="page" href="guide-reproduce.html">Reproduction</a><a class="page" href="guide-artefact.html">24 Hz artefact</a></div></nav>
+<main id="main">
+<section class="s-read" id="top">
+  <div class="wrap prose">
+    <h1 class="tool">Installation</h1>
+    <p class="small" style="margin-top:1rem">The code will be released with the article. Reviewers can ask for <a href="software.html#access">access</a> today.</p>
+<h2>Python (examples, figures, statistics)</h2>
+<pre tabindex="0"><code>python -m venv .venv
+.venv\Scripts\activate            # Windows;  source .venv/bin/activate on Linux or macOS
+pip install -r requirements.txt
+python examples/demo.py</code></pre>
+<p>To import the package from your own scripts, add the folder <code>python</code> to the Python path.</p>
+<h2>MATLAB (experiments)</h2>
+<ul><li>A recent MATLAB release; the analyses of the revision were run in R2025a.</li><li>Signal Processing Toolbox, and Statistics and Machine Learning Toolbox.</li><li><a href="https://biosig.sourceforge.net">BioSig</a> to read the GDF files of BCI Competition IV 2a.</li><li>MEMD and MVMD, only if you want to repeat these two comparisons: see <code>matlab/third_party</code>.</li></ul>
+<p>Test the installation with <code>run('examples/demo.m')</code>.</p>
+<h2>Tell the scripts where the data are</h2>
+<p>Set one environment variable to the folder that holds the datasets (its structure is described in <a href="guide-data.html">step 3</a>):</p>
+<pre tabindex="0"><code>setx TSGCEWD_DATA "D:\EEG"        # Windows, then restart MATLAB
+export TSGCEWD_DATA=/data/EEG     # Linux or macOS</code></pre>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h2>TS-GC-EWD</h2><p>Trial-stable graph-coherence empirical wavelet decomposition. Research software for multichannel EEG whose signal processing can be inspected.</p><p>Contact: <a href="mailto:m.t.sadiq@essex.ac.uk">m.t.sadiq@essex.ac.uk</a></p></div>
+      <div><h2>Research</h2><ul><li><a href="discoveries.html">Discovery</a></li><li><a href="technology.html">Technology</a></li><li><a href="performance.html">Evidence</a></li><li><a href="computing.html">Computing cost</a></li><li><a href="team.html">Team</a></li></ul></div>
+      <div><h2>Software</h2><ul><li><a href="software.html">Overview</a></li><li><a href="live.html">Real-time decoder</a></li><li><a href="check.html">Signal Integrity Inspector</a></li><li><a href="guide-installation.html">Guides</a></li></ul></div>
+      <div><h2>Next</h2><ul><li><a href="future.html">Proposed programme</a></li><li><a href="collaborate.html">Work with us</a></li><li><a href="media.html">For the media</a></li></ul></div>
+      <div><h2>Help</h2><ul><li><a href="questions.html">Questions</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="resources.html">Resources</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="accessibility.html#privacy">Privacy</a></li></ul></div>
+    </div>
+    <div class="legal"><p>This research was funded by The Royal Society (UK) through the International Exchanges 2024 Cost Share Programme (NSFC), under award IEC\NSFC\242277, supporting collaborative work between the University of Essex and Lanzhou Jiaotong University. The views on this site are those of the project team.</p><p>The study is a secondary analysis of public, de-identified recordings. The software is research software. It is not a medical device and must not be used for diagnosis or to control equipment.</p><p>AI tools helped to write and check parts of the code and this site. The site uses no cookies and no tracking. Software: MIT licence. The browser tools use version 1.1, and the results of the article were made with version 1.0. </p></div>
+  </div>
+</footer>
+<noscript><p class="wrap">The charts and interactive tools need JavaScript. The figures of the study are shown as images on the <a href="resources.html#figures">resources page</a>.</p></noscript>
+<script src="assets/js/core.js"></script>
+</body>
+</html>
