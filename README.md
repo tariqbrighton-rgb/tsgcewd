@@ -2,7 +2,7 @@
 
 Source of https://tariqbrighton-rgb.github.io/tsgcewd/, the website of the project *Enhancing Motor Intention Decoding: A Cross-Cultural Approach* (University of Essex and Lanzhou Jiaotong University), funded by the Royal Society with NSFC, award IEC\\NSFC\\242277.
 
-The research code is in [TS-GC-EWD](https://github.com/tariqbrighton-rgb/TS-GC-EWD).
+The research code is in [TS-GC-EWD](https://github.com/tariqbrighton-rgb/TS-GC-EWD), with the permanent DOI [10.5281/zenodo.25753721](https://doi.org/10.5281/zenodo.25753721).
 
 ## Licence
 
