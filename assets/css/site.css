@@ -2,8 +2,10 @@
    Blue: TS-GC-EWD, or a partition set by the data. Orange: an artefact, or a partition set by the default rule. Grey: every other method. */
 @font-face{font-family:"Source Sans";src:url(../fonts/sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Source Sans";src:url(../fonts/sans-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Sans Stand-in";src:local("Arial"),local("ArialMT");font-weight:400;size-adjust:93.06%}
+@font-face{font-family:"Sans Stand-in";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:600;size-adjust:89.15%}
 @font-face{font-family:"Source Code";src:url(../fonts/code-400.woff2) format("woff2");font-weight:400;font-display:swap}
-:root{--paper:#071522;--alt:#081b2b;--panel:#0d2437;--raise:#102b40;--ink:#f4f8fc;--ink2:#c6d8e5;--ink3:#a9bccb;--line:#224058;--faint:#16344b;--blue:#67b9ff;--strong:#176bc0;--cyan:#43d5da;--orange:#f2a45e;--grey:#8ba3b6;--violet:#b9a5ec;--wide:1240px;--read:60ch;--sans:"Source Sans","Segoe UI",system-ui,sans-serif;--mono:"Source Code",Consolas,monospace}
+:root{--paper:#071522;--alt:#081b2b;--panel:#0d2437;--raise:#102b40;--ink:#f4f8fc;--ink2:#c6d8e5;--ink3:#a9bccb;--line:#224058;--faint:#16344b;--blue:#67b9ff;--strong:#176bc0;--cyan:#43d5da;--orange:#f2a45e;--grey:#8ba3b6;--violet:#b9a5ec;--wide:1240px;--read:60ch;--sans:"Source Sans","Sans Stand-in","Segoe UI",system-ui,sans-serif;--mono:"Source Code",Consolas,monospace}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:140px;-webkit-text-size-adjust:100%;background:var(--paper);color-scheme:dark}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.125rem/1.6 var(--sans)}
