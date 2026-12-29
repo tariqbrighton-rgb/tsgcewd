@@ -1,52 +1,58 @@
 WEBVTT
 
-00:00.300 --> 00:04.000
-A brain–computer interface is judged by how often it is right. Accuracy does not show which signals a decision rests on.
+00:00.300 --> 00:03.700
+TS-GC-EWD splits brain signals into frequency bands.
 
-00:04.100 --> 00:08.000
-TS-GC-EWD: EEG decoding you can inspect. A project of the University of Essex and Lanzhou Jiaotong University.
+00:03.800 --> 00:07.000
+It is fast, and it records how it chose each band.
 
-00:08.100 --> 00:13.500
-The method learns its frequency bands from the EEG itself. It measures power, spatial concentration and stability across trials.
+00:07.200 --> 00:13.400
+It looks for frequencies that are strong, shared by several electrodes and stable from trial to trial.
 
-00:13.600 --> 00:20.000
-Persistent peaks set the number of bands. A boundary is placed between them, and the same bands apply to every electrode.
+00:13.600 --> 00:19.800
+One set of bands then serves every electrode and every new trial.
 
-00:20.100 --> 00:24.000
-In 73 of 80 simulated runs, the method found the correct number of bands on trials it had not learned from.
+00:20.200 --> 00:24.400
+In 80 simulated runs, it found the right number of bands in 73.
 
-00:24.100 --> 00:28.000
-That is 91.25%, against 66.25% for adapted MEWT, 55.83% for the MVMD search and 19.58% for MEMD.
+00:24.600 --> 00:28.900
+Adapted MEWT was right in 53 runs, the MVMD search in 42 and MEMD in 10.
 
-00:28.100 --> 00:31.300
-One simulated run took 0.16 seconds, 71 times faster than the tested MVMD search.
+00:29.200 --> 00:34.400
+Learning from 40 trials and splitting a new one took 0.156 seconds, the same as adapted MEWT.
 
-00:31.400 --> 00:35.000
-On EEG from 94 people, accuracy was 6.0 points above matched MVMD. CSP was 1.5 points more accurate than TS-GC-EWD.
+00:34.600 --> 00:38.900
+The MVMD search took 71 times as long for the new trial alone.
 
-00:35.100 --> 00:38.700
-In one public dataset the method's record looked unusual, although classification accuracy had looked normal.
+00:39.200 --> 00:44.900
+Across 94 people, balanced accuracy was 6 points above matched MVMD and 1.5 points below CSP.
 
-00:38.800 --> 00:42.000
-20 of 25 people had their strongest evidence at the same frequency, 24 hertz.
+00:45.200 --> 00:49.000
+In one public dataset, the record of the method looked unusual.
 
-00:42.100 --> 00:46.200
-Resampling the files had created this component. We processed the raw recordings again in the correct order.
+00:49.200 --> 00:52.900
+In 20 of 25 people, the top frequency was close to 24 Hz.
 
-00:46.300 --> 00:50.000
-The use of the default rule fell from 89.4% to 26.4% of folds, and balanced accuracy rose from 63.1% to 65.4%.
+00:53.200 --> 00:57.200
+The order of two processing steps had created this peak.
 
-00:50.100 --> 00:57.500
-The software decodes a recording in time order, at true speed. It uses past samples only and decides four seconds after the cue.
+00:57.400 --> 01:01.900
+In the right order, it almost disappeared, and the default rule was needed less often.
 
-00:57.600 --> 01:05.000
-In a replay test on 109 people, balanced accuracy was 62.7% live and 61.2% with look ahead. The difference is not clear.
+01:02.200 --> 01:09.200
+The decoder replays recorded EEG in time order and uses past samples only.
 
-01:05.100 --> 01:13.000
-One live update takes 1.3 milliseconds. The workload is fixed, and 99.92% of decisions stay the same at 16 bits in simulation.
+01:09.400 --> 01:16.900
+Across 109 people, balanced accuracy in replay was 62.7%. Chance is 50%.
 
-01:13.100 --> 01:21.000
-The proposed next step is an embedded decoder that carries signal-integrity information. No device has been built.
+01:17.200 --> 01:20.800
+After training, the workload is small and fixed.
 
-01:21.100 --> 01:29.000
-An open method you can inspect. The proposed next programme is called Trustworthy neural interfaces. Funded by the Royal Society with NSFC.
+01:21.000 --> 01:24.900
+A typical update took 1.3 ms on a laptop. Some took longer.
+
+01:25.200 --> 01:31.900
+Next, we propose to test the method on a small processor. No device has been built yet.
+
+01:32.200 --> 01:39.600
+The browser tools are open now. The full code will be released with the article.
