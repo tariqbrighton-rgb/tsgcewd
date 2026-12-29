@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://tariqbrighton-rgb.github.io/tsgcewd/assets/img/card-people.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TS-GC-EWD, EEG decoding you can inspect. A person in an EEG cap during a recording at Lanzhou Jiaotong University.">
+<meta property="og:image:alt" content="TS-GC-EWD, fast and inspectable EEG decomposition. A person in an EEG cap during a recording at Lanzhou Jiaotong University.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#071522">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -30,12 +30,12 @@
 <div class="strip"><div class="wrap"><nav aria-label="Parts of this site"><a href="index.html">Research &amp; Achievements</a><a href="future.html" aria-current="page">Innovation &amp; Future Vision</a></nav><p>University of Essex and Lanzhou Jiaotong University. Funded by the Royal Society with NSFC</p></div></div>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="index.html"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M1 27C5 27 6 9 10 9s5 14 9 14 5-20 9-20 5 24 9 24" fill="none" stroke="#f4f8fc" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2v26" stroke="#67b9ff" stroke-width="2.6"/></svg><span><b>TS-GC-EWD</b><span>EEG decoding you can inspect</span></span></a>
+    <a class="brand" href="index.html"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M1 27C5 27 6 9 10 9s5 14 9 14 5-20 9-20 5 24 9 24" fill="none" stroke="#f4f8fc" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2v26" stroke="#67b9ff" stroke-width="2.6"/></svg><span><b>TS-GC-EWD</b><span>Inspectable EEG decomposition</span></span></a>
     <button class="btn menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main"><ul><li><a href="index.html">Overview</a></li><li><a href="discoveries.html">Discovery</a></li><li><a href="technology.html">Technology</a></li><li><a href="performance.html">Evidence</a></li><li><a href="software.html">Software</a></li><li><a href="team.html">Team</a></li></ul><ul class="side2"><li><a href="resources.html">Resources</a></li><li><a class="btn" href="collaborate.html">Work with us</a></li></ul></nav>
   </div>
 </header>
-<nav class="sub" aria-label="On this page"><div class="wrap"><a href="#question">Question</a><a href="#why-now">Why now</a><a href="#foundation">Foundation</a><a href="#programme">Programme</a><a href="#award">An award</a><a href="#risks">Risks</a><a href="#roadmap">Roadmap</a><a href="#contact">Partners</a></div></nav>
+<nav class="sub" aria-label="On this page"><div class="wrap"><a href="#question">Question</a><a href="#benefits">Benefits</a><a href="#why-now">Why now</a><a href="#foundation">Foundation</a><a href="#programme">Programme</a><a href="#award">An award</a><a href="#risks">Risks</a><a href="#roadmap">Roadmap</a><a href="#contact">Partners</a></div></nav>
 <main id="main">
 <section class="bleed s-pic" id="top">
   <div class="wide">
@@ -59,13 +59,25 @@
       <div><h3>What remains open</h3><p>Researchers have tested <a href="https://pubmed.ncbi.nlm.nih.gov/42805221/">withholding uncertain predictions</a>. <a href="https://pubmed.ncbi.nlm.nih.gov/42790484/">Unfamiliar EEG patterns</a> can still be hard to recognise. Can the record of how bands were chosen improve those decisions?</p></div>
       <div><h3>What is needed</h3><p>Compare confidence estimates alone with confidence plus signal checks. At the same fraction of decisions withheld, measure wrong commands across sessions, then measure delay and energy on a device.</p></div>
     </div>
-    <figure style="margin-top:clamp(40px,5vw,68px)"><p class="msg">The route from a recording to therapy. Only the first step is done.</p><div class="chart" data-chart="path" role="img" aria-label="Four steps in a row. Recording: public recordings, analysed and replayed, done. Checked decision: proposed. Live volunteers at two sites: proposed. Hand therapy: later, only with approval and a clinical partner."></div></figure>
+    <figure style="margin-top:clamp(40px,5vw,68px)"><p class="msg">The route from a recording to therapy. The first step is done.</p><div class="chart" data-chart="path" role="img" aria-label="Four steps in a row. Recording: public recordings, analysed and replayed, done. Checked decision: proposed. Live volunteers at two sites: proposed. Hand therapy: later, only with approval and a clinical partner."></div></figure>
+  </div>
+</section>
+
+<section class="s-pic" id="benefits">
+  <div class="wrap">
+    <div class="open"><h2>What this could make possible</h2><div><p class="lead">One hidden fault had lowered the average accuracy of every method that we ran on both versions of the data. We want to make such checks routine, and then build them into a device.</p><p class="kind">Aims of the proposed research, subject to funding.</p></div></div>
+    <div class="four">
+      <div><h3>Data that can be trusted</h3><p>Faults caught before training would not reach published results, or the models that learn from shared EEG.</p></div>
+      <div><h3>Wearable EEG</h3><p>A decoder small enough to run inside a headset could keep raw brain signals on the device.</p></div>
+      <div><h3>An FPGA design</h3><p>MVMD and MEMD repeat a search for every trial. Our filters are fixed after training, so the work is known before the chip is built. <a href="computing.html#why">Compare the work</a></p></div>
+      <div><h3>Rehabilitation after stroke</h3><p>A device that recognises a poor signal could wait, and not act on a false command.</p></div>
+    </div>
   </div>
 </section>
 
 <section class="s-data" id="why-now">
   <div class="wrap">
-    <div class="open"><h2>Regulators now ask what a decision rests on</h2><div><p class="lead">So do scientists. Both also ask how a system behaves when its input is poor.</p></div></div>
+    <div class="open"><h2>Regulators now ask what a decision rests on</h2><div><p class="lead">How should a system respond when the recording is unreliable?</p></div></div>
     <h3>Standards and regulation</h3>
         <ul class="pubs">
           <li><strong>2023.</strong> The US standards institute NIST lists validity, reliability, explainability and interpretability among the characteristics of trustworthy AI. <a href="https://doi.org/10.6028/NIST.AI.100-1">NIST AI 100-1</a></li>
@@ -90,14 +102,14 @@
       <thead><tr><th scope="col" style="width:24%">Need</th><th scope="col">Evidence today</th><th scope="col">Open question</th></tr></thead>
       <tbody>
         <tr><th scope="row">Signal integrity</th><td data-h="Today">An inspectable method led to a hidden 24 Hz artefact, with its cause and correction. <a href="discoveries.html">Investigation</a></td><td data-h="Open">Which other artefacts can be detected, and how reliably?</td></tr>
-        <tr><th scope="row">Uncertainty</th><td data-h="Today">Every use of the default rule is recorded. Its value for predicting individual errors remains unproven. <a href="live.html#tested">Replay results</a></td><td data-h="Open">When should a decoder withhold a decision?</td></tr>
+        <tr><th scope="row">Uncertainty</th><td data-h="Today">Every use of the default rule is recorded. Frequent use did not identify poorer average performance. Whether it can help predict individual errors remains an open question. <a href="live.html#tested">Replay results</a></td><td data-h="Open">When should a decoder withhold a decision?</td></tr>
         <tr><th scope="row">Small devices</th><td data-h="Today">Counted workload, about 10.5 KB of storage, 99.92% of decisions unchanged at 16 bits in simulation. <a href="computing.html#engineering">Specification</a></td><td data-h="Open">What delay, power and energy does real hardware need?</td></tr>
-        <tr><th scope="row">Validation</th><td data-h="Today">94 people in the main benchmark, 118 in the live replay, four public datasets and PhysioNet. <a href="resources.html#protocols">Protocols</a></td><td data-h="Open">Does it hold for live users, at independent sites?</td></tr>
+        <tr><th scope="row">Validation</th><td data-h="Today">94 people in the main benchmark, 118 in the replay study, four public datasets and PhysioNet. <a href="resources.html#protocols">Protocols</a></td><td data-h="Open">Does it hold for live users, at independent sites?</td></tr>
         <tr><th scope="row">Team</th><td data-h="Today">A working partnership between Essex and Lanzhou, with shared methods and code. <a href="team.html">Team</a></td><td data-h="Open">Which clinical and engineering partners should join?</td></tr>
       </tbody></table></div>
     <details id="scan"><summary>Are there other hidden artefacts? (preliminary)</summary><div>
       <p>A first look at other public datasets suggests that the 24 Hz case is not the only kind of hidden component. The present indicator does not find every kind. That gap defines the first work package.</p>
-      <p>This is early work. It is not peer reviewed and is separate from the article. We will give details after we have contacted the authors of the data.</p></div></details>
+      <p>This preliminary check is unpublished and separate from the article. We will give details after we have contacted the authors of the data.</p></div></details>
   </div>
 </section>
 
@@ -106,7 +118,7 @@
     <div class="open"><h2>Three questions for the next study</h2><div><p class="lead">Each part has one question, one measure and one decision. A part continues only if its measure supports it.</p><p class="kind">Proposed research, subject to funding.</p></div></div>
     <div class="wp q"><div><h3><small>1. Integrity</small>Which processing and equipment faults can be found from the recording alone?</h3><p>The first phase is limited to faults with a known cause.</p></div><div><h4>Measure</h4><p>Sensitivity and false alarms on independent recordings with known faults</p></div><div><h4>Decision</h4><p>Continue with the types of fault that can be found in data from more than one system</p></div><div><h4>Result</h4><p>Tested detection methods, annotated benchmark recordings and open signal-integrity reports</p></div></div>
     <div class="wp q"><div><h3><small>2. Uncertainty</small>When should a decoder withhold a decision?</h3><p>Standard calibration methods come first. The present record of defaults is not a measure of confidence.</p></div><div><h4>Measure</h4><p>Calibration, and accuracy at a stated share of withheld decisions</p></div><div><h4>Decision</h4><p>Add integrity information only if it improves on standard calibration</p></div><div><h4>Result</h4><p>Uncertainty estimates tested across people and sessions, also for neural networks trained on many people</p></div></div>
-    <div class="wp q"><div><h3><small>3. Device</small>What delay and energy does the complete design need?</h3><p>A low-power microcontroller is compared with an FPGA first. <a href="software.html#embedded">Proposed architecture</a></p></div><div><h4>Measure</h4><p>Delay, energy and equality with the reference software, for the complete design</p></div><div><h4>Decision</h4><p>Choose one platform by measurement</p></div><div><h4>Result</h4><p>An experimental prototype with published measurements and test vectors</p></div></div>
+    <div class="wp q"><div><h3><small>3. Device</small>Can the decoder run in real time on a small, low-power chip?</h3><p>Stored filters and a fixed workload suit an FPGA or a low-power microcontroller. We would implement the design on both, measure it and choose one. <a href="software.html#embedded">Proposed architecture</a></p></div><div><h4>Measure</h4><p>Delay, energy and equality with the reference software, for the complete design</p></div><div><h4>Decision</h4><p>Choose one platform by measurement</p></div><div><h4>Result</h4><p>An experimental prototype with published measurements and test vectors</p></div></div>
     <div class="wp q"><div><h3><small>Through all three: validation</small>Do the results hold with live volunteers at two sites?</h3><p>Healthy volunteers first. Therapists and patients help to set the requirements from the start.</p></div><div><h4>Measure</h4><p>One registered protocol, with results reported as planned</p></div><div><h4>Decision</h4><p>Patients take part only after ethics approval and with a clinical partner. Trials are left to a later award</p></div><div><h4>Result</h4><p>Prospective recordings, and a requirements study for hand rehabilitation</p></div></div>
   </div>
 </section>
@@ -131,7 +143,7 @@
   <div class="wrap">
     <h2>Three risks, and what we would do</h2>
     <div class="rows" style="margin-top:1.4rem">
-      <div><h3>Artefacts may be too varied</h3><p>We begin with faults whose cause is known, and report which types cannot be found. A clear limit is also a useful result.</p></div>
+      <div><h3>Artefacts may be too varied</h3><p>We begin with faults whose cause is known, and report which types cannot be found.</p></div>
       <div><h3>Hardware may save little energy</h3><p>We measure a microcontroller and an FPGA early, on the same recording. If the difference is small, the simpler one is used.</p></div>
       <div><h3>Access to participants may be delayed</h3><p>The first two packages use existing public recordings. Work with volunteers starts at one site and extends to the second.</p></div>
     </div>
@@ -140,7 +152,7 @@
 
 <section class="s-pic" id="roadmap">
   <div class="wrap">
-    <div class="open"><h2>Roadmap with decision points</h2><div><p class="lead">The method and software tests are complete. Device development and prospective validation require funding, partners and approvals.</p></div></div>
+    <div class="open"><h2>Roadmap with decision points</h2><div><p class="lead">The Royal Society project evaluated the software on recorded signals. The proposed device and volunteer studies require funding, partners and approvals.</p></div></div>
     <ol class="road">
       <li><p class="when">Stage 1. Royal Society research, to February 2027</p><h3>Scientific foundations</h3><ul><li>Decomposition method</li><li>Simulated benchmark and 94 people</li><li>Origin and correction of the 24 Hz artefact</li><li>Article in revision</li></ul></li>
       <li><p class="when">Stage 2. Completed additional software work</p><h3>Computational feasibility</h3><ul><li>Three implementations with agreement tests</li><li>Decoder replayed for 118 people</li><li>Signal Integrity Inspector</li><li>Workload count and 16-bit simulation</li></ul></li>
@@ -180,7 +192,7 @@
       <div><h2>Next</h2><ul><li><a href="future.html">Proposed programme</a></li><li><a href="collaborate.html">Work with us</a></li><li><a href="media.html">For the media</a></li></ul></div>
       <div><h2>Help</h2><ul><li><a href="questions.html">Questions</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="resources.html">Resources</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="accessibility.html#privacy">Privacy</a></li></ul></div>
     </div>
-    <div class="legal"><p>This research was funded by The Royal Society (UK) through the International Exchanges 2024 Cost Share Programme (NSFC), under award IEC\NSFC\242277, supporting collaborative work between the University of Essex and Lanzhou Jiaotong University. The views on this site are those of the project team.</p><p>The study is a secondary analysis of public, de-identified recordings. The software is research software. It is not a medical device and must not be used for diagnosis or to control equipment.</p><p>AI tools helped to write and check parts of the code and this site. The site uses no cookies and no tracking. Software: MIT licence. The browser tools use version 1.1, and the results of the article were made with version 1.0. </p></div>
+    <div class="legal"><p>This research was funded by The Royal Society (UK) through the International Exchanges 2024 Cost Share Programme (NSFC), under award IEC\NSFC\242277, supporting collaborative work between the University of Essex and Lanzhou Jiaotong University. The views on this site are those of the project team.</p></div>
   </div>
 </footer>
 <noscript><p class="wrap">The charts and interactive tools need JavaScript. The figures of the study are shown as images on the <a href="resources.html#figures">resources page</a>.</p></noscript>

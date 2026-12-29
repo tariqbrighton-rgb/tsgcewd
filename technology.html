@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://tariqbrighton-rgb.github.io/tsgcewd/assets/img/card-discovery.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TS-GC-EWD, EEG decoding you can inspect. Two spectra of recorded EEG from 28 people, with a 24 Hz artefact in orange and the corrected signal in blue.">
+<meta property="og:image:alt" content="TS-GC-EWD, fast and inspectable EEG decomposition. Two spectra of recorded EEG from 28 people, with a 24 Hz artefact in orange and the corrected signal in blue.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#071522">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -30,17 +30,17 @@
 <div class="strip"><div class="wrap"><nav aria-label="Parts of this site"><a href="index.html" aria-current="true">Research &amp; Achievements</a><a href="future.html">Innovation &amp; Future Vision</a></nav><p>University of Essex and Lanzhou Jiaotong University. Funded by the Royal Society with NSFC</p></div></div>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="index.html"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M1 27C5 27 6 9 10 9s5 14 9 14 5-20 9-20 5 24 9 24" fill="none" stroke="#f4f8fc" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2v26" stroke="#67b9ff" stroke-width="2.6"/></svg><span><b>TS-GC-EWD</b><span>EEG decoding you can inspect</span></span></a>
+    <a class="brand" href="index.html"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M1 27C5 27 6 9 10 9s5 14 9 14 5-20 9-20 5 24 9 24" fill="none" stroke="#f4f8fc" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2v26" stroke="#67b9ff" stroke-width="2.6"/></svg><span><b>TS-GC-EWD</b><span>Inspectable EEG decomposition</span></span></a>
     <button class="btn menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main"><ul><li><a href="index.html">Overview</a></li><li><a href="discoveries.html">Discovery</a></li><li><a href="technology.html" aria-current="page">Technology</a></li><li><a href="performance.html">Evidence</a></li><li><a href="software.html">Software</a></li><li><a href="team.html">Team</a></li></ul><ul class="side2"><li><a href="resources.html">Resources</a></li><li><a class="btn" href="collaborate.html">Work with us</a></li></ul></nav>
   </div>
 </header>
-<nav class="sub" aria-label="On this page"><div class="wrap"><a href="#evidence">Evidence</a><a href="#person">A boundary for each person</a><a href="#demo">Run the method</a><a href="#compare">Comparison</a><a href="#contribution">What is new</a><a href="#details">Details</a></div></nav>
+<nav class="sub" aria-label="On this page"><div class="wrap"><a href="#contribution">What is new</a><a href="#evidence">Evidence</a><a href="#person">A boundary for each person</a><a href="#demo">Run the method</a><a href="#compare">Comparison</a><a href="#details">Details</a></div></nav>
 <main id="main">
 <section class="s-read" id="top">
   <div class="wrap">
-    <h1>How the decoder selects frequencies</h1>
-    <p class="lead">TS-GC-EWD divides EEG into frequency bands. It chooses them from training data, uses the same bands for every electrode and fixes them before it sees any test data. It also records when the data did not support a choice.</p>
+    <h1>One set of frequency bands, learned from three kinds of evidence</h1>
+    <p class="lead">TS-GC-EWD is a multivariate decomposition method. It looks for frequencies that are strong, shared by several electrodes and stable from trial to trial. From these it learns one set of bands, which stays fixed for every electrode and every new trial. It also records when a default rule had to set the bands.</p>
     <p class="small">The name is short for trial-stable graph-coherence empirical wavelet decomposition. <a href="glossary.html">Terms explained</a></p>
     <figure class="inst" style="margin-top:2.2rem">
       <div class="stages" id="hero-stages" role="group" aria-label="Steps of the processing">
@@ -52,16 +52,40 @@
   </div>
 </section>
 
+<section class="s-data" id="contribution">
+  <div class="wrap">
+    <h2>What is new</h2>
+    <p class="lead" style="margin-top:1.2rem">Multivariate empirical wavelets (MEWT) have been used <a href="https://doi.org/10.1109/TBME.2017.2650259">for EEG</a> before, also in <a href="https://doi.org/10.1109/ACCESS.2019.2956018">our earlier work</a>. The version we tested chooses bands from the average power alone. TS-GC-EWD adds agreement between electrodes, stability across trials and a weighted rule for the boundaries.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="What TS-GC-EWD shares with adapted MEWT and what it adds" style="margin-top:2rem"><table class="stack">
+      <thead><tr><th scope="col" style="width:32%">Compared on the same tests</th><th scope="col">Adapted MEWT</th><th scope="col">TS-GC-EWD</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Same bands and filters for every electrode</th><td data-h="Adapted MEWT">Yes</td><td class="own" data-h="TS-GC-EWD">Yes</td></tr>
+        <tr><th scope="row">Learned once, then used on new trials</th><td data-h="Adapted MEWT">Yes</td><td class="own" data-h="TS-GC-EWD">Yes</td></tr>
+        <tr><th scope="row">What chooses the bands</th><td data-h="Adapted MEWT">Average power</td><td class="own" data-h="TS-GC-EWD">Power, agreement between electrodes and stability across trials</td></tr>
+        <tr><th scope="row">Where a boundary goes</th><td data-h="Adapted MEWT">The lowest point between two peaks</td><td class="own" data-h="TS-GC-EWD">A weighted point in the valley between two peaks</td></tr>
+        <tr><th scope="row">Right number of bands, 80 simulated runs</th><td data-h="Adapted MEWT">53 runs</td><td class="own" data-h="TS-GC-EWD">73 runs</td></tr>
+        <tr><th scope="row">Time to learn from 40 trials and split a new one</th><td data-h="Adapted MEWT">0.156 s</td><td class="own" data-h="TS-GC-EWD">0.156 s</td></tr>
+        <tr><th scope="row">Balanced accuracy, 94 people, two bands</th><td data-h="Adapted MEWT">62.1%</td><td class="own" data-h="TS-GC-EWD">62.2%</td></tr>
+      </tbody></table></div>
+    <p style="margin-top:1.4rem">The gain is in finding the structure, at the same speed. Accuracy on recorded EEG was about the same. Results of version 1.0, the version of the article. <a href="performance.html#recovery">See the evidence</a></p>
+    <div class="three" style="margin-top:2.4rem">
+      <div><h3>No labels needed</h3><p>The number of bands and their boundaries are learned together from the recording. The left and right labels are used only later, to train the decoder.</p></div>
+      <div><h3>Defaults are recorded</h3><p>If fewer than two peaks pass, a default rule sets the bands and the model says so. This record led us to the <a href="discoveries.html">false 24 Hz rhythm</a>.</p></div>
+      <div><h3>Physiology is checked</h3><p>For imagined right-hand movement, the mean left–right beta contrast agreed within 0.02 dB before and after decomposition in the reported comparison. <a href="discoveries.html#physiology">See the comparison</a></p></div>
+    </div>
+  </div>
+</section>
+
 <section class="s-pic" id="basics">
   <div class="wrap">
     <div class="open" id="challenge"><h2>What a score does not show</h2><div><p class="lead">A decoder is usually judged by how often it is right. That number does not show which part of the signal the answer rests on, or whether that part came from the brain.</p></div></div>
     <div class="three">
       <figure class="photo"><img src="assets/img/photo/lanzhou-record.jpg" width="1200" height="800" loading="lazy" alt="View over an EEG cap to a screen with one light square on the left. Both hands rest on the desk."><figcaption><strong>Record.</strong> Electrodes measure small voltages at the scalp, without surgery. When a person imagines a hand movement, rhythms over the motor areas weaken. Photo: Lanzhou group.</figcaption></figure>
-      <figure class="photo"><img src="assets/img/frame-decode.jpg" width="1200" height="800" loading="lazy" alt="The browser decoder: signals of seven electrodes scroll from right to left, and a shaded part is marked Imagine: left fist."><figcaption><strong>Find the bands.</strong> The software records which peaks passed the selection test and how it placed the boundaries between bands. Picture: our browser decoder.</figcaption></figure>
+      <figure class="photo"><img src="assets/img/band-evidence.svg" width="600" height="400" loading="lazy" alt="Two peaks in the combined evidence curve with the learned split at 13.05 Hz between them."><figcaption><strong>Find the bands.</strong> The vertical line shows where the decoder split this recording into two bands. <a href="#evidence-curve">Examine the three measurements</a>.</figcaption></figure>
       <figure class="photo"><img src="assets/img/frame-decision.jpg" width="1200" height="800" loading="lazy" alt="The browser decoder shows the instruction, its decision and a mark that the decision was correct."><figcaption><strong>Decide.</strong> Left or right? In a device, the answer would become a command. We have not connected one. Picture: our browser decoder.</figcaption></figure>
     </div>
     <details><summary>Three reasons why the bands matter</summary><div><ul>
-      <li><strong>Bands differ between people.</strong> Imagined movement changes rhythms near 8–13 Hz and 13–30 Hz. Their position varies from person to person. A fixed boundary can divide one rhythm or merge two.</li>
+      <li><strong>Bands differ between people.</strong> Imagined movement changes rhythms near 8–13 Hz and 13–30 Hz. Their position varies from person to person. A fixed or learned boundary can divide one rhythm or group two together.</li>
       <li><strong>Physiology can be lost.</strong> Processing can remove or distort the change the brain produced. The decoder then works with what remains, and the score may hardly change.</li>
       <li><strong>Artefacts can look regular.</strong> Amplifiers, mains supply and file conversion leave narrow, stable components of their own. A decoder can learn from them without any visible warning.</li>
     </ul></div></details>
@@ -71,13 +95,14 @@
 <section class="s-data" id="evidence">
   <div class="wrap">
     <div class="open"><h2>Three kinds of evidence, one curve</h2><div><p class="lead">The method makes three measurements at every frequency from 4 to 40 Hz. A frequency has to do well on all of them before it can become the centre of a band.</p></div></div>
-    <figure class="box"><p class="msg">Two peaks persist, and the boundary goes into the valley between them.</p><div class="chart" data-chart="evidence3" role="img" aria-label="Three evidence curves from one recording, power, cross-channel concentration and trial stability, above their combination. Two peaks at 10.3 and 14.7 hertz and a boundary at 13.05 hertz."></div><figcaption>One public recording (PhysioNet), learned from 30 attempts with software version 1.1.</figcaption></figure>
+    <figure class="box" id="evidence-curve"><p class="msg">Two peaks persist, and the boundary goes into the valley between them.</p><div class="chart" data-chart="evidence3" role="img" aria-label="Three evidence curves from one recording, power, cross-channel concentration and trial stability, above their combination. Two peaks at 10.3 and 14.7 hertz and a boundary at 13.05 hertz."></div><figcaption>One public recording (PhysioNet), learned from 30 attempts with software version 1.1.</figcaption></figure>
+    <p class="scope-note">A boundary shows how the software made its choice. Whether it matches a rhythm of the brain needs separate evidence. <a href="performance.html#scope">See the scope of validation</a></p>
   </div>
 </section>
 
 <section class="s-pic" id="person">
   <div class="wrap two wideright">
-      <div><h2>A boundary for each person</h2><p style="margin-top:1.2rem">A conventional split places every person’s boundary at the same frequency, often 13 Hz. When two peaks qualify, TS-GC-EWD places the boundary in the valley between them. If fewer than two qualify, it records the use of a default clustering rule.</p><p>The record shows how each boundary was chosen. On recorded EEG the learned and fixed boundaries gave similar accuracy. <a href="performance.html#eeg">Compare the accuracies</a></p><ul class="key"><li style="--c:var(--blue)"><i></i>learned boundary</li><li style="--c:var(--grey)"><i></i>fixed boundary, 13 Hz</li></ul></div>
+      <div><h2>A boundary for each person</h2><p style="margin-top:1.2rem">A conventional split places every person’s boundary at the same frequency, often 13 Hz. When two peaks qualify, TS-GC-EWD places the boundary in the valley between them. If fewer than two qualify, it records the use of a default clustering rule.</p><p>In these four examples, the 8.7, 10.7 and 12.3 Hz boundaries lie inside the usual 8–13 Hz range. The 6.2 Hz boundary lies below it. These are examples, and the range alone cannot tell us whether a boundary split an individual rhythm. Learned and fixed splits gave similar accuracy. <a href="performance.html#eeg">Compare the accuracies</a></p><ul class="key"><li style="--c:var(--blue)"><i></i>learned boundary</li><li style="--c:var(--grey)"><i></i>fixed boundary, 13 Hz</li></ul></div>
       <figure><p class="msg">Four people, four different boundaries.</p><div class="chart" data-chart="adaptive" role="img" aria-label="Evidence curves of four people. Learned boundaries at 6.2, 8.7, 10.7 and 12.3 hertz, compared with a fixed boundary at 13 hertz."></div><figcaption>Evidence curves of four people from the study. The learned boundary is the median of 50 training folds.</figcaption></figure>
   </div>
 </section>
@@ -118,7 +143,7 @@
 
 <section class="s-pic" id="compare">
   <div class="wrap">
-    <div class="open"><h2>What each method can and cannot do</h2><div><p class="lead">Adaptive bands, reusable filters and shared channels exist separately in other methods. TS-GC-EWD combines them with a test of trial stability and evidence across channels.</p></div></div>
+    <div class="open"><h2>What each method can and cannot do</h2><div><p class="lead">Adaptive bands, reusable filters and shared bands already exist in other methods, including MEWT. TS-GC-EWD adds trial stability and evidence across electrodes to the choice of bands.</p></div></div>
     <div class="scroll" tabindex="0" role="region" aria-label="Comparison of methods as evaluated in this research"><table>
       <thead><tr><th scope="col">As evaluated in this research</th><th scope="col">TS-GC-EWD</th><th scope="col">Adapted MEWT</th><th scope="col">CSP, one band</th><th scope="col">MVMD</th><th scope="col">MEMD</th><th scope="col">EEGNet, ShallowConvNet</th></tr></thead>
       <tbody>
@@ -136,18 +161,7 @@
         <tr><th scope="row">Reduced precision tested</th><td class="own">Yes</td><td>Not evaluated</td><td>Not evaluated</td><td>Not evaluated</td><td>Not evaluated</td><td>Not evaluated</td></tr>
       </tbody></table></div>
     <p class="small" style="margin-top:1.2rem">The table describes the settings used in this research, not every published version. Adapted MEWT is our own control, built with the same kind of filters. CSP adapts its electrode weights, not its frequency band. MVMD searches for the number of bands in one configuration and receives it in two others. <a href="glossary.html">What the short names mean</a></p>
-  </div>
-</section>
-
-<section class="s-read" id="contribution">
-  <div class="wrap">
-    <h2>What is new</h2>
-    <p class="lead" style="margin-top:1.2rem">TS-GC-EWD combines spectral power, agreement across electrodes and consistency across trials to choose frequency bands without class labels. It records when a fallback rule sets the bands. Researchers can inspect that record alongside the predictions and reuse the trained filters on new trials.</p>
-    <div class="rows">
-      <div><h3>Evidence decides the bands</h3><p>Power, cross-channel concentration and trial stability set the number of bands and their boundaries together, without labels.</p></div>
-      <div><h3>Defaults are recorded</h3><p>If fewer than two peaks pass, the model states that a default rule was used and why. A default is never presented as a discovery.</p></div>
-      <div><h3>Physiology is checked</h3><p>For imagined right-hand movement, the mean left–right beta contrast agreed within 0.02 dB before and after decomposition in the reported comparison. <a href="discoveries.html#physiology">See the comparison</a></p></div>
-    </div>
+    <p><a href="resources.html#methods">Where the comparison methods come from</a></p>
   </div>
 </section>
 
@@ -193,7 +207,7 @@
       <div><h2>Next</h2><ul><li><a href="future.html">Proposed programme</a></li><li><a href="collaborate.html">Work with us</a></li><li><a href="media.html">For the media</a></li></ul></div>
       <div><h2>Help</h2><ul><li><a href="questions.html">Questions</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="resources.html">Resources</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="accessibility.html#privacy">Privacy</a></li></ul></div>
     </div>
-    <div class="legal"><p>This research was funded by The Royal Society (UK) through the International Exchanges 2024 Cost Share Programme (NSFC), under award IEC\NSFC\242277, supporting collaborative work between the University of Essex and Lanzhou Jiaotong University. The views on this site are those of the project team.</p><p>The study is a secondary analysis of public, de-identified recordings. The software is research software. It is not a medical device and must not be used for diagnosis or to control equipment.</p><p>AI tools helped to write and check parts of the code and this site. The site uses no cookies and no tracking. Software: MIT licence. The browser tools use version 1.1, and the results of the article were made with version 1.0. </p></div>
+    <div class="legal"><p>This research was funded by The Royal Society (UK) through the International Exchanges 2024 Cost Share Programme (NSFC), under award IEC\NSFC\242277, supporting collaborative work between the University of Essex and Lanzhou Jiaotong University. The views on this site are those of the project team.</p></div>
   </div>
 </footer>
 <noscript><p class="wrap">The charts and interactive tools need JavaScript. The figures of the study are shown as images on the <a href="resources.html#figures">resources page</a>.</p></noscript>

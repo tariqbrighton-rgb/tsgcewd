@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://tariqbrighton-rgb.github.io/tsgcewd/assets/img/card-software.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TS-GC-EWD, EEG decoding you can inspect. The browser decoder replaying a public EEG recording, with its decision and the origin of its frequency bands.">
+<meta property="og:image:alt" content="TS-GC-EWD, fast and inspectable EEG decomposition. The browser decoder replaying a public EEG recording, with its decision and the origin of its frequency bands.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#071522">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -30,7 +30,7 @@
 <div class="strip"><div class="wrap"><nav aria-label="Parts of this site"><a href="index.html" aria-current="true">Research &amp; Achievements</a><a href="future.html">Innovation &amp; Future Vision</a></nav><p>University of Essex and Lanzhou Jiaotong University. Funded by the Royal Society with NSFC</p></div></div>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="index.html"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M1 27C5 27 6 9 10 9s5 14 9 14 5-20 9-20 5 24 9 24" fill="none" stroke="#f4f8fc" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2v26" stroke="#67b9ff" stroke-width="2.6"/></svg><span><b>TS-GC-EWD</b><span>EEG decoding you can inspect</span></span></a>
+    <a class="brand" href="index.html"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M1 27C5 27 6 9 10 9s5 14 9 14 5-20 9-20 5 24 9 24" fill="none" stroke="#f4f8fc" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2v26" stroke="#67b9ff" stroke-width="2.6"/></svg><span><b>TS-GC-EWD</b><span>Inspectable EEG decomposition</span></span></a>
     <button class="btn menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main"><ul><li><a href="index.html">Overview</a></li><li><a href="discoveries.html">Discovery</a></li><li><a href="technology.html">Technology</a></li><li><a href="performance.html">Evidence</a></li><li><a href="software.html" aria-current="true">Software</a></li><li><a href="team.html">Team</a></li></ul><ul class="side2"><li><a href="resources.html">Resources</a></li><li><a class="btn" href="collaborate.html">Work with us</a></li></ul></nav>
   </div>
@@ -41,7 +41,7 @@
   <div class="wrap two">
     <div>
       <h1 class="tool">Signal Integrity Inspector</h1>
-      <p class="lead" style="margin-top:1rem">Check a recording before training a decoder. Look for narrow peaks, see how the software selected the bands and test whether the boundaries remain stable. Start with either simulation or open your own file.</p>
+      <p class="lead" style="margin-top:1rem">Check a recording for narrow peaks and see how version 1.1 chose the bands. Try the simulated examples or open your own file. <a href="#tested">See the results on 28 recordings</a>.</p>
       <div class="actions" style="margin:1.4rem 0 .8rem"><button class="btn main" type="button" data-sample="fault">Find the hidden artefact</button><button class="btn" type="button" data-sample="clear">Two clear rhythms</button></div>
       <p class="small">Both examples are simulated. Your own recording stays on your device. Nothing is uploaded.</p>
       <p class="small">No file at hand? <button class="link" type="button" id="example-file">Save an example file</button> and open it here to see the format.</p>
@@ -86,8 +86,8 @@
   <div class="wrap">
     <h2>Act on the result</h2><p class="lead" style="margin-top:1.2rem">The inspector answers three separate questions: where the bands came from, how stable they are, and whether narrow peaks are present. If a warning appears, compare the peak with the original recording and check when the offset was removed. <a href="guide-artefact.html">Follow the resampling checks</a>. The report does not measure decoding confidence or clinical safety.</p>
     <div class="rows">
-      <div><h3>Data-driven partition</h3><p>At least two separate peaks passed the test in most of the ten checks. This does not prove that they are brain rhythms. Pure noise usually gives the same result.</p></div>
-      <div><h3>Inspect further</h3><p>The default rule was needed in at least five of ten checks, or a narrow peak lies where a file conversion could have put it. Weak evidence in a sound recording can have the same effect.</p></div>
+      <div><h3>Data-driven partition</h3><p>At least two peaks passed in most checks. Even noise can produce peaks, so this result does not prove that a rhythm is present. <a href="performance.html#scope">See the noise test</a></p></div>
+      <div><h3>Inspect further</h3><p>The default rule was needed in at least five of ten checks, or a narrow peak lies where a file conversion could have put it. The default rule sets the bands when fewer than two peaks pass. A warning is a reason to inspect the recording.</p></div>
       <div><h3>What it cannot decide</h3><p>No result of this tool proves that a signal does or does not come from the brain. It misses some kinds of artefact.</p></div>
     </div>
     <details><summary>How the inspector works</summary><div><ul>
@@ -103,7 +103,7 @@
 
 <section class="s-data" id="tested">
   <div class="wrap">
-    <div class="open"><h2>Tested on recordings with a known artefact</h2><div><p class="lead">We tested recordings from the same 28 participants before and after correcting the processing order. A flag identifies a recording for investigation. It cannot establish the cause.</p></div></div>
+    <div class="open"><h2>Tested on recordings with a known artefact</h2><div><p class="lead">These 28 recordings led us to build the tool, so this is a check on a known case and not an independent test. With the original sampling rate supplied, the narrow-peak check flagged all 28. The default rule was needed in 26. We then repeated the checks after correction.</p></div></div>
     <dl class="facts">
       <div><dt>26 of 28</dt><dd>recordings with the artefact needed the default rule</dd></div>
       <div><dt>28 of 28</dt><dd>had a narrow peak where the conversion test expected it, so all 28 were flagged</dd></div>
@@ -124,7 +124,7 @@
       <div><h2>Next</h2><ul><li><a href="future.html">Proposed programme</a></li><li><a href="collaborate.html">Work with us</a></li><li><a href="media.html">For the media</a></li></ul></div>
       <div><h2>Help</h2><ul><li><a href="questions.html">Questions</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="resources.html">Resources</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="accessibility.html#privacy">Privacy</a></li></ul></div>
     </div>
-    <div class="legal"><p>This research was funded by The Royal Society (UK) through the International Exchanges 2024 Cost Share Programme (NSFC), under award IEC\NSFC\242277, supporting collaborative work between the University of Essex and Lanzhou Jiaotong University. The views on this site are those of the project team.</p><p>This tool builds on the funded research and is not one of the outputs promised in the award. It is research software. It is not a medical device and must not be used for diagnosis.</p><p>AI tools helped to write and check parts of the code and this site. The site uses no cookies and no tracking. Software: MIT licence. The browser tools use version 1.1, and the results of the article were made with version 1.0. </p></div>
+    <div class="legal"><p>This research was funded by The Royal Society (UK) through the International Exchanges 2024 Cost Share Programme (NSFC), under award IEC\NSFC\242277, supporting collaborative work between the University of Essex and Lanzhou Jiaotong University. The views on this site are those of the project team.</p></div>
   </div>
 </footer>
 <noscript><p class="wrap">The charts and interactive tools need JavaScript. The figures of the study are shown as images on the <a href="resources.html#figures">resources page</a>.</p></noscript>

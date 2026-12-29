@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://tariqbrighton-rgb.github.io/tsgcewd/assets/img/card-software.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TS-GC-EWD, EEG decoding you can inspect. The browser decoder replaying a public EEG recording, with its decision and the origin of its frequency bands.">
+<meta property="og:image:alt" content="TS-GC-EWD, fast and inspectable EEG decomposition. The browser decoder replaying a public EEG recording, with its decision and the origin of its frequency bands.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#071522">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -30,18 +30,26 @@
 <div class="strip"><div class="wrap"><nav aria-label="Parts of this site"><a href="index.html" aria-current="true">Research &amp; Achievements</a><a href="future.html">Innovation &amp; Future Vision</a></nav><p>University of Essex and Lanzhou Jiaotong University. Funded by the Royal Society with NSFC</p></div></div>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="index.html"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M1 27C5 27 6 9 10 9s5 14 9 14 5-20 9-20 5 24 9 24" fill="none" stroke="#f4f8fc" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2v26" stroke="#67b9ff" stroke-width="2.6"/></svg><span><b>TS-GC-EWD</b><span>EEG decoding you can inspect</span></span></a>
+    <a class="brand" href="index.html"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M1 27C5 27 6 9 10 9s5 14 9 14 5-20 9-20 5 24 9 24" fill="none" stroke="#f4f8fc" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2v26" stroke="#67b9ff" stroke-width="2.6"/></svg><span><b>TS-GC-EWD</b><span>Inspectable EEG decomposition</span></span></a>
     <button class="btn menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main"><ul><li><a href="index.html">Overview</a></li><li><a href="discoveries.html">Discovery</a></li><li><a href="technology.html">Technology</a></li><li><a href="performance.html" aria-current="true">Evidence</a></li><li><a href="software.html">Software</a></li><li><a href="team.html">Team</a></li></ul><ul class="side2"><li><a href="resources.html">Resources</a></li><li><a class="btn" href="collaborate.html">Work with us</a></li></ul></nav>
   </div>
 </header>
-<nav class="sub" aria-label="On this page"><div class="wrap"><a class="page" href="performance.html">Benchmarks</a><a class="page" href="computing.html" aria-current="page">Computing cost</a><a href="#engineering">Time and work</a><a href="#precision">Fewer bits</a></div></nav>
+<nav class="sub" aria-label="On this page"><div class="wrap"><a class="page" href="performance.html">Benchmarks</a><a class="page" href="computing.html" aria-current="page">Computing cost</a><a href="#why">Why it suits hardware</a><a href="#engineering">Time and work</a><a href="#precision">Fewer bits</a></div></nav>
 <main id="main">
 <section class="s-read" id="top">
   <div class="wrap">
-    <h1>Can an EEG decoder fit on a wearable device?</h1>
-    <p class="lead">A two-band decoder needs 340,480 multiplications per second and an estimated 10.5 KB for its numerical values at 16 bits. These figures give engineers a starting point for testing memory use, timing and energy on a wearable processor.</p>
+    <h1>A small, fixed workload for wearable decoding</h1>
+    <p class="lead">MVMD and MEMD start a new search for every trial. TS-GC-EWD learns its filters once and then uses them again. Each second of EEG needs the same work: 340,480 multiplications for two bands, with an estimated 10.5 KB of stored values at 16 bits. That makes it a strong candidate for an FPGA or a small processor.</p>
     <p class="kind">Additional software evaluation using recorded EEG. Physical hardware measurements are planned.</p>
+  </div>
+</section>
+
+<section class="s-data" id="why">
+  <div class="wrap">
+    <div class="open"><h2>Why iterative methods are hard to put on a chip</h2><div><p class="lead">A chip needs work that is small and known in advance. An iterative search is neither. In our tests MVMD with its search and MEMD each took longer than the signal lasted, so they could not keep up with it.</p></div></div>
+    <div class="scroll" tabindex="0" role="region" aria-label="TS-GC-EWD against two iterative multivariate methods, as run in this research"><table class=""><caption>TS-GC-EWD against two iterative multivariate methods, as run in this research</caption><thead><tr><th scope="col">For each new trial</th><th scope="col">TS-GC-EWD</th><th scope="col">MVMD search</th><th scope="col">MEMD</th></tr></thead><tbody><tr><th scope="row">What happens</th><td>Stored filters are used again</td><td>A new optimisation for each candidate number of bands</td><td>Repeated sifting until a stopping rule is met</td></tr><tr><th scope="row">Number of steps</th><td>Fixed</td><td>Varies with the signal</td><td>Varies with the signal</td></tr><tr><th scope="row">Can start before the trial ends</th><td>Yes, sample by sample</td><td>No, needs the whole trial</td><td>No, needs the whole trial</td></tr><tr><th scope="row">Mean time, 10 s simulated trial</th><td>0.156 s, learning from 40 trials included</td><td>11.058 s</td><td>20.677 s</td></tr><tr><th scope="row">Compared with the 10 s signal</th><td>64 times shorter</td><td>Longer than the signal</td><td>Twice as long as the signal</td></tr><tr><th scope="row">Right number of bands, new signals</th><td>73 of 80 runs</td><td>42 of 80 runs</td><td>10 of 80 runs</td></tr></tbody></table></div>
+    <p class="small" style="margin-top:1.2rem">Mean times in software on one computer, eight channels, version 1.0. Sample-by-sample processing was tested in the replay decoder, version 1.1. No chip has been built. Building and measuring one is part of the <a href="future.html#programme">proposed programme</a>.</p>
   </div>
 </section>
 
@@ -55,16 +63,17 @@
     </dl>
     <div class="gap" id="latency">
       <p class="msg">One update took 1.3 ms at the median and 3.1 ms at the 99th percentile. The decision came 4 s after the cue.</p>
-      <figure><div class="chart" data-chart="latency" role="img" aria-label="Timeline from cue to decision: 0.5 seconds initial delay, 3 seconds evidence window, 0.5 seconds filter delay, decision at 4 seconds. Below, one update interval of 100 milliseconds, of which 1.3 milliseconds are median computation."></div><figcaption>On the test laptop, at least one update exceeded the 100 ms interval for 17 of 118 participants. The longest took 779 ms. We have yet to identify the cause or establish a guaranteed response time.</figcaption></figure>
+      <figure><div class="chart" data-chart="latency" role="img" aria-label="Timeline from cue to decision: 0.5 seconds initial delay, 3 seconds evidence window, 0.5 seconds filter delay, decision at 4 seconds. Below, one update interval of 100 milliseconds, of which 1.3 milliseconds are median computation."></div><figcaption>On an ordinary laptop, at least one update passed 100 ms for 17 of 118 participants (longest 779 ms). A processor with fixed timing is the next test.</figcaption></figure>
     </div>
     <div class="timing-key"><div><h3>Training</h3><p>19–138 ms per person in a four-person, single-core test. This builds the model before decoding.</p></div><div><h3>Processing a complete trial</h3><p>In a separate offline timing test, TS-GC-EWD took 0.87 ms, CSP 1.34 ms and nine-band FBCSP 10.8 ms per new trial.</p></div><div><h3>Waiting for a decision</h3><p>0.5 s settling time, 3 s of EEG and 0.5 s filter delay give a total of 4 s in replay.</p></div></div>
+    <p class="scope-note">On recorded EEG, TS-GC-EWD was the quickest of the three pipelines timed for a new trial. <a href="performance.html#speed">See what each time includes</a></p>
     <div style="margin-top:2.6rem">
     <details class="fold"><summary>Full specification<span>Signals, timing, workload, storage and environments, with conditions.</span></summary><div>
     <div class="scroll" tabindex="0" role="region" aria-label="Engineering specification"><table class="stack">
       <tbody>
         <tr><th scope="row">Signal and task</th><td>Multichannel scalp EEG, evaluated on motor imagery</td><td>Common benchmark montage of seven channels, processed at 100 Hz</td></tr>
         <tr><th scope="row">Model training</th><td>19 to 138 ms for one person</td><td>Four people, one CPU core, version 1.0</td></tr>
-        <tr><th scope="row">Update rate</th><td>10 updates a second</td><td>Live decoder, replayed recordings, version 1.1</td></tr>
+        <tr><th scope="row">Update rate</th><td>10 updates a second</td><td>Replay decoder, recorded EEG, version 1.1</td></tr>
         <tr><th scope="row">Processing time</th><td>1.3 ms median, 3.1 ms at the 99th percentile</td><td>118 people, Python on a laptop, version 1.1</td></tr>
         <tr><th scope="row">Cue-to-decision time</th><td>4.0 s</td><td>0.5 s settling, 3 s of signal, 0.5 s filter delay</td></tr>
         <tr><th scope="row">Workload</th><td>340,480 multiplications a second with two bands; 1,507,660 with nine</td><td>Counted in the running program, seven channels</td></tr>
@@ -75,7 +84,7 @@
     </div></details>
     <details class="fold"><summary>Work and storage in detail<span>Electrode weights and band filters take nine tenths of the multiplications.</span></summary><div>
     <div class="two">
-      <div><h3>Where the multiplications go</h3><p>With two bands and seven channels, the live program performs 340,480 multiplications a second, plus 320 divisions and 80 logarithms. A calculation and a count in the running program gave the same number.</p><p>A leaner design, which applies the electrode weights once to each new sample, would need 155,760 a second and 6.9 KB. It has not been built.</p></div>
+      <div><h3>Where the multiplications go</h3><p>With two bands and seven channels, the replay program performs 340,480 multiplications a second, plus 320 divisions and 80 logarithms. A calculation and a count in the running program gave the same number.</p><p>A leaner design, which applies the electrode weights once to each new sample, would need 155,760 a second and 6.9 KB. It has not been built.</p></div>
       <figure><div class="chart" data-chart="work" role="img" aria-label="Multiplications a second with two bands: sensor weights 168,000, mode filters 141,400, variance 24,000, band-pass filter 7,000, decoder 80."></div></figure>
     </div>
     <ul>
@@ -84,13 +93,23 @@
       <li>Adapted MEWT with the same number of bands needs the same work after set-up, because it uses the same kind of filters. CSP with one band needs less. MVMD and MEMD, as we ran them, repeat a search for every trial.</li>
     </ul></div></details>
     </div>
-    <p style="margin-top:1.6rem">These measurements support the feasibility of embedded development, subject to verification in hardware. <a href="software.html#embedded">See the proposed architecture</a></p>
+    <h3 id="devices" style="margin-top:2.6rem">What others have measured on small processors</h3>
+    <p style="margin-top:1rem">Three published decoders for imagined movement show what a device test has to report. Our method has not been measured on a device yet.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Published measurements on small processors"><table class="stack">
+      <thead><tr><th scope="col" style="width:38%">Decoder</th><th scope="col">Processor</th><th scope="col">Time for one decision</th><th scope="col">Energy for one decision</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="https://arxiv.org/abs/2004.11690">Q-EEGNet, 2020</a></th><td data-h="Processor">Mr. Wolf, parallel RISC-V</td><td data-h="Time">5.82 ms</td><td data-h="Energy">0.627 mJ</td></tr>
+        <tr><th scope="row"><a href="https://arxiv.org/abs/2102.11221">Multispectral Riemannian classifier, 2021</a></th><td data-h="Processor">Low-power microcontroller with parallel cores</td><td data-h="Time">33.39 ms</td><td data-h="Energy">1.304 mJ</td></tr>
+        <tr><th scope="row"><a href="https://arxiv.org/abs/2004.00077">EEGNet, compressed, 2020</a></th><td data-h="Processor">Arm Cortex-M4F</td><td data-h="Time">101 ms</td><td data-h="Energy">4.28 mJ</td></tr>
+        <tr class="own"><th scope="row">TS-GC-EWD</th><td data-h="Processor">To be chosen</td><td data-h="Time">Not measured</td><td data-h="Energy">Not measured</td></tr>
+      </tbody></table></div>
+    <p class="small" style="margin-top:1rem">Tasks, numbers of electrodes and accuracy differ between these studies, so the rows are not a ranking. For TS-GC-EWD, the open question is how much time, memory and energy a processor needs to apply the stored filters and keep the record of the band choices. <a href="software.html#embedded">See the proposed design</a></p>
   </div>
 </section>
 
 <section class="s-data" id="precision">
   <div class="wrap">
-    <div class="open"><h2>Decisions hold at 16 bits</h2><div><p class="lead">Small processors store numbers with fewer bits. We repeated the decisions of all 94 people with rounded values. At 16 bits, 13,542 of 13,553 decisions stayed the same.</p></div></div>
+    <div class="open"><h2>What changed when we rounded values to 16 bits</h2><div><p class="lead">We rounded selected values to 16 bits for the 94 participants. Filtering and final scoring still used floating point. The decoder gave the same answer in 13,542 of 13,553 decisions (99.92%).</p></div></div>
     <figure><div class="chart" data-chart="bits" role="img" aria-label="Decision agreement and balanced accuracy by precision. 64 bits: 100 and 62.19 percent. 16 bits: 99.92 and 62.23. 12 bits: 99.54 and 62.33. 10 bits: 98.10 and 62.22. 8 bits: 91.61 and 62.21. 6 bits: 72.14 and 58.97."></div><figcaption>At 8 bits the average accuracy changed by only 0.02 percentage points although 8.4% of individual decisions differ. At 6 bits both measures fall.</figcaption></figure>
     <details><summary>What was simulated</summary><div><p>Set-up ran in full precision. The samples, filter values, filtered signals, electrode weights, features and decoder weights were rounded. The filtering itself, the rescaling, the variance, the logarithm, the standardisation and the final score were calculated with floating-point numbers. The simulation does not copy a chip bit by bit. Version 1.1, first repeat of five folds. Additional work, not part of the article. Source: low_precision_per_participant.csv</p></div></details>
   </div>
@@ -106,7 +125,7 @@
       <div><h2>Next</h2><ul><li><a href="future.html">Proposed programme</a></li><li><a href="collaborate.html">Work with us</a></li><li><a href="media.html">For the media</a></li></ul></div>
       <div><h2>Help</h2><ul><li><a href="questions.html">Questions</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="resources.html">Resources</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="accessibility.html#privacy">Privacy</a></li></ul></div>
     </div>
-    <div class="legal"><p>This research was funded by The Royal Society (UK) through the International Exchanges 2024 Cost Share Programme (NSFC), under award IEC\NSFC\242277, supporting collaborative work between the University of Essex and Lanzhou Jiaotong University. The views on this site are those of the project team.</p><p>The study is a secondary analysis of public, de-identified recordings. The software is research software. It is not a medical device and must not be used for diagnosis or to control equipment.</p><p>AI tools helped to write and check parts of the code and this site. The site uses no cookies and no tracking. Software: MIT licence. The browser tools use version 1.1, and the results of the article were made with version 1.0. </p></div>
+    <div class="legal"><p>This research was funded by The Royal Society (UK) through the International Exchanges 2024 Cost Share Programme (NSFC), under award IEC\NSFC\242277, supporting collaborative work between the University of Essex and Lanzhou Jiaotong University. The views on this site are those of the project team.</p></div>
   </div>
 </footer>
 <noscript><p class="wrap">The charts and interactive tools need JavaScript. The figures of the study are shown as images on the <a href="resources.html#figures">resources page</a>.</p></noscript>

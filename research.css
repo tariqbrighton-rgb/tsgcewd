@@ -6,13 +6,43 @@ h1,h2,h3{text-wrap:balance}
 .hero .actions .btn{white-space:normal;text-align:center}
 .hero .fault .msg{min-height:2.9em}
 .scope-note{margin:1.6rem 0 0;padding:.3rem 0 .3rem 1.1rem;border-left:3px solid var(--blue);max-width:75ch}
+.scope-note+p{margin-top:1.5rem}
 .timing-key,.download-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem 2rem;margin-top:2rem}
 .timing-key>div,.download-grid>div{border-top:1px solid var(--ink3);padding-top:1rem;display:flex;flex-direction:column;align-items:flex-start}
 .timing-key p,.download-grid p{margin:.55rem 0 .8rem;color:var(--ink2)}
 .download-grid a{margin-top:auto;display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 #engineering-summary .lead{margin-top:1.25rem}
+#engineering-summary .chart{margin-top:1.1rem}
+.brand b{color:var(--ink)}
+@media(max-width:46em){#top.hero .actions{width:100%}#top.hero .actions .btn{flex:1 1 8rem;padding:.7rem .5rem}}
 #engineering-summary .actions{margin-top:1.4rem}
 #downloads .scope-note{max-width:95ch}
 #evidence td{overflow-wrap:anywhere}
 @media(max-width:58em){.timing-key,.download-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:40em){.timing-key,.download-grid{grid-template-columns:1fr;gap:1.1rem}.hero .lead{font-size:1.1rem}.hero .actions{gap:.6rem}.hero .actions .btn{font-size:1rem;flex:1 1 8.3rem;padding:.7rem .5rem}.hero h1{font-size:clamp(2.05rem,8vw,2.7rem)}.hero .fault .msg{min-height:0}}
+
+/* Align the reading column with the chart grid while retaining a readable line length. */
+#countries>.wrap,#funding>.wrap,#access>.wrap,#tested>.wrap,#engineering-summary>.wrap,#question>.wrap,#risks>.wrap,#award>.wrap,#contact>.wrap,#further>.wrap,#further+.s-read>.wrap,#contribution>.wrap,#how>.wrap,#when>.wrap,#scope>.wrap,#publications>.wrap{max-width:var(--wide)}
+h1,h2,h3{hyphens:none;word-break:normal;overflow-wrap:normal}
+.hero h1{max-width:17ch;font-size:clamp(2.35rem,3.8vw,3.55rem);line-height:1.07}
+.hero .lead{font-size:clamp(1.12rem,1.45vw,1.32rem);line-height:1.48}
+#project .say2 h2{max-width:18ch}
+#numbers h2{max-width:34ch}
+#numbers .figs dt{min-height:2.7em}
+#numbers .figs .c{color:var(--ink2)}
+#numbers .figs .c a{display:block;margin-top:.75rem}
+#engineering-summary .wrap p{max-width:75ch}
+#downloads p small{font-size:1rem}
+#methods{scroll-margin-top:2rem}
+#methods+p{margin-top:1rem}
+#top .scope-note{font-size:1.06rem;color:var(--ink2)}
+.bleed .say2 h1{font-size:clamp(2.25rem,3.5vw,3.6rem)}
+.bleed .say2 h2{font-size:clamp(2rem,3.1vw,3.2rem)}
+@media(max-width:65em){.figs.f4{grid-template-columns:repeat(2,minmax(0,1fr))}.figs.f4>div:nth-child(2n+1){padding-left:0;border:0}}
+@media(max-width:46em){.hero h1{font-size:clamp(2rem,7.7vw,2.65rem);max-width:24ch}.hero .lead{order:2;margin:.2rem 0 1.25rem}.hero .fault{order:3}.hero .actions{order:4}.hero .cred{order:5}.hero .actions .btn{flex:1 1 10rem}.bleed .say2 h1{font-size:clamp(2rem,7vw,2.6rem)}.figs.f4{grid-template-columns:1fr}.figs.f4>div:nth-child(n){padding:1.2rem 0;border:0;border-top:1px solid var(--line)}#numbers .figs dt{min-height:0}.hero .actions{margin:1rem 0 0}}
+
+#numbers .figs .c{flex:1}
+#numbers .figs .c a{margin-top:auto;padding-top:.85rem}
+#numbers .figs .c{display:block;position:relative;padding-bottom:2.9rem}
+#numbers .figs .c a{position:absolute;bottom:0;left:0}
+@media(max-width:46em){#numbers .figs .c{padding:0}#numbers .figs .c a{position:static}}

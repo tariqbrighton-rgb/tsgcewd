@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://tariqbrighton-rgb.github.io/tsgcewd/assets/img/card-discovery.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TS-GC-EWD, EEG decoding you can inspect. Two spectra of recorded EEG from 28 people, with a 24 Hz artefact in orange and the corrected signal in blue.">
+<meta property="og:image:alt" content="TS-GC-EWD, fast and inspectable EEG decomposition. Two spectra of recorded EEG from 28 people, with a 24 Hz artefact in orange and the corrected signal in blue.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#071522">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -30,29 +30,30 @@
 <div class="strip"><div class="wrap"><nav aria-label="Parts of this site"><a href="index.html" aria-current="true">Research &amp; Achievements</a><a href="future.html">Innovation &amp; Future Vision</a></nav><p>University of Essex and Lanzhou Jiaotong University. Funded by the Royal Society with NSFC</p></div></div>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="index.html"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M1 27C5 27 6 9 10 9s5 14 9 14 5-20 9-20 5 24 9 24" fill="none" stroke="#f4f8fc" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2v26" stroke="#67b9ff" stroke-width="2.6"/></svg><span><b>TS-GC-EWD</b><span>EEG decoding you can inspect</span></span></a>
+    <a class="brand" href="index.html"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M1 27C5 27 6 9 10 9s5 14 9 14 5-20 9-20 5 24 9 24" fill="none" stroke="#f4f8fc" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2v26" stroke="#67b9ff" stroke-width="2.6"/></svg><span><b>TS-GC-EWD</b><span>Inspectable EEG decomposition</span></span></a>
     <button class="btn menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main"><ul><li><a href="index.html">Overview</a></li><li><a href="discoveries.html" aria-current="page">Discovery</a></li><li><a href="technology.html">Technology</a></li><li><a href="performance.html">Evidence</a></li><li><a href="software.html">Software</a></li><li><a href="team.html">Team</a></li></ul><ul class="side2"><li><a href="resources.html">Resources</a></li><li><a class="btn" href="collaborate.html">Work with us</a></li></ul></nav>
   </div>
 </header>
-<nav class="sub" aria-label="On this page"><div class="wrap"><a href="#investigation">Investigation</a><a href="#before-after">Before and after</a><a href="#scope">Scope</a><a href="#exercise">Test yourself</a><a href="#calculator">Your sampling rates</a><a href="#further">Further findings</a></div></nav>
+<nav class="sub" aria-label="On this page"><div class="wrap"><a href="#investigation">Investigation</a><a href="#before-after">Before and after</a><a href="#scope">Why it matters</a><a href="#exercise">Test yourself</a><a href="#calculator">Your sampling rates</a><a href="#further">How the bands relate to movement and new recordings</a></div></nav>
 <main id="main">
 <section class="s-read" id="top">
   <div class="wrap">
     <h1>The 24 Hz peak that accuracy missed</h1>
-    <p class="lead">In the released EEG data, TS-GC-EWD ranked a frequency near 24 Hz first for 20 of 25 participants. An independent spectral analysis found the largest peak in the 13–30 Hz range at exactly 24 Hz for 22 of the 25. We returned to the raw recordings to find out why.</p><p class="scope-note">The first figure below refers to the 25 participants in the released epochs. The other three compare two processing orders using all 28 raw recordings.</p>
+    <p class="lead">In the released EEG data, TS-GC-EWD ranked a frequency near 24 Hz first for 20 of 25 participants. An independent spectral analysis found the largest peak in the 13–30 Hz range at 24 Hz for 22 of the 25 (measured in 0.25 Hz steps). We returned to the raw recordings to find out why.</p><p class="scope-note">The first figure below refers to the 25 participants in the released epochs. The other three compare two processing orders using all 28 raw recordings.</p>
     <dl class="facts" style="margin-top:2.4rem">
       <div><dt>20 of 25</dt><dd>participants with the top candidate near 24 Hz</dd></div>
       <div><dt>12.6 to 1.6 dB</dt><dd>mean excess power at 24 Hz, before and after correction</dd></div>
       <div><dt>89.4 to 26.4%</dt><dd>of folds that needed the default rule</dd></div>
       <div><dt>+2.3 points</dt><dd>of balanced accuracy, from 63.1% to 65.4%</dd></div>
     </dl>
+    <p class="scope-note">Two members of our team co-authored the <a href="https://doi.org/10.1038/s41597-025-06147-6">paper describing this dataset</a>. The original raw recordings allowed us to test the effect of conversion.</p>
   </div>
 </section>
 
 <section class="s-data" id="investigation">
   <div class="wrap">
-    <div class="open"><h2>Tracing the source of the peak</h2><div><p class="lead">The software recorded each time it had to fall back on a default rule. That gave us a clue. We tested the suspected cause by changing the processing order ourselves.</p></div></div>
+    <div class="open"><h2>Tracing the source of the peak</h2><div><p class="lead">The software logged each use of its default rule. Frequent use prompted us to inspect the spectrum and repeat the conversion in a different order.</p></div></div>
     <ol class="stage5" id="case">
       <li>
         <div><h3><small></small>The scores looked normal</h3><p>We tested the method on a public dataset recorded in China. People imagined moving the left or the right hand. Accuracy was similar to that of most other methods.</p><p class="small">The default rule sets the bands when fewer than two peaks pass the test. A fold is one round of training and testing.</p></div>
@@ -63,7 +64,7 @@
         <figure><p class="msg">One dataset stood out.</p><div class="chart" data-chart="cohortfb" role="img" aria-label="Share of folds with a default partition: China 75.3 percent, Netherlands 18.2, Germany 11.2, Austria 10.9."></div><figcaption>Share of folds with the default rule, files as released by the providers.</figcaption></figure>
       </li>
       <li>
-        <div><h3><small></small>One frequency repeated across people</h3><p>In 20 of 25 people, a narrow peak at 24 Hz ranked above every other candidate. In the other datasets this occurred in none of 69. Brain rhythms differ from person to person. A peak at the same frequency across people prompted us to check the recording equipment and processing steps.</p><p class="small">An independent spectral analysis agreed: in 22 of the 25, the strongest peak between 13 and 30 Hz lay at exactly 24.00 Hz.</p></div>
+        <div><h3>Why the false peak ranked first</h3><p>The 24 Hz peak ranked first in 20 of 25 people here and none of the other 69. A processing error can produce a strong signal that repeats across trials and electrodes. Those are the very properties our method rewards.</p><p>Keeping the rankings let us see the pattern. A separate spectrum check found the strongest peak between 13 and 30 Hz at 24 Hz in 22 of 25 people.</p></div>
         <figure><p class="msg">The same peak, person after person. Select one to enlarge it.</p><ul class="key"><li style="--c:var(--orange)"><i></i>strongest near 24 Hz</li><li style="--c:var(--blue)"><i></i>strongest elsewhere</li></ul><div id="crowd" role="group" aria-label="The 25 people of the dataset"></div><div id="who"><p aria-live="polite"></p><div class="chart" role="img" aria-label="Evidence curve of the selected person"></div></div></figure>
       </li>
       <li>
@@ -71,7 +72,7 @@
         <figure><p class="msg">The association was strongest at 24 Hz among the five frequencies tested.</p><div class="chart" data-chart="origin" role="img" aria-label="Rank correlation between the constant voltage of the raw recording and the signal at five frequencies, one dot for each of 25 people. Near zero at 20, 22, 26 and 28 hertz, median 0.77 at 24 hertz."></div><figcaption>One dot per person, 25 people. The bar is the median, 0.77 at 24 Hz. In two people the relation was weak.</figcaption></figure>
       </li>
       <li>
-        <div><h3><small></small>Changing the order reduced the peak</h3><p>We returned to the raw recordings of all 28 people and processed them twice. Only the order of two steps differed. The use of the default rule fell from 89.4% to 26.4% of folds, and balanced accuracy rose from 63.1% to 65.4%.</p><p class="small">The use of the rule fell in 24 people, stayed the same in one and rose in three. CSP also improved, from 65.6% to 67.6%, and remained more accurate. The improvement was therefore shared by both methods.</p></div>
+        <div><h3><small></small>Changing the order reduced the peak</h3><p>We returned to the raw recordings of all 28 people and processed them twice. Only the order of two steps differed. The use of the default rule fell from 89.4% to 26.4% of folds, and balanced accuracy rose from 63.1% to 65.4%.</p><p class="small">The use of the rule fell in 24 people, stayed the same in one and rose in three. The correction helped other methods too. Adapted MEWT rose from 63.1% to 66.3% and CSP from 65.6% to 67.6%. Every method that we ran on both versions had a higher average after correction. For two of them, filter-bank CSP and the power-based split, the gain was not statistically clear.</p></div>
         <div>
           <h4>As released</h4><ol class="chain" style="margin:.5rem 0 1.8rem"><li><b>Raw EEG</b>1000 Hz</li><li class="bad"><b>Resample</b>to 512 Hz</li><li><b>Remove offset</b>and filter</li><li class="bad"><b>Result</b>24 Hz copy remains</li></ol>
           <h4>Corrected</h4><ol class="chain" style="margin:.5rem 0 0"><li><b>Raw EEG</b>1000 Hz</li><li class="good"><b>Remove offset</b>and filter</li><li><b>Resample</b>to 512 Hz</li><li class="good"><b>Result</b>copy almost absent</li></ol>
@@ -103,17 +104,21 @@
 
 <section class="s-read" id="scope">
   <div class="wrap">
-    <h2>Scope of the finding</h2>
-    <div class="scopebox" style="margin-top:1.4rem"><p>One public dataset, 28 people. The remaining use of the default rule has not been explained; equipment, task timing and participants also differ. Detection of other artefacts is the subject of the <a href="future.html#programme">proposed programme</a>.</p></div>
-    <h3 style="margin-top:2.4rem">Why it matters to other researchers</h3>
-    <p>Resampling is routine, and many amplifiers record a constant offset. A decoder that states what it used, and when its evidence was too weak, gives a reason to look and a place to start.</p>
+    <h2>Why this finding matters</h2>
+    <div class="scopebox" style="margin-top:1.4rem"><p>The order of two processing steps had put a false rhythm into a public dataset, and accuracy scores did not show it. Any model trained on those files could have learned from it. We found the cause, corrected it for all 28 people and saw the average accuracy rise for every method that we ran on both versions. Finding other kinds of fault is the aim of the <a href="future.html#programme">proposed programme</a>.</p></div>
+    <h3 style="margin-top:2.4rem">What other researchers can use</h3>
+    <p>This case led us to build a <a href="check.html">tool that looks for such peaks</a> before a decoder is trained. <a href="check.html#tested">See how it performed on these recordings</a>.</p>
+    <p>The record prompted the investigation. Reprocessing the same recordings tested the cause.</p>
+    <p>We then compared the record with a routine search for narrow peaks, using the same trials and without giving either the original sampling rate. Our default-rule record flagged 25 of the 28 recordings with the artefact, and the record of adapted MEWT flagged none. The narrow-peak search flagged all 28. After correction they flagged 6, 0 and 4. The two checks work best together: one raises the alarm, the other shows how it affected the bands. Our <a href="check.html">Inspector</a> reports both.</p>
+    <p>Earlier work describes filtering artefacts and the importance of removing an offset before resampling. See <a href="https://doi.org/10.1016/j.jneumeth.2014.08.002">Widmann and colleagues on EEG filters</a> and the <a href="https://sccn.ucsd.edu/pipermail/eeglablist/2019/014022.html">EEGLAB discussion of resampling</a>. Our contribution was to trace this peak in these recordings and measure what changed after correction.</p>
     <details><summary>Conditions and limits</summary><div><ul>
-      <li>28 participants, 2,260 trials, 10 repeats of 5 folds, seven electrodes, automatic number of bands, version 1.0. Gain 2.3 points (95% interval 0.2 to 4.5). CSP gained 1.9 points (0.7 to 3.2), from 65.6% to 67.6%.</li>
+      <li>28 participants, 2,260 trials, 10 repeats of 5 folds, seven electrodes, automatic number of bands, version 1.0. Gain 2.3 points (95% interval 0.2 to 4.5). CSP gained 1.9 points (0.7 to 3.2). The gain uses unrounded values.</li>
       <li>The 89.4% is higher than the 75.3% above because these are the raw recordings of all 28 people, without the providers’ later cleaning. The two analyses are reported separately.</li>
       <li>The gain was measured on this dataset only.</li>
+      <li>The comparison of checks is additional and is not in the article. In 69 people from the other three datasets, the narrow-peak search flagged 3 and the default-rule record 12. A line-noise rule modelled on zapline-plus flagged 27 of 28 before correction, 12 after it and 13 of the 69. The <a href="check.html#tested">Inspector results</a> differ slightly because they used continuous recordings and the original sampling rate.</li>
       <li>After correction the default was still more frequent than in the other datasets. The remaining difference is unexplained. Equipment, task timing and participants also differ.</li>
       <li>This case concerns one kind of artefact. Detection of other kinds is the aim of our proposed research.</li>
-      <li>Two members of our team are also authors of the paper that describes this dataset. The fault is in the converted files. The raw recordings are not affected, and they made this analysis possible.</li>
+      
     </ul></div></details>
   </div>
 </section>
@@ -140,7 +145,7 @@
 
 <section class="s-read" id="further">
   <div class="wrap" style="max-width:var(--wide)">
-    <h2>Further findings</h2>
+    <h2>How the bands relate to movement and new recordings</h2>
     <p class="lead" style="margin-top:1.2rem">Explore the movement response, the contribution of each band and performance on new recordings.</p>
     <details class="fold" id="physiology"><summary>Is the movement response preserved?<span>The mean beta lateralisation contrast changed by at most 0.02 dB in the reported comparison.</span></summary><div><div class="two wideright">
       <div><p>Imagining a right-hand movement can weaken the 13–30 Hz rhythm more over the left side of the head than over the right. We measured this difference in the original recording and again inside the band the method had assigned to it.</p><p>Simple splits that leave this rhythm in one piece also preserve it. This is a test the method passes, not an advantage over them.</p>
@@ -173,7 +178,7 @@
       <div><h2>Next</h2><ul><li><a href="future.html">Proposed programme</a></li><li><a href="collaborate.html">Work with us</a></li><li><a href="media.html">For the media</a></li></ul></div>
       <div><h2>Help</h2><ul><li><a href="questions.html">Questions</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="resources.html">Resources</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="accessibility.html#privacy">Privacy</a></li></ul></div>
     </div>
-    <div class="legal"><p>This research was funded by The Royal Society (UK) through the International Exchanges 2024 Cost Share Programme (NSFC), under award IEC\NSFC\242277, supporting collaborative work between the University of Essex and Lanzhou Jiaotong University. The views on this site are those of the project team.</p><p>The study is a secondary analysis of public, de-identified recordings. The software is research software. It is not a medical device and must not be used for diagnosis or to control equipment.</p><p>AI tools helped to write and check parts of the code and this site. The site uses no cookies and no tracking. Software: MIT licence. The browser tools use version 1.1, and the results of the article were made with version 1.0. </p></div>
+    <div class="legal"><p>This research was funded by The Royal Society (UK) through the International Exchanges 2024 Cost Share Programme (NSFC), under award IEC\NSFC\242277, supporting collaborative work between the University of Essex and Lanzhou Jiaotong University. The views on this site are those of the project team.</p></div>
   </div>
 </footer>
 <noscript><p class="wrap">The charts and interactive tools need JavaScript. The figures of the study are shown as images on the <a href="resources.html#figures">resources page</a>.</p></noscript>

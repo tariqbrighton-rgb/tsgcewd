@@ -1,5 +1,10 @@
-participants,metric,unit,resampled_first,offset_removed_first
-28,Mean excess power at 24 Hz,dB,12.6,1.6
-28,Folds using default,%,89.4,26.4
-28,TS-GC-EWD automatic balanced accuracy,%,63.1,65.4
-28,CSP balanced accuracy,%,65.6,67.6
+participants,metric,unit,resampled_first,offset_removed_first,mean_change,change_95_low,change_95_high
+28,Mean excess power at 24 Hz,dB,12.6,1.6,,,
+28,Folds using default,%,89.4,26.4,,,
+28,TS-GC-EWD automatic balanced accuracy,%,63.1,65.4,2.3,0.2,4.5
+28,Adapted MEWT balanced accuracy,%,63.1,66.3,3.2,0.7,5.7
+28,CSP balanced accuracy,%,65.6,67.6,1.9,0.7,3.2
+28,Power-quantile split balanced accuracy,%,64.7,66.8,2.1,-0.2,4.5
+28,Fixed 13 Hz split balanced accuracy,%,64.3,65.9,1.6,0.7,2.5
+28,Fixed 18 Hz split balanced accuracy,%,62.9,64.3,1.4,0.4,2.4
+28,Filter-bank CSP balanced accuracy,%,64.7,65.2,0.5,-0.3,1.3

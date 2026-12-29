@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Questions and answers, TS-GC-EWD, University of Essex</title>
-<meta name="description" content="Is it more accurate than other methods? Can it find every artefact? Does the decoder read thoughts? Eight short and honest answers about TS-GC-EWD.">
+<meta name="description" content="How accurate is it? Can it find every artefact? Does the decoder read thoughts? Nine short answers about TS-GC-EWD.">
 <meta name="author" content="Muhammad Tariq Sadiq, University of Essex">
 <link rel="canonical" href="https://tariqbrighton-rgb.github.io/tsgcewd/questions.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TS-GC-EWD">
 <meta property="og:title" content="Questions and answers, TS-GC-EWD, University of Essex">
-<meta property="og:description" content="Is it more accurate than other methods? Can it find every artefact? Does the decoder read thoughts? Eight short and honest answers about TS-GC-EWD.">
+<meta property="og:description" content="How accurate is it? Can it find every artefact? Does the decoder read thoughts? Nine short answers about TS-GC-EWD.">
 <meta property="og:url" content="https://tariqbrighton-rgb.github.io/tsgcewd/questions.html">
 <meta property="og:image" content="https://tariqbrighton-rgb.github.io/tsgcewd/assets/img/card-discovery.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TS-GC-EWD, EEG decoding you can inspect. Two spectra of recorded EEG from 28 people, with a 24 Hz artefact in orange and the corrected signal in blue.">
+<meta property="og:image:alt" content="TS-GC-EWD, fast and inspectable EEG decomposition. Two spectra of recorded EEG from 28 people, with a 24 Hz artefact in orange and the corrected signal in blue.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#071522">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -30,7 +30,7 @@
 <div class="strip"><div class="wrap"><nav aria-label="Parts of this site"><a href="index.html" aria-current="true">Research &amp; Achievements</a><a href="future.html">Innovation &amp; Future Vision</a></nav><p>University of Essex and Lanzhou Jiaotong University. Funded by the Royal Society with NSFC</p></div></div>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="index.html"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M1 27C5 27 6 9 10 9s5 14 9 14 5-20 9-20 5 24 9 24" fill="none" stroke="#f4f8fc" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2v26" stroke="#67b9ff" stroke-width="2.6"/></svg><span><b>TS-GC-EWD</b><span>EEG decoding you can inspect</span></span></a>
+    <a class="brand" href="index.html"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M1 27C5 27 6 9 10 9s5 14 9 14 5-20 9-20 5 24 9 24" fill="none" stroke="#f4f8fc" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2v26" stroke="#67b9ff" stroke-width="2.6"/></svg><span><b>TS-GC-EWD</b><span>Inspectable EEG decomposition</span></span></a>
     <button class="btn menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main"><ul><li><a href="index.html">Overview</a></li><li><a href="discoveries.html">Discovery</a></li><li><a href="technology.html">Technology</a></li><li><a href="performance.html">Evidence</a></li><li><a href="software.html">Software</a></li><li><a href="team.html">Team</a></li></ul><ul class="side2"><li><a href="resources.html" aria-current="true">Resources</a></li><li><a class="btn" href="collaborate.html">Work with us</a></li></ul></nav>
   </div>
@@ -40,13 +40,14 @@
   <div class="wrap">
     <h1>Questions and answers</h1>
     <div class="rows" style="margin-top:2rem">
-      <div><h2 style="font-size:1.4rem">Is it more accurate than other methods?</h2><p style="margin-top:.5rem">In the matched 94-person benchmark, balanced accuracy was 62.2% for TS-GC-EWD, 56.2% for MVMD and 63.7% for CSP. The advantage over MVMD was 6.0 percentage points. <a href="performance.html#eeg">All comparisons</a></p></div>
-      <div><h2 style="font-size:1.4rem">What does the method reveal?</h2><p style="margin-top:.5rem">Because you can inspect it. It shows which frequency bands a decoder rests on, and whether the data or a default rule set them. That record led to a fault that accuracy had not shown. <a href="performance.html#when">When to use it</a></p></div>
-      <div><h2 style="font-size:1.4rem">Can it find every artefact?</h2><p style="margin-top:.5rem">No. It exposed one kind of artefact in one dataset. In a first scan of other data it missed most recordings with a different pattern. Detection of other kinds is proposed research. <a href="future.html#programme">Programme</a></p></div>
+      <div><h2 style="font-size:1.4rem">How accurate is it?</h2><p style="margin-top:.5rem">In the matched 94-person benchmark, balanced accuracy was 62.2%, 6.0 percentage points above MVMD with the same features and classifier. The Evidence page lists every method we tested, CSP included. <a href="performance.html#eeg">Full benchmark</a></p></div>
+      <div><h2 style="font-size:1.4rem">How fast is it?</h2><p style="margin-top:.5rem">It needed 0.156 s to learn from 40 simulated trials and split a new one. The MVMD search we tested needed 11.058 s for the new trial alone, 71 times as long, and MEMD 20.677 s. <a href="performance.html#speed">What each time includes</a></p></div>
+      <div><h2 style="font-size:1.4rem">What does the method reveal?</h2><p style="margin-top:.5rem">It shows which frequency bands the decoder used and when a default rule set them. That record led us to the false 24 Hz peak. <a href="performance.html#when">When to use it</a></p></div>
+      <div><h2 style="font-size:1.4rem">Can it find every artefact?</h2><p style="margin-top:.5rem">No. In an <a href="future.html#scan">unpublished preliminary check</a>, it missed most recordings with a different pattern. We have yet to test how well it detects other faults. <a href="future.html#programme">Programme</a></p></div>
       <div><h2 style="font-size:1.4rem">Did the method repair the data by itself?</h2><p style="margin-top:.5rem">No. Its record showed us where to look. We then went back to the raw recordings and changed the order of two processing steps by hand. <a href="discoveries.html">The investigation</a></p></div>
       <div><h2 style="font-size:1.4rem">Does the decoder read thoughts?</h2><p style="margin-top:.5rem">No. It tells apart two instructed tasks, such as imagining the left or the right fist, and it is told when each attempt starts. The average was 62.7% in 109 people, where 50% is chance. <a href="live.html#tested">Test results</a></p></div>
       <div><h2 style="font-size:1.4rem">Has it been tested with patients or live users?</h2><p style="margin-top:.5rem">No. All tests used recordings. It is research software and not a medical device. Clinical benefit has not been tested. <a href="performance.html#scope">Scope of validation</a></p></div>
-      <div><h2 style="font-size:1.4rem">What happens to my recording?</h2><p style="margin-top:.5rem">It stays on your device. The browser tools read the file and analyse it there. The tools process recordings locally without uploading them. <a href="accessibility.html#privacy">Privacy</a></p></div>
+      <div><h2 style="font-size:1.4rem">What happens to my recording?</h2><p style="margin-top:.5rem">The tools read and analyse your file on your device without uploading it. <a href="accessibility.html#privacy">Privacy</a></p></div>
       <div><h2 style="font-size:1.4rem">Is there a chip or a wearable device?</h2><p style="margin-top:.5rem">Not yet. We counted the computing work and simulated 16-bit numbers. No hardware has been built or measured. <a href="software.html#embedded">Proposed architecture</a></p></div>
     </div>
     <p style="margin-top:1.8rem">Another question? <a href="mailto:m.t.sadiq@essex.ac.uk?subject=Question%20about%20TS-GC-EWD">Ask Dr Sadiq</a></p>
@@ -62,7 +63,7 @@
       <div><h2>Next</h2><ul><li><a href="future.html">Proposed programme</a></li><li><a href="collaborate.html">Work with us</a></li><li><a href="media.html">For the media</a></li></ul></div>
       <div><h2>Help</h2><ul><li><a href="questions.html">Questions</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="resources.html">Resources</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="accessibility.html#privacy">Privacy</a></li></ul></div>
     </div>
-    <div class="legal"><p>This research was funded by The Royal Society (UK) through the International Exchanges 2024 Cost Share Programme (NSFC), under award IEC\NSFC\242277, supporting collaborative work between the University of Essex and Lanzhou Jiaotong University. The views on this site are those of the project team.</p><p>The study is a secondary analysis of public, de-identified recordings. The software is research software. It is not a medical device and must not be used for diagnosis or to control equipment.</p><p>AI tools helped to write and check parts of the code and this site. The site uses no cookies and no tracking. Software: MIT licence. The browser tools use version 1.1, and the results of the article were made with version 1.0. </p></div>
+    <div class="legal"><p>This research was funded by The Royal Society (UK) through the International Exchanges 2024 Cost Share Programme (NSFC), under award IEC\NSFC\242277, supporting collaborative work between the University of Essex and Lanzhou Jiaotong University. The views on this site are those of the project team.</p></div>
   </div>
 </footer>
 <noscript><p class="wrap">The charts and interactive tools need JavaScript. The figures of the study are shown as images on the <a href="resources.html#figures">resources page</a>.</p></noscript>

@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://tariqbrighton-rgb.github.io/tsgcewd/assets/img/card-people.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TS-GC-EWD, EEG decoding you can inspect. A person in an EEG cap during a recording at Lanzhou Jiaotong University.">
+<meta property="og:image:alt" content="TS-GC-EWD, fast and inspectable EEG decomposition. A person in an EEG cap during a recording at Lanzhou Jiaotong University.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#071522">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -30,7 +30,7 @@
 <div class="strip"><div class="wrap"><nav aria-label="Parts of this site"><a href="index.html" aria-current="true">Research &amp; Achievements</a><a href="future.html">Innovation &amp; Future Vision</a></nav><p>University of Essex and Lanzhou Jiaotong University. Funded by the Royal Society with NSFC</p></div></div>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="index.html"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M1 27C5 27 6 9 10 9s5 14 9 14 5-20 9-20 5 24 9 24" fill="none" stroke="#f4f8fc" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2v26" stroke="#67b9ff" stroke-width="2.6"/></svg><span><b>TS-GC-EWD</b><span>EEG decoding you can inspect</span></span></a>
+    <a class="brand" href="index.html"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M1 27C5 27 6 9 10 9s5 14 9 14 5-20 9-20 5 24 9 24" fill="none" stroke="#f4f8fc" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2v26" stroke="#67b9ff" stroke-width="2.6"/></svg><span><b>TS-GC-EWD</b><span>Inspectable EEG decomposition</span></span></a>
     <button class="btn menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main"><ul><li><a href="index.html">Overview</a></li><li><a href="discoveries.html">Discovery</a></li><li><a href="technology.html">Technology</a></li><li><a href="performance.html">Evidence</a></li><li><a href="software.html">Software</a></li><li><a href="team.html">Team</a></li></ul><ul class="side2"><li><a href="resources.html" aria-current="true">Resources</a></li><li><a class="btn" href="collaborate.html">Work with us</a></li></ul></nav>
   </div>
@@ -40,27 +40,23 @@
   <div class="wrap">
     <h1>For the media</h1>
     <h2 style="margin-top:2.2rem">In fifty words</h2>
-    <p class="lead" id="short-text" style="margin-top:1rem">Researchers at the University of Essex and Lanzhou Jiaotong University traced a false rhythm in brain recordings to a processing error. Their software records how it selects frequencies to decode imagined movements. That record revealed a problem that accuracy scores alone had missed, helping researchers check signals before interpreting results.</p>
+    <p class="lead" id="short-text" style="margin-top:1rem">Researchers at the University of Essex and Lanzhou Jiaotong University have developed a fast way to split brain signals into frequency bands and record how each band was chosen. The record helped them trace a false brain rhythm in public recordings to a file-processing error that accuracy scores had missed.</p>
     <p><button class="btn" type="button" data-copy="short-text">Copy this text</button> <span class="small" id="copied" role="status"></span></p>
   </div>
 </section>
 
 <section class="s-data" id="facts">
   <div class="wrap">
-    <h2 style="margin-bottom:1.6rem">Facts to check before you print</h2>
+    <h2 style="margin-bottom:1.6rem">What the research showed</h2>
     <div class="choose">
-      <div><h3>What is true</h3><ul>
+      <div><h3>The main results</h3><ul>
+        <li>On new simulated signals, the method found the right number of frequency bands in 73 of 80 runs, against 53 for adapted MEWT, 42 for the MVMD search and 10 for MEMD. In the first evaluation it was right in 78 of 80.</li>
         <li>In 20 of 25 participants, the method ranked a peak near 24 Hz first. The team traced it to the order of two processing steps.</li>
         <li>The correction was made by hand, from the raw recordings of 28 people.</li>
         <li>Reprocessing raised balanced accuracy from 63.1% to 65.4% in those 28 recordings, a gain of 2.3 percentage points.</li>
-        <li>In the separate 94-person benchmark, CSP led TS-GC-EWD by 1.5 percentage points in balanced accuracy.</li>
+        <li>In the separate 94-person benchmark, balanced accuracy was 62.2%, 6.0 percentage points above matched MVMD. <a href="performance.html#eeg">Full benchmark</a></li>
         <li>A <a href="resources.html#publications">preprint of the first version</a> is public. It has not been peer reviewed. The revised article has not been published yet.</li></ul></div>
-      <div><h3>What would be wrong</h3><ul>
-        <li>That the software reads thoughts.</li>
-        <li>That it finds every fault in EEG data.</li>
-        <li>That it has been tested with patients, or is a medical device.</li>
-        <li>That a chip or a headset has been built.</li>
-        <li>That differences between datasets are due to culture or nationality.</li></ul></div>
+      <div><h3>Scope of the study</h3><p>The decoder distinguishes instructed imagined movements in recorded EEG. The investigation concerned one processing fault. Differences between datasets cannot be attributed to culture or nationality.</p><p>Hardware, live use and clinical benefit remain untested.</p></div>
     </div>
   </div>
 </section>
@@ -93,7 +89,7 @@
       <div><h2>Next</h2><ul><li><a href="future.html">Proposed programme</a></li><li><a href="collaborate.html">Work with us</a></li><li><a href="media.html">For the media</a></li></ul></div>
       <div><h2>Help</h2><ul><li><a href="questions.html">Questions</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="resources.html">Resources</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="accessibility.html#privacy">Privacy</a></li></ul></div>
     </div>
-    <div class="legal"><p>This research was funded by The Royal Society (UK) through the International Exchanges 2024 Cost Share Programme (NSFC), under award IEC\NSFC\242277, supporting collaborative work between the University of Essex and Lanzhou Jiaotong University. The views on this site are those of the project team.</p><p>The study is a secondary analysis of public, de-identified recordings. The software is research software. It is not a medical device and must not be used for diagnosis or to control equipment.</p><p>AI tools helped to write and check parts of the code and this site. The site uses no cookies and no tracking. Software: MIT licence. The browser tools use version 1.1, and the results of the article were made with version 1.0. </p></div>
+    <div class="legal"><p>This research was funded by The Royal Society (UK) through the International Exchanges 2024 Cost Share Programme (NSFC), under award IEC\NSFC\242277, supporting collaborative work between the University of Essex and Lanzhou Jiaotong University. The views on this site are those of the project team.</p></div>
   </div>
 </footer>
 <noscript><p class="wrap">The charts and interactive tools need JavaScript. The figures of the study are shown as images on the <a href="resources.html#figures">resources page</a>.</p></noscript>

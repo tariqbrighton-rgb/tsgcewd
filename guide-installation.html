@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://tariqbrighton-rgb.github.io/tsgcewd/assets/img/card-software.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TS-GC-EWD, EEG decoding you can inspect. The browser decoder replaying a public EEG recording, with its decision and the origin of its frequency bands.">
+<meta property="og:image:alt" content="TS-GC-EWD, fast and inspectable EEG decomposition. The browser decoder replaying a public EEG recording, with its decision and the origin of its frequency bands.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#071522">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -30,7 +30,7 @@
 <div class="strip"><div class="wrap"><nav aria-label="Parts of this site"><a href="index.html" aria-current="true">Research &amp; Achievements</a><a href="future.html">Innovation &amp; Future Vision</a></nav><p>University of Essex and Lanzhou Jiaotong University. Funded by the Royal Society with NSFC</p></div></div>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="index.html"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M1 27C5 27 6 9 10 9s5 14 9 14 5-20 9-20 5 24 9 24" fill="none" stroke="#f4f8fc" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2v26" stroke="#67b9ff" stroke-width="2.6"/></svg><span><b>TS-GC-EWD</b><span>EEG decoding you can inspect</span></span></a>
+    <a class="brand" href="index.html"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M1 27C5 27 6 9 10 9s5 14 9 14 5-20 9-20 5 24 9 24" fill="none" stroke="#f4f8fc" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2v26" stroke="#67b9ff" stroke-width="2.6"/></svg><span><b>TS-GC-EWD</b><span>Inspectable EEG decomposition</span></span></a>
     <button class="btn menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main"><ul><li><a href="index.html">Overview</a></li><li><a href="discoveries.html">Discovery</a></li><li><a href="technology.html">Technology</a></li><li><a href="performance.html">Evidence</a></li><li><a href="software.html">Software</a></li><li><a href="team.html">Team</a></li></ul><ul class="side2"><li><a href="resources.html" aria-current="true">Resources</a></li><li><a class="btn" href="collaborate.html">Work with us</a></li></ul></nav>
   </div>
@@ -40,8 +40,8 @@
 <section class="s-read" id="top">
   <div class="wrap prose">
     <h1 class="tool">Installation</h1>
-    <p class="small" style="margin-top:1rem">The code will be released with the article. Reviewers can ask for <a href="software.html#access">access</a> today.</p>
-<h2>Python environment</h2><p>Run these commands from the root of the research code package. The browser tools require no installation.</p>
+    <p class="small" style="margin-top:1rem">The <a href="software.html">browser tools</a> need no installation. The commands in these guides use the <a href="https://github.com/tariqbrighton-rgb/TS-GC-EWD">public code package</a>.</p>
+<p>To work in your browser, <a href="live.html">replay a recording</a> or <a href="check.html">check a file</a>. No installation is needed.</p><details class="fold"><summary>Installation steps for the code package</summary><div><h2>Python environment</h2><p>Run these commands from the root of the research code package. The browser tools require no installation.</p>
 <pre tabindex="0"><code>python -m venv .venv</code></pre><p>Activate the environment in Windows Command Prompt.</p><pre tabindex="0"><code>.venv\Scripts\activate</code></pre><p>On Linux or macOS, use this command instead.</p><pre tabindex="0"><code>source .venv/bin/activate</code></pre><p>Install the dependencies and run the example.</p><pre tabindex="0"><code>python -m pip install -r requirements.txt
 python examples/demo.py</code></pre>
 <p>To import the package from your own scripts, add the folder <code>python</code> to the Python path.</p>
@@ -51,7 +51,7 @@ python examples/demo.py</code></pre>
 <h2>Tell the scripts where the data are</h2>
 <p>Set one environment variable to the folder that holds the datasets (its structure is described in <a href="guide-data.html">the data guide</a>):</p>
 <pre tabindex="0"><code>setx TSGCEWD_DATA "D:\EEG"</code></pre><p>On Windows, restart MATLAB from a new session after setting the variable. On Linux or macOS, set it in the shell before starting MATLAB.</p><pre tabindex="0"><code>export TSGCEWD_DATA=/data/EEG</code></pre>
-  </div>
+</div></details>  </div>
 </section>
 </main>
 <footer>
@@ -63,7 +63,7 @@ python examples/demo.py</code></pre>
       <div><h2>Next</h2><ul><li><a href="future.html">Proposed programme</a></li><li><a href="collaborate.html">Work with us</a></li><li><a href="media.html">For the media</a></li></ul></div>
       <div><h2>Help</h2><ul><li><a href="questions.html">Questions</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="resources.html">Resources</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="accessibility.html#privacy">Privacy</a></li></ul></div>
     </div>
-    <div class="legal"><p>This research was funded by The Royal Society (UK) through the International Exchanges 2024 Cost Share Programme (NSFC), under award IEC\NSFC\242277, supporting collaborative work between the University of Essex and Lanzhou Jiaotong University. The views on this site are those of the project team.</p><p>The study is a secondary analysis of public, de-identified recordings. The software is research software. It is not a medical device and must not be used for diagnosis or to control equipment.</p><p>AI tools helped to write and check parts of the code and this site. The site uses no cookies and no tracking. Software: MIT licence. The browser tools use version 1.1, and the results of the article were made with version 1.0. </p></div>
+    <div class="legal"><p>This research was funded by The Royal Society (UK) through the International Exchanges 2024 Cost Share Programme (NSFC), under award IEC\NSFC\242277, supporting collaborative work between the University of Essex and Lanzhou Jiaotong University. The views on this site are those of the project team.</p></div>
   </div>
 </footer>
 <noscript><p class="wrap">The charts and interactive tools need JavaScript. The figures of the study are shown as images on the <a href="resources.html#figures">resources page</a>.</p></noscript>

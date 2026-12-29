@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://tariqbrighton-rgb.github.io/tsgcewd/assets/img/card-people.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TS-GC-EWD, EEG decoding you can inspect. A person in an EEG cap during a recording at Lanzhou Jiaotong University.">
+<meta property="og:image:alt" content="TS-GC-EWD, fast and inspectable EEG decomposition. A person in an EEG cap during a recording at Lanzhou Jiaotong University.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#071522">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -30,7 +30,7 @@
 <div class="strip"><div class="wrap"><nav aria-label="Parts of this site"><a href="index.html" aria-current="true">Research &amp; Achievements</a><a href="future.html">Innovation &amp; Future Vision</a></nav><p>University of Essex and Lanzhou Jiaotong University. Funded by the Royal Society with NSFC</p></div></div>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="index.html"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M1 27C5 27 6 9 10 9s5 14 9 14 5-20 9-20 5 24 9 24" fill="none" stroke="#f4f8fc" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2v26" stroke="#67b9ff" stroke-width="2.6"/></svg><span><b>TS-GC-EWD</b><span>EEG decoding you can inspect</span></span></a>
+    <a class="brand" href="index.html"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M1 27C5 27 6 9 10 9s5 14 9 14 5-20 9-20 5 24 9 24" fill="none" stroke="#f4f8fc" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2v26" stroke="#67b9ff" stroke-width="2.6"/></svg><span><b>TS-GC-EWD</b><span>Inspectable EEG decomposition</span></span></a>
     <button class="btn menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main"><ul><li><a href="index.html">Overview</a></li><li><a href="discoveries.html">Discovery</a></li><li><a href="technology.html">Technology</a></li><li><a href="performance.html">Evidence</a></li><li><a href="software.html">Software</a></li><li><a href="team.html" aria-current="page">Team</a></li></ul><ul class="side2"><li><a href="resources.html">Resources</a></li><li><a class="btn" href="collaborate.html">Work with us</a></li></ul></nav>
   </div>
@@ -40,10 +40,10 @@
 <section class="s-read" id="top">
   <div class="wrap">
     <h1>EEG research across the UK and China</h1>
-    <p class="lead">The University of Essex developed the signal analysis method. Lanzhou Jiaotong University contributed the EEG expertise and original recordings that allowed the team to trace a hidden 24 Hz artefact.</p>
-    <p>The Royal Society funded <em>Enhancing Motor Intention Decoding: A Cross-Cultural Approach</em> through its 2024 programme. The UK and Chinese teams tested the method on recordings from four countries. The study cannot isolate the effects of culture from differences in equipment, tasks and processing.</p>
+    <p class="lead">The University of Essex developed TS-GC-EWD, a fast method that splits brain signals into frequency bands. Lanzhou Jiaotong University contributed EEG expertise and the original recordings that allowed the team to trace a false 24 Hz rhythm.</p>
+    <p>The Royal Society funded <em>Enhancing Motor Intention Decoding: A Cross-Cultural Approach</em> through its 2024 programme. The UK and Chinese teams tested the method on recordings from four countries. Together they traced a false rhythm in one of these datasets to its source.</p>
     <dl class="facts" style="margin-top:2.4rem">
-      <div><dt>5 articles</dt><dd>published together in 2025 and 2026</dd></div>
+      <div><dt>73 of 80</dt><dd>new simulated runs with the right number of bands, and 78 of 80 in the first evaluation</dd></div>
       <div><dt>28 volunteers</dt><dd>recorded in Lanzhou, with the raw files made public</dd></div>
       <div><dt>94 people</dt><dd>from four public datasets in the main benchmark</dd></div>
       <div><dt>7 classifiers</dt><dd>and two neural networks compared on the same people</dd></div>
@@ -77,7 +77,7 @@
   <div class="wrap" style="max-width:var(--wide)">
     <div class="open"><h2>Who contributed what</h2></div>
     <figure><div class="chart" data-chart="collab" role="img" aria-label="The University of Essex, led by Dr Muhammad Tariq Sadiq, contributes method, software, analysis and validation. Lanzhou Jiaotong University, led by Dr Wenwen Chang, contributes brain-computer interface research, a published EEG dataset with raw files, and review. Together: one decomposition method, a benchmark on 94 people, the origin of the 24 hertz component and tested research software."></div></figure>
-    <h3 style="margin-top:clamp(40px,5vw,64px)">Published together</h3>
+    <h3 style="margin-top:clamp(40px,5vw,64px)">Project preprint and earlier joint research</h3>
     <div class="three" style="margin-top:1.4rem">
       <div><h4>The method of this project</h4><p>The first version of the TS-GC-EWD article is open to read. The revised article is not published yet. <a href="resources.html#publications">Preprint, 2026</a></p></div>
       <div><h4>The recordings</h4><p>Six kinds of hand exercise, the same 28 volunteers, raw files included. <a href="https://doi.org/10.1038/s41597-025-06147-6">Scientific Data, 2025</a></p></div>
@@ -130,7 +130,7 @@
       <div><h3 class="h4">A new method</h3><p>TS-GC-EWD divides brain signals into the same few frequency bands in every channel. It finds the number of bands and their boundaries from the training recordings. <a href="technology.html">How it works</a></p></div>
       <div><h3 class="h4">Tests on 94 people</h3><p>Four public datasets from Europe and China, and a second analysis of the raw recordings of all 28 people in the Chinese dataset. <a href="performance.html">See the evidence</a></p></div>
       <div><h3 class="h4">A hidden artefact explained</h3><p>The method pointed to a 24 Hz peak in a public dataset. The raw files showed how it had been made. <a href="discoveries.html">Read the case</a></p></div>
-      <div><h3 class="h4">A wide comparison</h3><p>Across 94 participants, TS-GC-EWD led matched MVMD by 6.0 percentage points in balanced accuracy. In simulations, mean runtime was 0.156 s per run versus 11.058 s for the MVMD search and 20.677 s for MEMD. <a href="performance.html#eeg">Compare the results</a></p></div>
+      <div><h3 class="h4">A wide comparison</h3><p>Across 94 participants, TS-GC-EWD led matched MVMD by 6.0 percentage points in balanced accuracy. On new simulated signals it found the right number of bands in 73 of 80 runs, against 53 for adapted MEWT, 42 for the MVMD search and 10 for MEMD. <a href="performance.html">Compare the results</a></p></div>
       <div><h3 class="h4">Real-time replay</h3><p>It runs in a browser on recorded EEG, opens a user’s own recording and reports every step. <a href="live.html">Try it</a> or <a href="live.html#video">watch the video</a></p></div>
       <div><h3 class="h4">Research software</h3><p>The method in MATLAB, Python and the browser, with worked examples and step-by-step documentation. <a href="software.html">Software</a></p></div>
     </div>
@@ -140,7 +140,7 @@
 <section class="s-read" id="funding">
   <div class="wrap">
     <h2>Funding</h2>
-    <p class="lead" style="margin-top:1.2rem">International Exchanges 2024 Cost Share Programme (NSFC), The Royal Society, award IEC\NSFC\242277.</p><p>2024 is the year of the funding programme. The project runs to February 2027.</p><p>The live decoder, the Signal Integrity Inspector, the comparison with neural networks and the precision study go beyond the article. See the <a href="resources.html#downloads">experimental summaries</a> for details.</p>
+    <p class="lead" style="margin-top:1.2rem">International Exchanges 2024 Cost Share Programme (NSFC), The Royal Society, award IEC\NSFC\242277.</p><p>2024 is the year of the funding programme. The project runs to February 2027.</p><p>The replay decoder, the Signal Integrity Inspector, the comparison with neural networks and the precision study go beyond the article. See the <a href="resources.html#downloads">experimental summaries</a> for details.</p>
   </div>
 </section>
 </main>
@@ -154,7 +154,7 @@
       <div><h2>Next</h2><ul><li><a href="future.html">Proposed programme</a></li><li><a href="collaborate.html">Work with us</a></li><li><a href="media.html">For the media</a></li></ul></div>
       <div><h2>Help</h2><ul><li><a href="questions.html">Questions</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="resources.html">Resources</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="accessibility.html#privacy">Privacy</a></li></ul></div>
     </div>
-    <div class="legal"><p>This research was funded by The Royal Society (UK) through the International Exchanges 2024 Cost Share Programme (NSFC), under award IEC\NSFC\242277, supporting collaborative work between the University of Essex and Lanzhou Jiaotong University. The views on this site are those of the project team.</p><p>The study is a secondary analysis of public, de-identified recordings. The software is research software. It is not a medical device and must not be used for diagnosis or to control equipment.</p><p>AI tools helped to write and check parts of the code and this site. The site uses no cookies and no tracking. Software: MIT licence. The browser tools use version 1.1, and the results of the article were made with version 1.0. </p></div>
+    <div class="legal"><p>This research was funded by The Royal Society (UK) through the International Exchanges 2024 Cost Share Programme (NSFC), under award IEC\NSFC\242277, supporting collaborative work between the University of Essex and Lanzhou Jiaotong University. The views on this site are those of the project team.</p></div>
   </div>
 </footer>
 <noscript><p class="wrap">The charts and interactive tools need JavaScript. The figures of the study are shown as images on the <a href="resources.html#figures">resources page</a>.</p></noscript>
