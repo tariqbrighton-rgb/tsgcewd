@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering and computing applications | TS-GC-EWD</title>
+<meta name="description" content="Engineering applications of inspectable signal decomposition, from instrumentation and numerical verification to proposed embedded, control and industrial validation.">
+<meta name="author" content="Muhammad Tariq Sadiq, University of Essex">
+<link rel="canonical" href="https://tariqbrighton-rgb.github.io/tsgcewd/applications.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TS-GC-EWD">
+<meta property="og:title" content="Engineering and computing applications | TS-GC-EWD">
+<meta property="og:description" content="Engineering applications of TS-GC-EWD with clear evidence and validation boundaries.">
+<meta property="og:url" content="https://tariqbrighton-rgb.github.io/tsgcewd/applications.html">
+<meta property="og:image" content="https://tariqbrighton-rgb.github.io/tsgcewd/assets/img/card-method.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TS-GC-EWD, fast and inspectable EEG decomposition. Two spectra of recorded EEG from 28 people, with a 24 Hz artefact in orange and the corrected signal in blue.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#071522">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="research.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="strip"><div class="wrap"><nav aria-label="Parts of this site"><a href="index.html">Research &amp; Achievements</a><a href="applications.html" aria-current="page">Applications</a><a href="future.html">Future research</a></nav><p>University of Essex and Lanzhou Jiaotong University. Funded by the Royal Society with NSFC</p></div></div>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M1 27C5 27 6 9 10 9s5 14 9 14 5-20 9-20 5 24 9 24" fill="none" stroke="#f4f8fc" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2v26" stroke="#67b9ff" stroke-width="2.6"/></svg><span><b>TS-GC-EWD</b><span>Inspectable EEG decomposition</span></span></a>
+    <button class="btn menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><ul><li><a href="index.html">Overview</a></li><li><a href="discoveries.html">Discovery</a></li><li><a href="technology.html">Technology</a></li><li><a href="performance.html">Evidence</a></li><li><a href="software.html">Software</a></li><li><a href="team.html">Team</a></li></ul><ul class="side2"><li><a href="resources.html">Resources</a></li><li><a class="btn" href="collaborate.html">Work with us</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero s-data">
+  <div class="wrap">
+    <p class="kind">Engineering transfer</p>
+    <h1>Engineering and computing applications</h1>
+    <p class="lead">Shared frequency bands and a record of how they were selected make TS-GC-EWD relevant wherever several sensors measure the same process. EEG provides the current experimental evidence.</p>
+    <div class="actions"><a class="btn main" href="performance.html">Inspect the benchmark</a><a class="btn" href="software.html">Use the software</a></div>
+  </div>
+</section>
+<section class="s-pic">
+  <div class="wrap">
+    <h2>Evidence and development status</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Engineering applications and validation status">
+      <table class="stack">
+        <caption>Engineering relevance and validation status</caption>
+        <thead><tr><th scope="col">Status</th><th scope="col">Application</th><th scope="col">Evidence or next validation step</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Completed research and software</th><td data-h="Application">Multichannel digital signal processing and research software engineering</td><td data-h="Evidence">Estimate and freeze a shared set of bands from training data. Inspect the spectral evidence and fallback decisions. <a href="technology.html">Method and workflow</a></td></tr>
+          <tr><th scope="row">Demonstrated computational results</th><td data-h="Application">Sensor data integrity, fault investigation and numerical verification</td><td data-h="Evidence">Trace a 24 Hz peak to processing order in one EEG dataset, compare implementations against reference fixtures, and quantify operation counts. <a href="discoveries.html">Signal integrity case study</a> · <a href="computing.html">Computing and precision</a></td></tr>
+          <tr><th scope="row">Preliminary evidence</th><td data-h="Application">Human–machine interfacing and embedded software feasibility</td><td data-h="Evidence">Causal decoding was measured on recorded-data replay. Selected values were rounded in a software precision study. A prospective interface study and target-processor measurements are needed. <a href="live.html">Decoder replay</a></td></tr>
+          <tr><th scope="row">Proposed engineering development</th><td data-h="Application">Instrumentation, intelligent control and assistive or robotic integration</td><td data-h="Evidence">Evaluate a sensor front end and fixed-band features on a target processor. Measure latency, memory, precision and failure behaviour before investigating integration with a controller.</td></tr>
+          <tr><th scope="row">Proposed clinical and industrial validation</th><td data-h="Application">Assistive interfaces and industrial condition monitoring</td><td data-h="Evidence">Design prospective acquisition protocols, assess artefact flags on independent data, and compare against established baselines under representative operating conditions. <a href="future.html">Proposed research</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="s-data"><div class="wrap">
+  <h2>Start with the measurement chain</h2>
+  <p class="lead">Record acquisition and conversion settings, fit the partition on training trials, and inspect the evidence and fallback log before interpreting the output. Evaluate on held-out data and report signal recovery, predictive performance and computing cost as separate outcomes.</p>
+  <div class="actions"><a class="btn main" href="guide-reproduce.html">Reproduce the analysis</a><a class="btn" href="collaborate.html">Discuss a collaboration</a></div>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h2>TS-GC-EWD</h2><p>Trial-stable graph-coherence empirical wavelet decomposition. Research software for multichannel EEG whose signal processing can be inspected.</p><p>Contact: <a href="mailto:m.t.sadiq@essex.ac.uk">m.t.sadiq@essex.ac.uk</a></p><p><a href="https://sadiqlab.github.io/">Muhammad Tariq Sadiq’s academic portfolio</a></p></div>
+      <div><h2>Research</h2><ul><li><a href="discoveries.html">Discovery</a></li><li><a href="technology.html">Technology</a></li><li><a href="performance.html">Evidence</a></li><li><a href="computing.html">Computing cost</a></li><li><a href="team.html">Team</a></li></ul></div>
+      <div><h2>Software</h2><ul><li><a href="software.html">Overview</a></li><li><a href="live.html">Real-time decoder</a></li><li><a href="check.html">Signal Integrity Inspector</a></li><li><a href="guide-installation.html">Guides</a></li></ul></div>
+      <div><h2>Next</h2><ul><li><a href="future.html">Proposed programme</a></li><li><a href="collaborate.html">Work with us</a></li><li><a href="media.html">For the media</a></li></ul></div>
+      <div><h2>Help</h2><ul><li><a href="questions.html">Questions</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="resources.html">Resources</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="accessibility.html#privacy">Privacy</a></li></ul></div>
+    </div>
+    <div class="legal"><p>This research was funded by The Royal Society (UK) through the International Exchanges 2024 Cost Share Programme (NSFC), under award IEC\NSFC\242277, supporting collaborative work between the University of Essex and Lanzhou Jiaotong University. The views on this site are those of the project team.</p></div>
+  </div>
+</footer>
+<noscript><p class="wrap">The charts and interactive tools need JavaScript. The figures of the study are shown as images on the <a href="resources.html#figures">resources page</a>.</p></noscript>
+<script src="assets/js/core.js"></script>
+</body>
+</html>

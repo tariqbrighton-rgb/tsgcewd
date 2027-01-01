@@ -27,7 +27,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<div class="strip"><div class="wrap"><nav aria-label="Parts of this site"><a href="index.html" aria-current="true">Research &amp; Achievements</a><a href="future.html">Innovation &amp; Future Vision</a></nav><p>University of Essex and Lanzhou Jiaotong University. Funded by the Royal Society with NSFC</p></div></div>
+<div class="strip"><div class="wrap"><nav aria-label="Parts of this site"><a href="index.html" aria-current="true">Research &amp; Achievements</a><a href="applications.html">Applications</a><a href="future.html">Future research</a></nav><p>University of Essex and Lanzhou Jiaotong University. Funded by the Royal Society with NSFC</p></div></div>
 <header>
   <div class="wrap bar">
     <a class="brand" href="index.html"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M1 27C5 27 6 9 10 9s5 14 9 14 5-20 9-20 5 24 9 24" fill="none" stroke="#f4f8fc" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2v26" stroke="#67b9ff" stroke-width="2.6"/></svg><span><b>TS-GC-EWD</b><span>Inspectable EEG decomposition</span></span></a>
@@ -137,17 +137,17 @@
     </div>
 
     <div class="tabbox" role="tabpanel" id="versions" aria-labelledby="t7" hidden>
-      <h3>Two software versions, reported separately</h3>
+      <h3>Learner configurations and study protocols</h3>
       <p>1.0 is the version of the article. 1.1 is the maintained version. They differ in one step, the scaling of the candidate peaks. Version 1.0 uses min–max scaling. Version 1.1 divides by the best candidate, so the weakest one is no longer removed automatically.</p>
       <div class="scroll" tabindex="0" role="region" aria-label="Results by software version"><table class="stack"><thead><tr><th scope="col">Result</th><th scope="col">Version 1.0, article</th><th scope="col">Version 1.1, current software</th></tr></thead><tbody>
         <tr><th scope="row">Right number of bands, settings for EEG (3 s, seven channels)</th><td data-h="Version 1.0">89 of 100 simulated runs</td><td data-h="Version 1.1">95 of 100 simulated runs</td></tr>
-        <tr><th scope="row">Right number of bands, settings for simulated signals (10 s, eight channels)</th><td data-h="Version 1.0">73 of 80 simulated runs</td><td data-h="Version 1.1">52 of 80 simulated runs</td></tr>
+        <tr><th scope="row">Correct mode count, Experiment 1 synthetic learner and held-out protocol</th><td data-h="Version 1.0">73 of 80 simulated runs</td><td data-h="Version 1.1">52 of 80 runs (65.0%) in the relative-scaling sensitivity run</td></tr>
         <tr><th scope="row">Recorded EEG, 94 people, two bands</th><td data-h="Version 1.0">62.2% balanced accuracy</td><td data-h="Version 1.1">62.2%, a change of −0.01 points</td></tr>
         <tr><th scope="row">Replay, 109 people</th><td data-h="Version 1.0">62.7% in replay, 62.2% with look ahead</td><td data-h="Version 1.1">62.7% in replay, 61.2% with look ahead</td></tr>
         <tr><th scope="row">Replay, 9 people, another day</th><td data-h="Version 1.0">76.3% in replay, 76.8% with look ahead</td><td data-h="Version 1.1">76.1% in replay, 76.3% with look ahead</td></tr>
         <tr><th scope="row">Used for</th><td data-h="Version 1.0">All results of the article</td><td data-h="Version 1.1">Browser tools, replay decoder, precision study</td></tr>
       </tbody></table></div>
-      <p style="margin-top:1.2rem">Version 1.1 no longer removes the weakest candidate automatically. With the EEG settings it found the right number slightly more often. With the simulation settings it did worse, so that benchmark keeps version 1.0. The browser tools use version 1.1 with the EEG settings.</p>
+      <p style="margin-top:1.2rem">Version 1.1 no longer removes the weakest candidate automatically. With the EEG settings it found the right number slightly more often. In the paired Experiment 1 sensitivity run, changing the synthetic learner’s scaling from min–max to relative-to-best reduced exact mode counts from 73/80 to 52/80. The manuscript benchmark uses min–max. <a href="https://github.com/tariqbrighton-rgb/TS-GC-EWD/blob/main/docs/08_result_provenance.md">Check the run-level evidence</a>. The browser tools use version 1.1 with the EEG settings.</p>
     </div>
   </div>
 </section>
@@ -209,7 +209,7 @@
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div><h2>TS-GC-EWD</h2><p>Trial-stable graph-coherence empirical wavelet decomposition. Research software for multichannel EEG whose signal processing can be inspected.</p><p>Contact: <a href="mailto:m.t.sadiq@essex.ac.uk">m.t.sadiq@essex.ac.uk</a></p></div>
+      <div><h2>TS-GC-EWD</h2><p>Trial-stable graph-coherence empirical wavelet decomposition. Research software for multichannel EEG whose signal processing can be inspected.</p><p>Contact: <a href="mailto:m.t.sadiq@essex.ac.uk">m.t.sadiq@essex.ac.uk</a></p><p><a href="https://sadiqlab.github.io/">Muhammad Tariq Sadiq’s academic portfolio</a></p></div>
       <div><h2>Research</h2><ul><li><a href="discoveries.html">Discovery</a></li><li><a href="technology.html">Technology</a></li><li><a href="performance.html">Evidence</a></li><li><a href="computing.html">Computing cost</a></li><li><a href="team.html">Team</a></li></ul></div>
       <div><h2>Software</h2><ul><li><a href="software.html">Overview</a></li><li><a href="live.html">Real-time decoder</a></li><li><a href="check.html">Signal Integrity Inspector</a></li><li><a href="guide-installation.html">Guides</a></li></ul></div>
       <div><h2>Next</h2><ul><li><a href="future.html">Proposed programme</a></li><li><a href="collaborate.html">Work with us</a></li><li><a href="media.html">For the media</a></li></ul></div>
