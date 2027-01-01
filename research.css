@@ -48,10 +48,15 @@ h1,h2,h3{hyphens:none;word-break:normal;overflow-wrap:normal}
 @media(max-width:46em){#numbers .figs .c{padding:0}#numbers .figs .c a{position:static}}
 
 /* Engineering overview */
+.engineering-hero > .wrap { display:block; }
+.engineering-hero .cred { margin-top:1.75rem; }
 .engineering-intro { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:clamp(1.25rem,5vw,4rem); align-items:center; }
 .engineering-intro figure { margin:0; }
 .engineering-intro img { display:block; width:100%; height:auto; background:#f4f8fc; border-radius:.5rem; }
 .engineering-intro h1 { max-width:18ch; }
 .engineering-intro .kind { margin-bottom:.65rem; }
 #impact .fault { margin:1.5rem 0 2rem; }
-@media(max-width:760px) { .engineering-intro { grid-template-columns:1fr; } }
+@media(max-width:760px) {
+  .engineering-intro { grid-template-columns:1fr; }
+  .stack > caption { display:block; }
+}
