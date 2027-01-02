@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TS-GC-EWD | Inspectable multichannel signal decomposition</title>
-<meta name="description" content="Explore trial-stable signal decomposition, benchmark protocols and open research software in MATLAB, Python and JavaScript. Try causal replay and signal integrity checks.">
+<title>See what a brain decoder uses: explainable AI for reliable brain–computer interfaces</title>
+<meta name="description" content="See which brain signals go into a decoder, and check the evidence. An open Royal Society project on explainable AI for brain–computer interfaces, led by the University of Essex.">
 <meta name="author" content="Muhammad Tariq Sadiq, University of Essex">
 <link rel="canonical" href="https://tariqbrighton-rgb.github.io/tsgcewd/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TS-GC-EWD">
-<meta property="og:title" content="TS-GC-EWD | Inspectable multichannel signal decomposition">
-<meta property="og:description" content="Explore trial-stable signal decomposition, benchmark protocols and open research software in MATLAB, Python and JavaScript. Try causal replay and signal integrity checks.">
+<meta property="og:title" content="See what a brain decoder uses: explainable AI for reliable brain–computer interfaces">
+<meta property="og:description" content="See which brain signals go into a decoder, and check the evidence. An open Royal Society project on explainable AI for brain–computer interfaces, led by the University of Essex.">
 <meta property="og:url" content="https://tariqbrighton-rgb.github.io/tsgcewd/">
 <meta property="og:image" content="https://tariqbrighton-rgb.github.io/tsgcewd/assets/img/card-method.png">
 <meta property="og:image:width" content="1200">
@@ -40,14 +40,14 @@
   <div class="wrap">
     <div class="engineering-intro">
       <div>
-        <p class="kind">Trial-stable graph-coherence empirical wavelet decomposition</p>
-        <h1>Inspectable frequency modes for multichannel signals</h1>
-        <p class="lead">TS-GC-EWD learns a shared frequency partition from multichannel training trials. It records the evidence for each band and the use of fallback rules, so researchers can inspect what a downstream model uses.</p>
+        <p class="kind">Trustworthy AI for Brain Signals</p>
+        <h1>See what a brain decoder uses</h1>
+        <p class="lead"><strong>Explainable AI for reliable brain–computer interfaces.</strong> Our open method, TS-GC-EWD, learns frequency bands from EEG and records the evidence for each one. You can check what goes into the decoder before you rely on it.</p>
         <div class="actions"><a class="btn main" href="technology.html">Explore the method</a><a class="btn" href="performance.html">Read the evidence</a><a class="btn" href="applications.html">Engineering applications</a></div>
       </div>
       <figure><img src="assets/img/band-evidence.svg" width="600" height="400" alt="An evidence curve with candidate peaks and a boundary dividing the frequency axis into two bands."><figcaption>Shared bands learned from evidence across channels and trials.</figcaption></figure>
     </div>
-    <p class="cred">Funded by the Royal Society with NSFC. Led by the University of Essex with Lanzhou Jiaotong University.</p>
+    <p class="cred">Project: <em>Enhancing Motor Intention Decoding: A Cross-Cultural Approach</em>. Funded by the Royal Society with NSFC. Led by the University of Essex with Lanzhou Jiaotong University.</p>
   </div>
 </section>
 
@@ -65,7 +65,7 @@
 
 <section class="s-data" id="method">
   <div class="wrap">
-    <div class="open"><h2>From multichannel measurements to an inspectable partition</h2><div><p class="lead">The method looks for frequencies that are strong, shared by several electrodes and stable from trial to trial. From these it sets one shared set of bands. The bands then stay fixed for every electrode and every new trial.</p></div></div>
+    <div class="open"><h2>From multichannel measurements to an inspectable partition</h2><div><p class="lead">TS-GC-EWD stands for trial-stable graph-coherence empirical wavelet decomposition. It looks for frequencies that are strong, shared by several electrodes and stable from trial to trial. From these it sets one shared set of bands. The bands then stay fixed for every electrode and every new trial.</p></div></div>
     <figure><div class="chart" data-chart="method" role="img" aria-label="Four steps in a row. A recording from several electrodes, an evidence curve with two peaks and a boundary between them, the same two bands for every electrode, and fifteen decoded attempts, fourteen of them correct. The curve, the boundary and the origin of the bands are kept for inspection."></div><figcaption>In this selected example, the decoder classified 14 of 15 attempts correctly. Across 109 people, mean balanced accuracy was 62.7% in recorded-data replay (chance, 50%). <a href="technology.html">Follow the method step by step</a></figcaption></figure>
   </div>
 </section>
@@ -121,6 +121,18 @@
 <figure><p class="msg">Where the 340,480 multiplications a second go</p><div class="chart" data-chart="work" role="img" aria-label="Multiplications a second with two bands: electrode weights 168,000, mode filters 141,400, variance 24,000, band-pass filter 7,000, decoder 80."></div><figcaption>Two bands and seven electrodes, counted in the running program.</figcaption></figure>
 </div></section>
 
+<section class="s-data" id="responsible">
+  <div class="wrap">
+    <h2>Responsible AI in practice</h2>
+    <div class="four" style="margin-top:2rem">
+      <div><h3>Fair testing</h3><p>We checked 940 sets of training and test splits for data leakage. No trial appeared in both parts.</p><p><a href="guide-reproduce.html">See how to reproduce the results</a></p></div>
+      <div><h3>Signal integrity</h3><p>We traced a hidden 24 Hz artefact to its cause and showed how to avoid it.</p><p><a href="guide-artefact.html">Read the guide</a></p></div>
+      <div><h3>Reproducible</h3><p>Our Python and MATLAB versions chose the same bands in all 18,800 comparisons. The code is public.</p><p><a href="https://doi.org/10.5281/zenodo.25753721">Get the code</a></p></div>
+      <div><h3>Private by design</h3><p>The browser tools analyse your recording on your own device.</p><p><a href="accessibility.html#privacy">Read about privacy</a></p></div>
+    </div>
+  </div>
+</section>
+
 <section class="bleed flip s-pic" id="project">
   <div class="wide">
     <img src="assets/img/photo/lanzhou-mirror.jpg" width="1200" height="800" loading="lazy" alt="A person in an EEG cap sits at a mirror box. One hand moves in front of the mirror and the other is inside the box.">
@@ -137,7 +149,7 @@
 <section class="s-data" id="next">
   <div class="wrap">
     <h2>From one finding to safer brain–computer interfaces</h2>
-    <p class="lead" style="margin-top:1.2rem">Brain–computer interfaces will be trusted when they know which signals to trust. Our next programme takes this work from checked recordings to a chip and to volunteers.</p>
+    <p class="lead" style="margin-top:1.2rem">Brain–computer interfaces will be trusted when they know which signals to trust. Our next programme, Trustworthy AI for Brain Signals, takes this work from checked recordings to a chip and to volunteers.</p>
     <div class="three" style="margin:2rem 0 2.4rem">
       <div><h3>Rehabilitation after stroke</h3><p>Training devices that respond to imagined movement could hold back a false command when the signal is poor.</p></div>
       <div><h3>Wearable EEG</h3><p>A small, fixed workload is a sound basis for an FPGA or a low-power processor inside a headset.</p></div>
